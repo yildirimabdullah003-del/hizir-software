@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { PageTransition } from "@/components/motion/page-transition";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
+import { CursorRing } from "@/components/ui/cursor-ring";
 import { getSiteContact } from "@/lib/site-contact";
 
 /**
@@ -38,6 +39,7 @@ export default async function MarketingLayout({
         message={t("defaultMessage")}
         whatsappNumber={contact.whatsappNumber}
       />
+      <CursorRing />
     </div>
   );
 }
