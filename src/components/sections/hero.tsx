@@ -12,6 +12,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { fadeInUp, staggerContainer } from "@/lib/motion";
 import { HeroEcosystem } from "@/components/sections/hero-ecosystem";
 import { HeroStarfield } from "@/components/sections/hero-starfield";
+import { HeroGradientMesh } from "@/components/sections/hero-gradient-mesh";
 import type { HeroContent } from "@/features/admin/home/schema";
 
 /**
@@ -88,32 +89,24 @@ export function Hero({ content }: { content: HeroContent }) {
               "radial-gradient(ellipse 80% 60% at 60% 35%, black 20%, transparent 72%)",
           }}
         />
-        {/* Akan yıldız/parçacık alanı (aura hissi) */}
-        <HeroStarfield className="absolute inset-0" />
-        {/* Aurora ışıma blob'ları — yavaşça nefes alır + imleçle hafif parallax */}
+        {/* İmza gradyan mesh (WebGL) — sağ-üstte yoğun, metin tarafında erir.
+            İmleçle çok hafif parallax; asıl "premium teknoloji" sinyali bu. */}
         <motion.div
-          className="absolute -right-24 -top-24 h-[42rem] w-[42rem] rounded-full opacity-60"
+          className="absolute inset-0"
           style={{
             x: reduced ? undefined : bgX,
             y: reduced ? undefined : bgY,
-            background:
-              "radial-gradient(circle, color-mix(in srgb, var(--color-accent) 30%, transparent) 0%, transparent 62%)",
-            filter: "blur(48px)",
+            opacity: 0.9,
+            maskImage:
+              "radial-gradient(130% 115% at 80% 12%, black 0%, black 46%, transparent 85%)",
+            WebkitMaskImage:
+              "radial-gradient(130% 115% at 80% 12%, black 0%, black 46%, transparent 85%)",
           }}
-          animate={reduced ? undefined : { scale: [1, 1.12, 1], opacity: [0.6, 0.75, 0.6] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full opacity-50"
-          style={{
-            x: reduced ? undefined : bgX,
-            background:
-              "radial-gradient(circle, color-mix(in srgb, #7c5cff 26%, transparent) 0%, transparent 60%)",
-            filter: "blur(52px)",
-          }}
-          animate={reduced ? undefined : { scale: [1, 1.18, 1], opacity: [0.5, 0.62, 0.5] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        />
+        >
+          <HeroGradientMesh className="h-full w-full" />
+        </motion.div>
+        {/* Akan yıldız/parçacık alanı — gradyanın üstünde ince aura */}
+        <HeroStarfield className="absolute inset-0 opacity-70" />
       </motion.div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-24 sm:pt-28 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 lg:pb-32">
