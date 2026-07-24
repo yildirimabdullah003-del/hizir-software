@@ -10,6 +10,7 @@ import { Faq, type FaqItem } from "@/components/sections/faq";
 import { ProcessSteps, type ProcessStep } from "@/components/sections/process-steps";
 import { FinalScene } from "@/components/sections/final-scene";
 import { CodeEditor } from "@/components/sections/code-editor";
+import { ValueBand } from "@/components/sections/value-band";
 import { getSiteContact } from "@/lib/site-contact";
 import { getStoredPricing } from "@/features/admin/pricing/data";
 import type { PricingContent } from "@/features/admin/pricing/schema";
@@ -66,6 +67,7 @@ export default async function HomePage({
           atölye) → Fiyat (en parlak, güven) → SSS (nefes) → Final (koyu doruk).
           Bölümler uzun gradyanlarla birbirine erir; sert çizgi yok. */}
       <Hero content={heroContent} />
+      <ValueBand />
       <Works items={showcaseItems} />
       <ServicesPreview />
       <Process content={processContent} />
