@@ -8,6 +8,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { LogoMark } from "@/components/layout/logo-mark";
 
 /**
  * Site başlığı — YÜZEN CAM ADA (floating glass island). Kenara yapışık düz
@@ -89,11 +90,16 @@ export function SiteHeader() {
           {/* Marka: H rozeti + wordmark */}
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2 rounded-lg pr-2 transition-opacity duration-fast hover:opacity-90"
+            className="group flex shrink-0 items-center gap-2.5 rounded-lg pr-2 transition-opacity duration-fast hover:opacity-90"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white shadow-[0_2px_10px_-2px_color-mix(in_srgb,var(--color-accent)_70%,transparent)] transition-transform duration-base ease-out-soft group-hover:scale-105">
-              H
-            </span>
+            <motion.span
+              whileHover={{ rotate: -6, scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 380, damping: 18 }}
+              className="flex shadow-[0_4px_14px_-4px_rgba(5,5,10,0.5)]"
+              style={{ borderRadius: 11 }}
+            >
+              <LogoMark size={32} />
+            </motion.span>
             <span className="text-[15px] font-semibold tracking-tight">
               HIZIR <span className="text-muted-foreground">Software</span>
             </span>
