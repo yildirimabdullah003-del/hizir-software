@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Zap, RefreshCw, LayoutGrid, Languages } from "lucide-react";
+import { ShieldCheck, RefreshCw, LayoutGrid, Languages } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 
 /**
@@ -12,14 +12,14 @@ import { Reveal } from "@/components/motion/reveal";
  */
 
 type Item = {
-  icon: typeof Zap;
+  icon: typeof ShieldCheck;
   value: string;
   label: string;
   gesture: { rotate?: number[]; scale?: number[]; y?: number[] };
 };
 
 const ITEMS: Item[] = [
-  { icon: Zap, value: "Aynı gün", label: "kurulum", gesture: { scale: [1, 1.15, 1] } },
+  { icon: ShieldCheck, value: "Sözleşme yok", label: "dilediğinde iptal", gesture: { scale: [1, 1.15, 1] } },
   { icon: RefreshCw, value: "Saniyeler", label: "içinde güncelleme", gesture: { rotate: [0, 180] } },
   { icon: LayoutGrid, value: "Tek panel", label: "QR · Web · POS", gesture: { scale: [1, 0.85, 1.08, 1] } },
   { icon: Languages, value: "TR & EN", label: "çok dilli", gesture: { y: [0, -4, 0] } },

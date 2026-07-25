@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
@@ -10,8 +10,11 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Site başlığı — sticky, scroll'da glassmorphism'e geçen, aktif sayfayı
- * kayan bir pill ile işaretleyen premium navigasyon.
+ * Site başlığı — YÜZEN CAM ADA (floating glass island). Kenara yapışık düz
+ * bar yerine üstten ayrık, yuvarlatılmış cam bir ada: H-marka rozeti +
+ * navigasyon + belirgin CTA. Adanın alt kenarında scroll ilerlemesini gösteren
+ * ince accent hattı (imza öğe). Scroll'da cam yoğunlaşır ve ada hafif daralır.
+ * Mobilde sade bar + tam ekran menü.
  */
 export function SiteHeader() {
   const t = useTranslations();
@@ -19,6 +22,10 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Sayfa okuma ilerlemesi — adanın alt hattı bununla dolar (imza öğe).
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   useEffect(() => {
     let raf = 0;
@@ -66,62 +73,82 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-[box-shadow,border-color] duration-base ease-out-soft",
-        scrolled
-          ? "border-b border-border shadow-soft"
-          : "border-b border-transparent"
-      )}
-    >
-      {/* Blur zemini AYRI katmanda: backdrop-filter doğrudan header'da olursa
-          fixed konumlu mobil menü header'a kilitlenip kırpılıyor (CSS
-          containing block kuralı). Katmana taşıyınca menü viewport'a göre
-          konumlanır ve tam açılır. */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-0 bg-background/70 backdrop-blur-xl transition-opacity duration-base ease-out-soft",
-          scrolled ? "opacity-100" : "opacity-0"
-        )}
-      />
-      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link
-          href="/"
-          className="rounded-sm text-lg font-semibold tracking-tight transition-opacity duration-fast hover:opacity-80"
+    <header className="sticky top-0 z-50 w-full">
+      {/* Dış kutu: üstten boşluk verir → ada "yüzer". Blur AYRI katmanda değil,
+          doğrudan adada; mobil menü ada DIŞINDA (fixed) olduğundan containing
+          block sorunu oluşmaz. */}
+      <div className="mx-auto max-w-6xl px-3 pt-3 sm:px-4">
+        <div
+          className={cn(
+            "relative flex items-center justify-between gap-2 rounded-2xl border px-3 backdrop-blur-xl transition-[height,background-color,border-color,box-shadow] duration-base ease-out-soft sm:px-4",
+            scrolled
+              ? "h-14 border-border bg-background/80 shadow-lifted"
+              : "h-16 border-border/60 bg-background/50 shadow-soft"
+          )}
         >
-          {t("site.name")}
-        </Link>
-
-        <DesktopNav pathname={pathname} />
-
-        <div className="hidden items-center gap-3 md:flex">
-          <LanguageSwitcher />
-        </div>
-
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground transition-colors duration-fast hover:bg-muted md:hidden"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <motion.span
-            initial={false}
-            animate={{ rotate: menuOpen ? 90 : 0 }}
-            className="flex"
+          {/* Marka: H rozeti + wordmark */}
+          <Link
+            href="/"
+            className="group flex shrink-0 items-center gap-2 rounded-lg pr-2 transition-opacity duration-fast hover:opacity-90"
           >
-            {menuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </motion.span>
-          <span className="sr-only">
-            {menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
-          </span>
-        </button>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white shadow-[0_2px_10px_-2px_color-mix(in_srgb,var(--color-accent)_70%,transparent)] transition-transform duration-base ease-out-soft group-hover:scale-105">
+              H
+            </span>
+            <span className="text-[15px] font-semibold tracking-tight">
+              HIZIR <span className="text-muted-foreground">Software</span>
+            </span>
+          </Link>
+
+          <DesktopNav pathname={pathname} />
+
+          <div className="flex items-center gap-2">
+            <div className="hidden md:flex">
+              <LanguageSwitcher />
+            </div>
+            {/* Belirgin CTA — premium şirket sitesi imzası */}
+            <Link
+              href="/iletisim"
+              className="shine group hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-white shadow-[0_4px_16px_-4px_color-mix(in_srgb,var(--color-accent)_60%,transparent)] transition-[transform,box-shadow] duration-fast hover:-translate-y-0.5 md:inline-flex"
+            >
+              {t("home.hero.primaryCta")}
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-fast group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground transition-colors duration-fast hover:bg-muted md:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <motion.span
+                initial={false}
+                animate={{ rotate: menuOpen ? 90 : 0 }}
+                className="flex"
+              >
+                {menuOpen ? (
+                  <X className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                )}
+              </motion.span>
+              <span className="sr-only">
+                {menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
+              </span>
+            </button>
+          </div>
+
+          {/* İmza: adanın alt kenarında scroll ilerleme hattı */}
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-4 bottom-0 h-px origin-left rounded-full bg-accent/70"
+            style={{ scaleX: progress }}
+          />
+        </div>
       </div>
 
       <AnimatePresence>{menuOpen && <MobileNav pathname={pathname} />}</AnimatePresence>
@@ -207,7 +234,7 @@ function MobileNav({ pathname }: { pathname: string }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-x-0 top-16 bottom-0 z-40 border-t border-border bg-background/98 backdrop-blur-xl md:hidden"
+      className="fixed inset-0 top-[76px] z-40 border-t border-border bg-background/98 backdrop-blur-xl md:hidden"
     >
       <div className="flex h-full flex-col gap-1 overflow-y-auto px-6 py-8">
         {siteConfig.navItems.map((item, index) => {
@@ -238,8 +265,15 @@ function MobileNav({ pathname }: { pathname: string }) {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: siteConfig.navItems.length * 0.05 }}
-          className="mt-6 border-t border-border pt-6"
+          className="mt-6 flex flex-col gap-5 border-t border-border pt-6"
         >
+          <Link
+            href="/iletisim"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-base font-medium text-white"
+          >
+            {t("home.hero.primaryCta")}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
           <LanguageSwitcher />
         </motion.div>
       </div>
