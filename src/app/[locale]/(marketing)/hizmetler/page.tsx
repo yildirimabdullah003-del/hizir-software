@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SectionHeading } from "@/components/sections/section-heading";
-import { ServicesGrid, type ServiceItem } from "@/components/sections/services-grid";
-import { CtaSection } from "@/components/sections/cta-section";
+import { PageIntro } from "@/components/pages/page-intro";
+import { ServiceAreaSection } from "@/components/pages/service-area-section";
+import { ProcessList } from "@/components/pages/process-list";
+import { ContactInvite } from "@/components/pages/contact-invite";
+import { serviceAreas } from "@/content/site";
 import { absoluteUrl, localeAlternates } from "@/lib/seo";
 
 const PATH = "/hizmetler";
@@ -14,11 +16,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "services.hero" });
+  const t = await getTranslations({ locale, namespace: "v4.pages.services.meta" });
 
   return {
     title: t("title"),
-    description: t("subtitle"),
+    description: t("description"),
     alternates: {
       canonical: absoluteUrl(locale, PATH),
       languages: localeAlternates(PATH),
@@ -36,44 +38,17 @@ export default async function ServicesPage({
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 pt-24 pb-16 sm:pt-32">
-        <ServicesHero />
-      </section>
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <ServicesList />
-      </section>
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <ServicesCta />
-      </section>
+      <ServicesIntro />
+      {serviceAreas.map((area) => (
+        <ServiceAreaSection key={area.id} area={area} />
+      ))}
+      <ProcessList />
+      <ContactInvite />
     </>
   );
 }
 
-function ServicesHero() {
-  const t = useTranslations("services.hero");
-  return (
-    <SectionHeading
-      eyebrow={t("eyebrow")}
-      title={t("title")}
-      subtitle={t("subtitle")}
-    />
-  );
-}
-
-function ServicesList() {
-  const t = useTranslations("services");
-  const items = t.raw("items") as ServiceItem[];
-  return <ServicesGrid items={items} viewDetailsLabel={t("viewDetails")} />;
-}
-
-function ServicesCta() {
-  const t = useTranslations("services.cta");
-  return (
-    <CtaSection
-      title={t("title")}
-      subtitle={t("subtitle")}
-      primaryCta={t("primaryCta")}
-      primaryHref="/iletisim"
-    />
-  );
+function ServicesIntro() {
+  const t = useTranslations("v4.pages.services");
+  return <PageIntro title={t("title")} intro={t("intro")} />;
 }

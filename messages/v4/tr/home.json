@@ -1,1 +1,47 @@
-{}
+{
+  "meta": {
+    "title": "HIZIR Software — İstanbul'da yazılım ve tasarım stüdyosu",
+    "description": "İstanbul'da küçük bir yazılım ve tasarım stüdyosu. İşletmelerin her gün kullandığı web sitelerini, bayi portallarını ve iç sistemleri tasarlayıp geliştiriyoruz."
+  },
+  "opening": {
+    "lines": ["İşletmelerin her gün", "kullandığı yazılımı", "yapıyoruz."],
+    "lede": "İstanbul'da küçük bir yazılım ve tasarım stüdyosuyuz. Web siteleri, bayi portalları ve iç sistemler tasarlayıp geliştiriyoruz.",
+    "primaryCta": "Projenizi anlatın",
+    "secondaryCta": "İşleri görün",
+    "factsLabel": "Stüdyo künyesi",
+    "locationLabel": "Konum",
+    "statusLabel": "Durum",
+    "status": "Şu an yeni işler kabul ediyoruz"
+  },
+  "work": {
+    "title": "İşler",
+    "intro": "Müşteri işleri ve stüdyo çalışmaları. Her kartta hangisi olduğu yazar.",
+    "all": "Tüm işler"
+  },
+  "services": {
+    "title": "Ne yapıyoruz",
+    "intro": "Bir işletmenin dışarıya gösterdiği yüzden içerideki günlük işine kadar.",
+    "more": "Hizmetlerin ayrıntıları"
+  },
+  "process": {
+    "title": "Nasıl çalışıyoruz",
+    "intro": "Her işte aynı dört adım, aynı sırayla."
+  },
+  "pricing": {
+    "title": "Nasıl fiyatlıyoruz",
+    "intro": "Rakam söylemeden önce işi anlarız."
+  },
+  "direction": {
+    "title": "Yön"
+  },
+  "contact": {
+    "title": "İletişim",
+    "intro": "Ne yapmak istediğinizi kısaca anlatın, size dönelim.",
+    "cta": "Projenizi anlatın",
+    "channelsLabel": "Doğrudan kanallar",
+    "email": "E-posta",
+    "whatsapp": "WhatsApp",
+    "whatsappLink": "WhatsApp'tan yazın",
+    "phone": "Telefon"
+  }
+}

@@ -1,25 +1,31 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { SERVICE_DETAIL_SLUGS } from "@/config/services";
+import { getPublishedWork } from "@/content/work";
 import { absoluteUrl, localeAlternates } from "@/lib/seo";
 
-// "/hakkimizda" bilinçli olarak listede değil: sayfa erişilebilir kalsa da
-// menüden rafa kaldırıldı, arama motorlarına öncelikli içerik olarak sunulmaz.
+// v4 bilgi mimarisi (docs/redesign-v4/DESIGN.md). Eski /hizmetler/<slug>
+// adresleri /hizmetler'e yönlendirildiği için listede yok. Yayınlanmamış
+// işler (published: false) getPublishedWork() tarafından zaten dışarıda kalır.
 const PATHS = [
   "",
-  "/hizmetler",
   "/calismalar",
+  ...getPublishedWork().map((work) => `/calismalar/${work.slug}`),
+  "/hizmetler",
+  "/hakkimizda",
   "/iletisim",
   "/gizlilik",
   "/kullanim-kosullari",
-  ...SERVICE_DETAIL_SLUGS.map((slug) => `/hizmetler/${slug}`),
 ];
+
+// Sabit tarih: her istekte değişen lastModified arama motorlarına yanlış sinyal verir.
+// İçerik güncellendiğinde elle ileri alınır.
+const LAST_MODIFIED = new Date("2026-12-17");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routing.locales.flatMap((locale) =>
     PATHS.map((path) => ({
       url: absoluteUrl(locale, path),
-      lastModified: new Date(),
+      lastModified: LAST_MODIFIED,
       alternates: { languages: localeAlternates(path) },
     }))
   );

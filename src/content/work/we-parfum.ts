@@ -15,12 +15,12 @@ export const weParfum: WorkEntry = {
     "en": "A page told as one day"
   },
   "summary": {
-    "tr": "Tek bir eau de parfum için, sayfayı sabahtan geceye bir gün gibi kuran açık tonlu marka sitesi.",
-    "en": "A light-toned brand site for a single eau de parfum, structured as one day from morning to night."
+    "tr": "Kurgusal bir eau de parfum için, sayfayı sabahtan geceye bir gün gibi kuran açık tonlu marka sitesi.",
+    "en": "A light-toned brand site for a fictional eau de parfum, structured as one day from morning to night."
   },
   "challenge": {
-    "tr": "Sessiz, mineral bir koku anlatan küçük bir marka için sayfanın da sakin kalması gerekiyordu. Notalar bir liste gibi değil, zamanla değişen bir şey olarak anlatılmalıydı. Henüz ödeme altyapısı olmadığı için satın alma adımı da dürüst kalmalıydı.",
-    "en": "A small brand describing a quiet, mineral scent needed a page that stays calm too. The notes had to read as something that changes over time, not as a list. With no checkout yet, the purchase step also had to stay honest."
+    "tr": "Sessiz, mineral bir koku anlatan kurgusal bir marka için sayfanın da sakin kalması gerekiyordu. Notalar bir liste gibi değil, zamanla değişen bir şey olarak anlatılmalıydı. Henüz ödeme altyapısı olmadığı için satın alma adımı da dürüst kalmalıydı.",
+    "en": "A fictional brand describing a quiet, mineral scent needed a page that stays calm too. The notes had to read as something that changes over time, not as a list. With no checkout yet, the purchase step also had to stay honest."
   },
   "approach": {
     "tr": "Sayfayı 06:41'den 22:40'a uzanan saatlere böldük; sağdaki saat kadranı bölümler arasında gezinmeyi sağlıyor. Kaydırma ilerlemesi tek bir CSS değişkenine (--day) yazılıyor ve sayfanın ışığı, gölgeleri bu değerle saf CSS olarak değişiyor; React yeniden render olmuyor. Bileşim oranları çubuklarla, ten üzerindeki on iki saat sürüklenebilir bir range kontrolüyle gösteriliyor. Ödeme bağlı olmadığı için 'ekle' butonu bunu açıkça söyleyip e-posta bağlantısı veriyor.",
@@ -117,8 +117,8 @@ export const weParfum: WorkEntry = {
     {
       "src": "/work/we-parfum/desktop-5.webp",
       "alt": {
-        "tr": "Edisyon: kutu görselleri, özellik listesi ve fiyat",
-        "en": "Edition: box imagery, spec list and price"
+        "tr": "Edisyon: kutu görselleri, özellik listesi ve fiyat (kurgu içerik)",
+        "en": "Edition: box imagery, spec list and price (placeholder content)"
       },
       "width": 1600,
       "height": 1000,

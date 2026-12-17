@@ -2,11 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "framer-motion";
-import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { fadeInUp, staggerContainer } from "@/lib/motion";
+import { buttonClasses } from "@/components/site/button";
 
 type Status = "idle" | "sending" | "success" | "error";
 type FieldName = "name" | "email" | "message";
@@ -16,11 +13,11 @@ type FieldErrors = Partial<Record<FieldName, string>>;
 // eder; amaç kullanıcıya anında geri bildirim, sunucu son sözü söyler.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// v4: beyaz zemin + tek tip çizgi, 2px köşe; odakta Hızır yeşili halka.
 const inputClasses =
-  "w-full rounded-md border border-input bg-background px-4 py-2.5 text-sm outline-none transition-[border-color,box-shadow] duration-fast placeholder:text-muted-foreground focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/15";
+  "w-full rounded-xs border border-rule bg-paper px-4 py-3 text-body text-ink transition-colors duration-150 placeholder:text-graphite focus-visible:border-hizir focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-hizir";
 
-const inputErrorClasses =
-  "border-danger focus-visible:border-danger focus-visible:ring-danger/15";
+const inputErrorClasses = "border-danger";
 
 export function ContactForm() {
   const t = useTranslations("contact.form");
@@ -91,142 +88,104 @@ export function ContactForm() {
     }
   }
 
+  if (status === "success") {
+    return (
+      <div role="status">
+        <p className="max-w-[48ch] text-lede text-ink">{t("success")}</p>
+      </div>
+    );
+  }
+
   return (
-    <AnimatePresence mode="wait">
-      {status === "success" ? (
-        <motion.div
-          key="success"
-          initial={{ opacity: 0, y: 12, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ type: "spring", stiffness: 300, damping: 26 }}
-          className="flex items-start gap-3 rounded-xl border border-border bg-surface p-6"
+    <form onSubmit={handleSubmit} noValidate className="relative flex flex-col gap-6">
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field label={t("nameLabel")} htmlFor="name" error={fieldErrors.name}>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder={t("namePlaceholder")}
+            aria-invalid={fieldErrors.name ? true : undefined}
+            aria-describedby={fieldErrors.name ? "name-error" : undefined}
+            className={`${inputClasses}${fieldErrors.name ? ` ${inputErrorClasses}` : ""}`}
+          />
+        </Field>
+        <Field label={t("emailLabel")} htmlFor="email" error={fieldErrors.email}>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder={t("emailPlaceholder")}
+            aria-invalid={fieldErrors.email ? true : undefined}
+            aria-describedby={fieldErrors.email ? "email-error" : undefined}
+            className={`${inputClasses}${fieldErrors.email ? ` ${inputErrorClasses}` : ""}`}
+          />
+        </Field>
+      </div>
+
+      <Field label={t("companyLabel")} htmlFor="company">
+        <input
+          id="company"
+          name="company"
+          type="text"
+          autoComplete="organization"
+          placeholder={t("companyPlaceholder")}
+          className={inputClasses}
+        />
+      </Field>
+
+      <Field label={t("messageLabel")} htmlFor="message" error={fieldErrors.message}>
+        <textarea
+          id="message"
+          name="message"
+          rows={6}
+          placeholder={t("messagePlaceholder")}
+          aria-invalid={fieldErrors.message ? true : undefined}
+          aria-describedby={fieldErrors.message ? "message-error" : undefined}
+          className={`${inputClasses} resize-y${fieldErrors.message ? ` ${inputErrorClasses}` : ""}`}
+        />
+      </Field>
+
+      {/* Honeypot: ekran dışında, odak zincirinde değil; botlar doldurur. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
+      {status === "error" && errorMessage ? (
+        <p role="alert" aria-live="assertive" className="text-[15px] text-danger">
+          {errorMessage}
+        </p>
+      ) : null}
+
+      <div className="flex flex-col gap-4 sm:items-start">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          aria-busy={status === "sending" ? true : undefined}
+          className={buttonClasses("primary", "w-full sm:w-auto")}
         >
-          <motion.span
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.1, type: "spring", stiffness: 400, damping: 18 }}
-          >
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-          </motion.span>
-          <p className="text-sm text-foreground">{t("success")}</p>
-        </motion.div>
-      ) : (
-        <motion.form
-          key="form"
-          onSubmit={handleSubmit}
-          noValidate
-          variants={staggerContainer(0.06)}
-          initial="hidden"
-          animate="visible"
-          exit={{ opacity: 0 }}
-          className="relative flex flex-col gap-5"
-        >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label={t("nameLabel")} htmlFor="name" error={fieldErrors.name}>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                placeholder={t("namePlaceholder")}
-                aria-invalid={fieldErrors.name ? true : undefined}
-                aria-describedby={fieldErrors.name ? "name-error" : undefined}
-                className={`${inputClasses}${fieldErrors.name ? ` ${inputErrorClasses}` : ""}`}
-              />
-            </Field>
-            <Field label={t("emailLabel")} htmlFor="email" error={fieldErrors.email}>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                placeholder={t("emailPlaceholder")}
-                aria-invalid={fieldErrors.email ? true : undefined}
-                aria-describedby={fieldErrors.email ? "email-error" : undefined}
-                className={`${inputClasses}${fieldErrors.email ? ` ${inputErrorClasses}` : ""}`}
-              />
-            </Field>
-          </div>
-
-          <Field label={t("companyLabel")} htmlFor="company">
-            <input
-              id="company"
-              name="company"
-              type="text"
-              autoComplete="organization"
-              placeholder={t("companyPlaceholder")}
-              className={inputClasses}
-            />
-          </Field>
-
-          <Field label={t("messageLabel")} htmlFor="message" error={fieldErrors.message}>
-            <textarea
-              id="message"
-              name="message"
-              rows={5}
-              placeholder={t("messagePlaceholder")}
-              aria-invalid={fieldErrors.message ? true : undefined}
-              aria-describedby={fieldErrors.message ? "message-error" : undefined}
-              className={`${inputClasses}${fieldErrors.message ? ` ${inputErrorClasses}` : ""}`}
-            />
-          </Field>
-
-          {/* Honeypot: ekran dışında, odak zincirinde değil; botlar doldurur. */}
-          <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
-            <label htmlFor="website">Website</label>
-            <input
-              id="website"
-              name="website"
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-            />
-          </div>
-
-          <AnimatePresence>
-            {status === "error" && errorMessage ? (
-              <motion.div
-                role="alert"
-                aria-live="assertive"
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                className="flex items-center gap-2 text-sm text-danger"
-              >
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {errorMessage}
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
-
-          <motion.div variants={fadeInUp} className="flex flex-col gap-3 sm:self-start">
-            <Button type="submit" size="lg" disabled={status === "sending"} className="w-full sm:w-auto">
-              {status === "sending" ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  {t("sending")}
-                </>
-              ) : (
-                t("submit")
-              )}
-            </Button>
-            <p className="text-xs text-muted-foreground">
-              {t.rich("privacyNotice", {
-                link: (chunks) => (
-                  <Link
-                    href="/gizlilik"
-                    className="underline underline-offset-2 transition-colors duration-fast hover:text-foreground"
-                  >
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </p>
-          </motion.div>
-        </motion.form>
-      )}
-    </AnimatePresence>
+          {status === "sending" ? t("sending") : t("submit")}
+        </button>
+        <p className="max-w-[60ch] text-sm text-graphite">
+          {t.rich("privacyNotice", {
+            link: (chunks) => (
+              <Link href="/gizlilik" className="link">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
+      </div>
+    </form>
   );
 }
 
@@ -242,16 +201,16 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <motion.div variants={fadeInUp} className="flex flex-col gap-2">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-foreground">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={htmlFor} className="text-[15px] font-medium text-ink">
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${htmlFor}-error`} className="text-xs text-danger">
+        <p id={`${htmlFor}-error`} className="text-sm text-danger">
           {error}
         </p>
       ) : null}
-    </motion.div>
+    </div>
   );
 }

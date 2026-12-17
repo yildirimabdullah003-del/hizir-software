@@ -15,12 +15,12 @@ export const aureliosSaat: WorkEntry = {
     "en": "A scroll-driven watch film"
   },
   "summary": {
-    "tr": "Bir saat markası için kurguladığımız, kaydırmanın kamerayı sürdüğü tek sahnelik bir web deneyimi.",
-    "en": "A single-scene web piece for a watch brand concept, where scrolling drives the camera."
+    "tr": "Kurgusal bir saat markası için hazırladığımız, kaydırmanın kamerayı sürdüğü tek sahnelik bir web deneyimi.",
+    "en": "A single-scene web piece for a fictional watch brand, where scrolling drives the camera."
   },
   "challenge": {
-    "tr": "Bir saatin hikâyesini bölümlere ayrılmış klasik bir ürün sayfası yerine kesintisiz tek bir sahne olarak anlatmak istedik. Kaydırmaya bağlı video ancak arama (seek) hızlıysa akıcı görünür; ham videolarda tek bir anahtar kare olduğu için bir kareye atlamak yüzlerce milisaniye sürüyordu.",
-    "en": "We wanted to tell a watch's story as one continuous scene rather than a sectioned product page. Scroll-linked video only feels smooth when seeking is fast, and the raw clips had a single keyframe, so jumping to a frame took hundreds of milliseconds."
+    "tr": "Bir saatin hikâyesini bölümlere ayrılmış klasik bir ürün sayfası yerine kesintisiz tek bir sahne olarak anlatmak istedik. Kaydırmaya bağlı video ancak arama (seek) hızlıysa akıcı görünür; ham videolarda anahtar kareler seyrek olduğu için bir kareye atlamak yavaştı.",
+    "en": "We wanted to tell a watch's story as one continuous scene rather than a sectioned product page. Scroll-linked video only feels smooth when seeking is fast, and the raw clips had sparse keyframes, so jumping to a frame was slow."
   },
   "approach": {
     "tr": "Kaydırma tek bir sayı üretir; üç film, bir fotoğraf serisi ve canvas çizimi bu sayıyı okuyup on iki an boyunca kadrajı birbirine devreder. Gerçek zamanlı 3B model yerine mekanizmayı kendi yazdığımız perspektif hesabıyla 2B canvas üzerinde çizgi işi olarak çizdik; dişliler diş sayılarına göre birbirine geçiyor. Videoları sık anahtar kareyle (GOP 6) yeniden kodladık ve her videoyu yalnızca ekrandayken sürdük. Telefonda film bir sinema penceresine oturuyor; hareket azaltma tercihi olanlara düz bir belge sunuluyor.",
@@ -32,8 +32,8 @@ export const aureliosSaat: WorkEntry = {
       "en": "One timing table: 20.8 screens of scroll, twelve moments; scrolling back up reassembles the exploded movement."
     },
     {
-      "tr": "Üç H.264 video GOP 6 ile yeniden kodlandı (10 saniyede 40 anahtar kare); README'deki ölçümde ortalama arama 131–183 ms'den 6–7 ms'ye indi.",
-      "en": "Three H.264 videos re-encoded at GOP 6 (40 keyframes in 10 s); the README's measurement shows average seek dropping from 131–183 ms to 6–7 ms."
+      "tr": "Üç H.264 video GOP 6 ile yeniden kodlandı (10 saniyede 40 anahtar kare); bir kareye atlarken en fazla birkaç karenin çözülmesi gerekiyor.",
+      "en": "Three H.264 videos re-encoded at GOP 6 (40 keyframes in 10 s), so a seek only has to decode a few frames."
     },
     {
       "tr": "Mekanizma canvas'ta çiziliyor: involüt profilli dişliler, dakikada bir tur atan kafes, 28.800 A/s ile 4 Hz salınan balans.",
@@ -66,8 +66,8 @@ export const aureliosSaat: WorkEntry = {
   "cover": {
     "src": "/work/aurelios-saat/cover.webp",
     "alt": {
-      "tr": "Açılış: siyah kadranlı altın saat ve 'Zaman ölçülmez. Taşınır.' başlığı",
-      "en": "Opening: a gold watch with a black dial and the line 'Time is not measured. It is carried.'"
+      "tr": "Ayrışma anı: saatin katmanları kaydırmayla dikey olarak ayrılıyor",
+      "en": "The exploded moment: the watch's layers separate vertically as you scroll"
     },
     "width": 1600,
     "height": 1000,
@@ -143,16 +143,6 @@ export const aureliosSaat: WorkEntry = {
       "width": 780,
       "height": 1688,
       "device": "mobile"
-    },
-    {
-      "src": "/work/aurelios-saat/cover.webp",
-      "alt": {
-        "tr": "AURELIOS saatinin katmanlarına ayrıldığı an",
-        "en": "The AURELIOS watch separating into its layers"
-      },
-      "width": 1600,
-      "height": 1000,
-      "device": "desktop"
     }
   ],
   "order": 6,

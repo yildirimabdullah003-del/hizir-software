@@ -11,6 +11,17 @@ const nextConfig: NextConfig = {
     // ama kullanılmayan kısımları bundle'dan ayıklar.
     optimizePackageImports: ["lucide-react"],
   },
+  async redirects() {
+    return [
+      // v4: hizmet detay sayfaları kalktı; eski adresler tek /hizmetler sayfasına
+      // kalıcı (308) yönlenir (docs/redesign-v4/DESIGN.md "Bilgi mimarisi").
+      {
+        source: "/:locale(tr|en)/hizmetler/:slug",
+        destination: "/:locale/hizmetler",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

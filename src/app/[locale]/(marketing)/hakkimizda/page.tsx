@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Instagram } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SectionHeading } from "@/components/sections/section-heading";
-import { ValuesGrid, type ValueItem } from "@/components/sections/values-grid";
-import { MissionVisionGrid } from "@/components/sections/mission-vision";
-import { CtaSection } from "@/components/sections/cta-section";
-import { Reveal } from "@/components/motion/reveal";
-import { siteConfig } from "@/config/site";
+import { Link } from "@/i18n/navigation";
+import { SectionHeader } from "@/components/site/section-header";
+import { PageIntro } from "@/components/pages/page-intro";
+import { ProcessList } from "@/components/pages/process-list";
+import { ContactInvite } from "@/components/pages/contact-invite";
+import { direction, studioFacts } from "@/content/site";
+import { pick } from "@/content/work";
 import { absoluteUrl, localeAlternates } from "@/lib/seo";
 
 const PATH = "/hakkimizda";
@@ -18,11 +18,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "about.hero" });
+  const t = await getTranslations({ locale, namespace: "v4.pages.studio.meta" });
 
   return {
     title: t("title"),
-    description: t("subtitle"),
+    description: t("description"),
     alternates: {
       canonical: absoluteUrl(locale, PATH),
       languages: localeAlternates(PATH),
@@ -30,7 +30,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function AboutPage({
+export default async function StudioPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -40,115 +40,86 @@ export default async function AboutPage({
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 pt-24 pb-16 sm:pt-32">
-        <AboutHero />
-      </section>
-      <section className="mx-auto max-w-3xl px-6 pb-24">
-        <Story />
-      </section>
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <MissionVision />
-      </section>
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <Values />
-      </section>
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <AboutCta />
-      </section>
+      <StudioIntro />
+      <Who />
+      <ProcessList />
+      <Honesty />
+      <Direction />
+      <ContactInvite />
     </>
   );
 }
 
-function AboutHero() {
-  const t = useTranslations("about.hero");
+function StudioIntro() {
+  const locale = useLocale();
+  const t = useTranslations("v4.pages.studio");
   return (
-    <SectionHeading
-      eyebrow={t("eyebrow")}
+    <PageIntro
       title={t("title")}
-      subtitle={t("subtitle")}
+      intro={t("intro")}
+      aside={
+        <dl className="border-t border-rule pt-3">
+          <dt className="text-graphite">{t("cityLabel")}</dt>
+          <dd className="text-ink">{pick(studioFacts.city, locale)}</dd>
+        </dl>
+      }
     />
   );
 }
 
-function Story() {
-  const t = useTranslations("about.story");
+function Who() {
+  const t = useTranslations("v4.pages.studio.who");
   return (
-    <Reveal className="text-center">
-      <p className="mb-4 text-sm font-medium tracking-widest text-accent uppercase">
-        {t("eyebrow")}
+    <SectionHeader id="kim" title={t("title")}>
+      <div className="max-w-[68ch] space-y-5 text-body text-ink">
+        <p className="text-lede">{t("body1")}</p>
+        <p className="text-graphite">{t("body2")}</p>
+      </div>
+    </SectionHeader>
+  );
+}
+
+function Honesty() {
+  const t = useTranslations("v4.pages.studio.honesty");
+  const kind = useTranslations("v4.common.work.kind");
+  return (
+    <SectionHeader id="durustluk" title={t("title")}>
+      <p className="max-w-[68ch] text-lede text-ink">{t("body")}</p>
+      <dl className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
+        <div className="max-w-[44ch]">
+          <dt className="text-lg font-medium text-ink">{kind("client")}</dt>
+          <dd className="mt-2 text-body text-graphite">{t("clientBody")}</dd>
+        </div>
+        <div className="max-w-[44ch]">
+          <dt className="text-lg font-medium text-ink">{kind("studio")}</dt>
+          <dd className="mt-2 text-body text-graphite">{t("studioBody")}</dd>
+        </div>
+      </dl>
+      <p className="mt-10 max-w-[68ch] text-body text-graphite">{t("note")}</p>
+      <p className="mt-6 text-body">
+        <Link href="/calismalar" className="link text-ink">
+          {t("link")}
+        </Link>
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-        {t("title")}
-      </h2>
-      <p className="mt-4 text-balance text-lg leading-relaxed text-muted-foreground">
-        {t("body")}
-      </p>
-      <SocialFollow />
-    </Reveal>
+    </SectionHeader>
   );
 }
 
-/**
- * Instagram takip satırı — ikon + kullanıcı adı. Adres tek doğruluk
- * kaynağından (siteConfig.socialLinks) okunur; hesap değişirse yalnızca
- * config güncellenir.
- */
-function SocialFollow() {
-  const t = useTranslations("about.social");
-  const instagram = siteConfig.socialLinks.find((l) => l.icon === "instagram");
-  if (!instagram) return null;
-
-  const handle = instagram.href.split("/").filter(Boolean).pop();
-
+function Direction() {
+  const locale = useLocale();
+  const t = useTranslations("v4.pages.studio.direction");
   return (
-    <div className="mt-8">
-      <p className="text-sm text-muted-foreground">{t("followUs")}</p>
-      <a
-        href={instagram.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-medium transition-colors duration-fast hover:border-accent/40 hover:text-accent"
-      >
-        <Instagram className="h-4 w-4 text-accent" aria-hidden="true" />
-        {handle}
-      </a>
-    </div>
-  );
-}
-
-function MissionVision() {
-  const mission = useTranslations("about.mission");
-  const vision = useTranslations("about.vision");
-
-  return (
-    <MissionVisionGrid
-      items={[
-        { id: "mission", title: mission("title"), body: mission("body") },
-        { id: "vision", title: vision("title"), body: vision("body") },
-      ]}
-    />
-  );
-}
-
-function Values() {
-  const t = useTranslations("about.values");
-  const items = t.raw("items") as ValueItem[];
-  return (
-    <>
-      <SectionHeading eyebrow={t("eyebrow")} title={t("title")} className="mb-12" />
-      <ValuesGrid items={items} />
-    </>
-  );
-}
-
-function AboutCta() {
-  const t = useTranslations("about.cta");
-  return (
-    <CtaSection
-      title={t("title")}
-      subtitle={t("subtitle")}
-      primaryCta={t("primaryCta")}
-      primaryHref="/iletisim"
-    />
+    <SectionHeader id="yon" title={t("title")}>
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
+        <div className="max-w-[44ch]">
+          <dt className="text-base text-graphite">{t("todayLabel")}</dt>
+          <dd className="mt-2 text-lede text-ink">{pick(direction.today, locale)}</dd>
+        </div>
+        <div className="max-w-[44ch]">
+          <dt className="text-base text-graphite">{t("longTermLabel")}</dt>
+          <dd className="mt-2 text-lede text-ink">{pick(direction.longTerm, locale)}</dd>
+        </div>
+      </dl>
+    </SectionHeader>
   );
 }

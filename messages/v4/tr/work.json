@@ -1,1 +1,26 @@
-{}
+{
+  "list": {
+    "metaTitle": "İşler",
+    "metaDescription": "HIZIR Software'in tasarlayıp geliştirdiği müşteri işleri ve stüdyo çalışmaları: bayi portalı, kurumsal site ve tanıtım siteleri.",
+    "title": "İşler",
+    "intro": "Müşterilerimiz için yaptığımız işler ve kendi stüdyo çalışmalarımız. Her işte hangisi olduğu açıkça yazılı.",
+    "closingTitle": "Benzer bir işiniz mi var?",
+    "closingBody": "Ne yapmak istediğinizi kısaca anlatın; kapsamı birlikte netleştirip yazılı teklif hazırlayalım."
+  },
+  "case": {
+    "factsTitle": "Künye",
+    "client": "Müşteri",
+    "sector": "Sektör",
+    "year": "Yıl",
+    "kind": "Tür",
+    "stack": "Teknoloji",
+    "live": "Canlı bağlantı",
+    "challenge": "Sorun",
+    "approach": "Yaklaşım",
+    "highlights": "Öne çıkanlar",
+    "screens": "Ekranlar",
+    "next": "Sonraki iş",
+    "allWork": "Tüm işler",
+    "opensInNewTab": "(yeni sekmede açılır)"
+  }
+}

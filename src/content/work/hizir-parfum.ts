@@ -15,8 +15,8 @@ export const hizirParfum: WorkEntry = {
     "en": "A single-product launch site"
   },
   "summary": {
-    "tr": "500 şişelik numaralı bir extrait için kurgulanmış, ön sipariş listesine yönlendiren tek sayfalık lansman sitesi.",
-    "en": "A one-page launch site for a numbered 500-bottle extrait, built to lead visitors to a pre-order list."
+    "tr": "Kurgusal bir extrait de parfum için hazırladığımız, ziyaretçiyi ön sipariş listesine yönlendiren tek sayfalık lansman sitesi.",
+    "en": "A one-page launch site for a fictional extrait de parfum, built to lead visitors to a pre-order list."
   },
   "challenge": {
     "tr": "Henüz satılmayan, tek bir ürünü olan bir parfüm markası için güven veren bir sayfa gerekiyordu. Ziyaretçi kokuyu deneyemiyor; notaları, kalıcılığı ve fiyatın gerekçesini sayfadan anlamalı. Ağır bir lansman filmi de ilk açılışı yavaşlatmamalıydı.",
@@ -28,12 +28,12 @@ export const hizirParfum: WorkEntry = {
   },
   "highlights": [
     {
-      "tr": "Hero filmi sayfa boşa çıkana kadar indirilmiyor; Save-Data, 2G ve reduced-motion altında hiç indirilmiyor. README'deki yerel ölçüm: LCP 332 ms, CLS 0.",
-      "en": "The hero film is only fetched once the page is idle, and never under Save-Data, 2G or reduced motion. Local measurement in the README: LCP 332 ms, CLS 0."
+      "tr": "Hero filmi sayfa boşa çıkana kadar indirilmiyor; Save-Data, 2G ve reduced-motion altında hiç indirilmiyor.",
+      "en": "The hero film is only fetched once the page is idle, and never under Save-Data, 2G or reduced motion."
     },
     {
-      "tr": "Tek yönlü çekim ffmpeg ile çapraz geçişle 13,74 sn'lik dikişsiz döngüye çevrildi; iki çözünürlükte (4,9 MB / 2,4 MB) sunuluyor.",
-      "en": "A one-directional shot was cross-faded with ffmpeg into a seamless 13.74 s loop, served in two renditions (4.9 MB / 2.4 MB)."
+      "tr": "Tek yönlü film ffmpeg ile çapraz geçişle dikişsiz bir döngüye çevrildi ve iki çözünürlükte sunuluyor.",
+      "en": "A one-directional clip was cross-faded with ffmpeg into a seamless loop and is served in two renditions."
     },
     {
       "tr": "Nota piramidi ok tuşlarıyla gezilen gerçek bir tablist; şişe detay noktaları gerçek butonlar ve aynı bilgi düz metin olarak da var.",
@@ -95,8 +95,8 @@ export const hizirParfum: WorkEntry = {
     {
       "src": "/work/hizir-parfum/desktop-3.webp",
       "alt": {
-        "tr": "On iki saatlik iz grafiği ve konsantrasyon, projeksiyon, kalıcılık değerleri",
-        "en": "Twelve-hour sillage chart with concentration, projection and longevity figures"
+        "tr": "On iki saatlik iz grafiği ve konsantrasyon, projeksiyon, kalıcılık değerleri (kurgu içerik)",
+        "en": "Twelve-hour sillage chart with concentration, projection and longevity figures (placeholder content)"
       },
       "width": 1600,
       "height": 1000,

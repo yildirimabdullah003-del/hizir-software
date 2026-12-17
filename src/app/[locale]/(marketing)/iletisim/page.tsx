@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SectionHeading } from "@/components/sections/section-heading";
+import { Container } from "@/components/site/container";
+import { Grid } from "@/components/site/grid";
+import { PageIntro } from "@/components/pages/page-intro";
 import { ContactForm } from "@/components/sections/contact-form";
-import { ContactInfo } from "@/components/sections/contact-info";
+import { ContactInfo, type ContactChannel } from "@/components/sections/contact-info";
 import { getSiteContact, type SiteContact } from "@/lib/site-contact";
 import { absoluteUrl, localeAlternates } from "@/lib/seo";
 
@@ -15,11 +17,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "contact.hero" });
+  const t = await getTranslations({ locale, namespace: "v4.pages.contact.meta" });
 
   return {
     title: t("title"),
-    description: t("subtitle"),
+    description: t("description"),
     alternates: {
       canonical: absoluteUrl(locale, PATH),
       languages: localeAlternates(PATH),
@@ -39,42 +41,87 @@ export default async function ContactPage({
   const contact = await getSiteContact();
 
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-24 pb-24 sm:pt-32">
-      <ContactHero />
-      <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_22rem]">
-        <ContactForm />
-        <ContactInfoSection contact={contact} />
-      </div>
+    <>
+      <ContactIntro />
+      <Container className="pt-8 pb-24 md:pt-12 md:pb-32">
+        <Grid className="gap-y-16">
+          <FormSection />
+          <div className="md:col-span-4 md:col-start-9">
+            <Channels contact={contact} />
+          </div>
+        </Grid>
+      </Container>
+    </>
+  );
+}
+
+function ContactIntro() {
+  const t = useTranslations("v4.pages.contact");
+  return <PageIntro title={t("title")} intro={t("intro")} />;
+}
+
+function FormSection() {
+  const t = useTranslations("v4.pages.contact");
+  return (
+    <section aria-labelledby="iletisim-form" className="md:col-span-7">
+      <h2 id="iletisim-form" className="mb-6 text-base font-medium text-ink">
+        {t("formTitle")}
+      </h2>
+      <ContactForm />
     </section>
   );
 }
 
-function ContactHero() {
-  const t = useTranslations("contact.hero");
-  return (
-    <SectionHeading
-      eyebrow={t("eyebrow")}
-      title={t("title")}
-      subtitle={t("subtitle")}
-    />
-  );
+/** Telefon değerinden tel: bağlantısı (0545 ... biçimi +90545... olur). */
+function telHref(phone: string, whatsappNumber: string) {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("0")) return `tel:+90${digits.slice(1)}`;
+  if (digits) return `tel:+${digits}`;
+  return `tel:+${whatsappNumber}`;
 }
 
-function ContactInfoSection({ contact }: { contact: SiteContact }) {
-  const t = useTranslations("contact.info");
+function Channels({ contact }: { contact: SiteContact }) {
+  const t = useTranslations("v4.pages.contact");
   const instagram = contact.socialLinks.find((l) => l.icon === "instagram");
   const instagramHandle = instagram?.href.split("/").filter(Boolean).pop();
+
+  const channels: ContactChannel[] = [
+    {
+      label: t("channels.email"),
+      value: contact.contactEmail,
+      href: `mailto:${contact.contactEmail}`,
+    },
+  ];
+  if (contact.whatsappNumber) {
+    channels.push({
+      label: t("channels.whatsapp"),
+      value: contact.phone || `+${contact.whatsappNumber}`,
+      href: `https://wa.me/${contact.whatsappNumber}`,
+      external: true,
+    });
+  }
+  if (contact.phone) {
+    channels.push({
+      label: t("channels.phone"),
+      value: contact.phone,
+      href: telHref(contact.phone, contact.whatsappNumber),
+    });
+  }
+  if (instagram) {
+    channels.push({
+      label: t("channels.instagram"),
+      value: instagramHandle ? `@${instagramHandle}` : "Instagram",
+      href: instagram.href,
+      external: true,
+    });
+  }
+
   return (
     <ContactInfo
-      title={t("title")}
-      email={contact.contactEmail}
-      phone={contact.phone}
-      whatsappHref={`https://wa.me/${contact.whatsappNumber}`}
-      instagramHref={instagram?.href}
-      instagramHandle={instagramHandle}
-      note={t("note")}
-      processTitle={t("processTitle")}
-      processBody={t("processBody")}
+      title={t("channels.title")}
+      channels={channels}
+      nextTitle={t("next.title")}
+      nextBody={t("next.body")}
     />
   );
 }

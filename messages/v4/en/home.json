@@ -1,1 +1,47 @@
-{}
+{
+  "meta": {
+    "title": "HIZIR Software — a software and design studio in Istanbul",
+    "description": "A small software and design studio in Istanbul. We design and build the websites, dealer portals and internal systems businesses use every day."
+  },
+  "opening": {
+    "lines": ["We build the software", "businesses use", "every day."],
+    "lede": "We are a small software and design studio in Istanbul. We design and build websites, dealer portals and internal systems.",
+    "primaryCta": "Tell us about your project",
+    "secondaryCta": "See the work",
+    "factsLabel": "Studio details",
+    "locationLabel": "Location",
+    "statusLabel": "Status",
+    "status": "Currently taking on new work"
+  },
+  "work": {
+    "title": "Work",
+    "intro": "Client projects and studio work. Each card says which is which.",
+    "all": "All work"
+  },
+  "services": {
+    "title": "What we do",
+    "intro": "From the face a business shows the world to the work that runs inside it.",
+    "more": "Services in detail"
+  },
+  "process": {
+    "title": "How we work",
+    "intro": "The same four steps, in the same order, on every project."
+  },
+  "pricing": {
+    "title": "How we price",
+    "intro": "We understand the work before we name a price."
+  },
+  "direction": {
+    "title": "Direction"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Tell us briefly what you want to build, and we will get back to you.",
+    "cta": "Tell us about your project",
+    "channelsLabel": "Direct channels",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "whatsappLink": "Message us on WhatsApp",
+    "phone": "Phone"
+  }
+}

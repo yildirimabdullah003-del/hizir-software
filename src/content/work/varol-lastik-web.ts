@@ -57,8 +57,7 @@ export const varolLastikWeb: WorkEntry = {
     "React 19",
     "TypeScript",
     "Tailwind CSS 4",
-    "lucide-react",
-    "Vercel Blob (ürün görselleri, portal tarafı)"
+    "lucide-react"
   ],
   "liveUrl": null,
   "cover": {
@@ -85,8 +84,8 @@ export const varolLastikWeb: WorkEntry = {
     {
       "src": "/work/varol-lastik-web/desktop-2.webp",
       "alt": {
-        "tr": "Ürün kataloğu: ürün grubu, marka, mevsim ve jant süzgeçleri ile ürün kartları",
-        "en": "Product catalogue: category, brand, season and rim filters next to product cards"
+        "tr": "Ürün kataloğu: ürün grubu, marka, mevsim ve jant süzgeçleri ile ürün kartları (örnek katalog, çizim ürün görselleri)",
+        "en": "Product catalogue: category, brand, season and rim filters next to product cards (sample catalogue, drawn product images)"
       },
       "width": 1600,
       "height": 1000,

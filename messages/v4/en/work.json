@@ -1,1 +1,26 @@
-{}
+{
+  "list": {
+    "metaTitle": "Work",
+    "metaDescription": "Client projects and studio work designed and built by HIZIR Software: a dealer portal, a company website and launch sites.",
+    "title": "Work",
+    "intro": "Projects we built for clients and our own studio work. Each one is clearly marked as one or the other.",
+    "closingTitle": "Have something similar in mind?",
+    "closingBody": "Tell us briefly what you want to build; we will pin down the scope together and send a written quote."
+  },
+  "case": {
+    "factsTitle": "Details",
+    "client": "Client",
+    "sector": "Sector",
+    "year": "Year",
+    "kind": "Type",
+    "stack": "Technology",
+    "live": "Live link",
+    "challenge": "Problem",
+    "approach": "Approach",
+    "highlights": "Highlights",
+    "screens": "Screens",
+    "next": "Next project",
+    "allWork": "All work",
+    "opensInNewTab": "(opens in a new tab)"
+  }
+}

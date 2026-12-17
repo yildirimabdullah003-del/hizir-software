@@ -123,16 +123,6 @@ export const nadideSacAtolyesi: WorkEntry = {
       "device": "desktop"
     },
     {
-      "src": "/work/nadide-sac-atolyesi/cover.webp",
-      "alt": {
-        "tr": "NADİDE Saç Atölyesi ana sayfa girişi",
-        "en": "NADİDE hair studio homepage hero"
-      },
-      "width": 1600,
-      "height": 1000,
-      "device": "desktop"
-    },
-    {
       "src": "/work/nadide-sac-atolyesi/mobile-1.webp",
       "alt": {
         "tr": "Mobilde giriş bölümü",

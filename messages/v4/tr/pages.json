@@ -1,1 +1,71 @@
-{}
+{
+  "shared": {
+    "process": {
+      "title": "Nasıl çalışıyoruz"
+    },
+    "contactInvite": {
+      "title": "İletişim",
+      "heading": "Aklınızdaki işi birkaç cümleyle anlatın.",
+      "body": "Kısa bir kapsam görüşmesiyle başlarız. Görüşmeden sonraki iki iş günü içinde kapsamı ve sabit fiyatı yazılı olarak iletiriz.",
+      "primary": "Projenizi anlatın",
+      "secondary": "İşlere bakın"
+    }
+  },
+  "services": {
+    "meta": {
+      "title": "Hizmetler",
+      "description": "Web siteleri, portallar ve iç sistemler, işletme araçları. HIZIR Software'in yaptığı işler ve her alanda teslim ettikleri."
+    },
+    "title": "Web siteleri, portallar ve işletmelerin her gün kullandığı araçlar.",
+    "intro": "Üç alanda çalışıyoruz. Her birinde tasarımı ve geliştirmeyi birlikte yapıyor, yayından sonra da bakımını sürdürüyoruz.",
+    "deliverablesTitle": "Teslim edilenler",
+    "workTitle": "Bu alandaki işler"
+  },
+  "studio": {
+    "meta": {
+      "title": "Stüdyo",
+      "description": "HIZIR Software, İstanbul'da küçük bir yazılım ve tasarım stüdyosu. Nasıl çalıştığımız, işlerimizi nasıl etiketlediğimiz ve üzerinde çalıştığımız yön."
+    },
+    "title": "İstanbul'da küçük bir yazılım ve tasarım stüdyosu.",
+    "intro": "İşletmelerin her gün gerçekten kullandığı web sitelerini, portalları ve iç sistemleri tasarlıyor ve geliştiriyoruz.",
+    "cityLabel": "Konum",
+    "who": {
+      "title": "Kim olduğumuz",
+      "body1": "Tasarımı ve yazılımı aynı stüdyoda yapıyoruz. Bir ekranın nasıl görüneceğine karar verirken arkasındaki veriyi, yetkileri ve günlük kullanımı da düşünüyoruz.",
+      "body2": "İşimiz, bugün telefonla, mesajla ya da tablolarla yürüyen işleri düzenli bir sisteme taşımak; bir işletmeyi doğru anlatan, hızlı açılan siteler yapmak."
+    },
+    "honesty": {
+      "title": "İşleri nasıl gösteriyoruz",
+      "body": "İşler sayfasındaki her işin yanında iki etiketten biri bulunur. Hangisinin ne anlama geldiğini açıkça yazıyoruz:",
+      "clientBody": "Gerçek bir müşteri için yaptığımız ve kullanımda olan iş.",
+      "studioBody": "Kendi kurduğumuz kurgu markalar üzerinde yaptığımız tasarım ve geliştirme çalışması. Müşteri işi gibi sunmuyoruz.",
+      "note": "Müşteri ekranlarında gerçek kişi, fiyat ve telefon bilgisi yerine örnek veri kullanıyoruz. Görselleri üretken araçlarla hazırlanan işlerde bunu vaka sayfasında belirtiyoruz.",
+      "link": "Tüm işler"
+    },
+    "direction": {
+      "title": "Yön",
+      "todayLabel": "Bugün",
+      "longTermLabel": "Uzun vadede"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "İletişim",
+      "description": "Projenizi anlatın. HIZIR Software'e form, e-posta, WhatsApp, telefon veya Instagram üzerinden ulaşabilirsiniz."
+    },
+    "title": "Projenizi anlatın.",
+    "intro": "Ne yapmak istediğinizi birkaç cümleyle yazmanız yeterli. Mesajınızı okuduktan sonra size kısa bir kapsam görüşmesi öneriyoruz.",
+    "formTitle": "Mesaj gönderin",
+    "channels": {
+      "title": "Doğrudan ulaşın",
+      "email": "E-posta",
+      "whatsapp": "WhatsApp",
+      "phone": "Telefon",
+      "instagram": "Instagram"
+    },
+    "next": {
+      "title": "Sonra ne olur",
+      "body": "Önce kısa bir kapsam görüşmesi yaparız. Görüşmeden sonraki iki iş günü içinde kapsamı, takvimi ve sabit fiyatı yazılı olarak iletiriz."
+    }
+  }
+}

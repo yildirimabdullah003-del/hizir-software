@@ -1,1 +1,71 @@
-{}
+{
+  "shared": {
+    "process": {
+      "title": "How we work"
+    },
+    "contactInvite": {
+      "title": "Contact",
+      "heading": "Tell us about the work you have in mind in a few sentences.",
+      "body": "We start with a short scoping conversation. Within two working days of it, we send the scope and a fixed price in writing.",
+      "primary": "Tell us about your project",
+      "secondary": "See the work"
+    }
+  },
+  "services": {
+    "meta": {
+      "title": "Services",
+      "description": "Websites, portals and internal systems, tools for day-to-day operations. What HIZIR Software does and what each area delivers."
+    },
+    "title": "Websites, portals and the tools businesses use every day.",
+    "intro": "We work in three areas. In each, we do the design and the development together, and we keep caring for the work after launch.",
+    "deliverablesTitle": "What we deliver",
+    "workTitle": "Work in this area"
+  },
+  "studio": {
+    "meta": {
+      "title": "Studio",
+      "description": "HIZIR Software is a small software and design studio in Istanbul. How we work, how we label our work and the direction we are working towards."
+    },
+    "title": "A small software and design studio in Istanbul.",
+    "intro": "We design and build the websites, portals and internal systems that businesses actually use every day.",
+    "cityLabel": "Location",
+    "who": {
+      "title": "Who we are",
+      "body1": "We do design and software in the same studio. When we decide how a screen should look, we also think about the data behind it, who may see what, and how it is used day to day.",
+      "body2": "Our work is moving tasks that run over phone calls, messages or spreadsheets into an orderly system, and building fast sites that describe a business accurately."
+    },
+    "honesty": {
+      "title": "How we show our work",
+      "body": "Every piece of work on the work page carries one of two labels. We state plainly what each one means:",
+      "clientBody": "Work we did for a real client, in use today.",
+      "studioBody": "Design and development work on fictional brands we set up ourselves. We do not present it as client work.",
+      "note": "On client screens we use sample data instead of real names, prices and phone numbers. Where images were made with generative tools, the case page says so.",
+      "link": "All work"
+    },
+    "direction": {
+      "title": "Direction",
+      "todayLabel": "Today",
+      "longTermLabel": "In the long term"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Tell us about your project. Reach HIZIR Software through the form, email, WhatsApp, phone or Instagram."
+    },
+    "title": "Tell us about your project.",
+    "intro": "A few sentences about what you want to do is enough. Once we have read your message, we suggest a short scoping conversation.",
+    "formTitle": "Send a message",
+    "channels": {
+      "title": "Reach us directly",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "phone": "Phone",
+      "instagram": "Instagram"
+    },
+    "next": {
+      "title": "What happens next",
+      "body": "First, a short scoping conversation. Within two working days of it, we send the scope, timeline and a fixed price in writing."
+    }
+  }
+}
