@@ -8,7 +8,7 @@ import { ProcessList } from "@/components/pages/process-list";
 import { ContactInvite } from "@/components/pages/contact-invite";
 import { direction, studioFacts } from "@/content/site";
 import { pick } from "@/content/work";
-import { absoluteUrl, localeAlternates } from "@/lib/seo";
+import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
 
 const PATH = "/hakkimizda";
 
@@ -27,6 +27,12 @@ export async function generateMetadata({
       canonical: absoluteUrl(locale, PATH),
       languages: localeAlternates(PATH),
     },
+    openGraph: buildOpenGraph({
+      locale,
+      path: PATH,
+      title: t("title"),
+      description: t("description"),
+    }),
   };
 }
 

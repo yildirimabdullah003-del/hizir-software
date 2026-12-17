@@ -1,4 +1,8 @@
 {
+  "site": {
+    "name": "HIZIR Software",
+    "tagline": "A software and design studio in Istanbul. We build the websites, portals and internal systems businesses use every day."
+  },
   "nav": {
     "work": "Work",
     "services": "Services",

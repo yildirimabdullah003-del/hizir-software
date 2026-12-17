@@ -4,12 +4,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
-import { absoluteUrl, localeAlternates } from "@/lib/seo";
+import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
 import { getNextWork, getPublishedWork, getWork, pick } from "@/content/work";
 import { Container } from "@/components/site/container";
 import { Grid } from "@/components/site/grid";
 import { SectionHeader } from "@/components/site/section-header";
 import { WorkCard } from "@/components/site/work-card";
+import { CreativeWorkJsonLd } from "@/components/seo/creative-work-json-ld";
 import { CaseFacts } from "@/components/work/case-facts";
 import { CaseNotes } from "@/components/work/case-notes";
 import {
@@ -51,14 +52,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       canonical: absoluteUrl(locale, path),
       languages: localeAlternates(path),
     },
-    openGraph: {
-      type: "article",
+    openGraph: buildOpenGraph({
       locale,
-      url: absoluteUrl(locale, path),
+      path,
+      type: "article",
       title,
       description,
       images: [image],
-    },
+    }),
     twitter: {
       card: "summary_large_image",
       title,
@@ -88,6 +89,7 @@ export default async function CasePage({ params }: { params: Params }) {
 
   return (
     <article>
+      <CreativeWorkJsonLd work={work} locale={locale} />
       <Container className="pt-16 md:pt-24">
         <Grid className="gap-y-6">
           <h1 className="font-display text-headline text-ink md:col-span-9">

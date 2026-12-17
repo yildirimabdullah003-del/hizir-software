@@ -6,7 +6,7 @@ export const contentType = "image/png";
 // Satori (ImageResponse'un render motoru) CSS custom property okuyamaz,
 // bu yüzden accent tonu burada tek seferlik hardcode edilir.
 // globals.css'teki --color-accent değişirse burası da elle güncellenmeli.
-const ACCENT = "#0E5A3A";
+const ACCENT = "#0F6B52";
 
 export default function Icon() {
   return new ImageResponse(

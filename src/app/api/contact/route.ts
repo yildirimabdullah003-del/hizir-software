@@ -24,6 +24,42 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+// --- KVKK: log'a kişisel veri yazılmaz ------------------------------------
+// Ad, e-posta, şirket ve mesaj metni hiçbir koşulda açık metin loglanmaz.
+// Teşhis için yalnızca maskelenmiş e-posta, alan uzunlukları ve hata sebebi.
+
+/** "ayse@example.com" → "a***@e***.com" */
+function maskEmail(email: string): string {
+  const [local = "", domain = ""] = email.split("@");
+  const dot = domain.lastIndexOf(".");
+  const host = dot > 0 ? domain.slice(0, dot) : domain;
+  const tld = dot > 0 ? domain.slice(dot) : "";
+  return `${local.slice(0, 1)}***@${host.slice(0, 1)}***${tld}`;
+}
+
+function describeSubmission(p: {
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+}) {
+  return {
+    email: maskEmail(p.email),
+    nameLength: p.name.length,
+    hasCompany: Boolean(p.company),
+    messageLength: p.message.length,
+  };
+}
+
+/** Hata nesnesinden yalnızca sebep (ad/kod); Prisma mesajları girdi değerlerini içerebilir. */
+function errorReason(err: unknown): string {
+  if (err && typeof err === "object") {
+    const { name, code } = err as { name?: unknown; code?: unknown };
+    return [name, code].filter((v) => typeof v === "string").join(" ") || "unknown";
+  }
+  return "unknown";
+}
+
 type ContactPayload = {
   name: string;
   email: string;
@@ -77,14 +113,14 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error(
       "[contact] Mesaj veritabanına KAYDEDİLEMEDİ (e-posta yine de denenecek):",
-      err
+      errorReason(err)
     );
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;
 
-  // RESEND_API_KEY tanımlı değilse e-posta gönderilmez; talep sunucu loguna
-  // düşer ki form akışı geliştirme ortamında da uçtan uca test edilebilsin.
+  // RESEND_API_KEY tanımlı değilse e-posta gönderilmez. Log'a yalnızca
+  // maskelenmiş özet düşer (kişisel veri değil); akış yine uçtan uca test edilebilir.
   // ÜRETİMDE bu durum bir yapılandırma hatasıdır ve lead kaybı demektir —
   // o yüzden orada error seviyesinde bağırır.
   if (!resendApiKey) {
@@ -94,16 +130,20 @@ export async function POST(request: Request) {
           "form mesajları e-posta olarak İLETİLMİYOR" +
           (submissionId
             ? "; mesaj veritabanına kaydedildi (admin panel > Mesajlar)."
-            : ", yalnızca loglanıyor:"),
-        submissionId ? { submissionId } : { name, email, company, message }
+            : " ve veritabanına da kaydedilemedi; mesaj KAYBOLDU:"),
+        submissionId
+          ? { submissionId }
+          : describeSubmission({ name, email, company, message })
       );
     } else {
       console.warn(
         "[contact] RESEND_API_KEY tanımlı değil" +
           (submissionId
             ? "; mesaj yalnızca veritabanına kaydedildi."
-            : ", mesaj yalnızca loglanıyor:"),
-        submissionId ? { submissionId } : { name, email, company, message }
+            : " ve veritabanı yok; mesaj saklanmadı:"),
+        submissionId
+          ? { submissionId }
+          : describeSubmission({ name, email, company, message })
       );
     }
     return NextResponse.json({ ok: true, delivered: false });
@@ -137,7 +177,10 @@ export async function POST(request: Request) {
   });
 
   if (!response.ok) {
-    console.error("[contact] Resend isteği başarısız oldu:", await response.text());
+    console.error("[contact] Resend isteği başarısız oldu:", response.status, {
+      submissionId,
+      email: maskEmail(email),
+    });
     // Mesaj DB'ye kaydedildiyse lead güvende — kullanıcıya hata gösterip
     // formu tekrar doldurtmak yerine başarı dönülür.
     if (submissionId) {
@@ -155,7 +198,7 @@ export async function POST(request: Request) {
         data: { emailDelivered: true },
       });
     } catch (err) {
-      console.error("[contact] emailDelivered güncellenemedi:", err);
+      console.error("[contact] emailDelivered güncellenemedi:", errorReason(err));
     }
   }
 

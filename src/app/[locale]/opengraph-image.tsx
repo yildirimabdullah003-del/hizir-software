@@ -5,12 +5,40 @@ import { routing } from "@/i18n/routing";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// bkz. src/app/icon.tsx — Satori CSS custom property okuyamadığı için hardcode.
-const ACCENT = "#0E5A3A";
-const INK = "#0a0a0b";
+// v4 renkleri (docs/redesign-v4/DESIGN.md). Satori CSS custom property
+// okuyamadığı için hardcode; globals.css ile senkron tutulmalı.
+const PAPER = "#FFFFFF";
+const INK = "#1D1D1F";
+const GRAPHITE = "#5F5F5C";
+const HIZIR = "#0F6B52";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+type FontWeight = 400 | 500;
+
+/**
+ * Google Fonts'tan yalnızca görselde geçen glifleri içeren TTF alt kümesini
+ * çeker (next/og deseni; Satori woff2 okuyamaz). Görsel build sırasında
+ * statik üretilir. Ağ yoksa null döner ve Satori'nin varsayılan fontuna düşülür.
+ */
+async function loadGoogleFont(
+  family: string,
+  axes: string,
+  text: string
+): Promise<ArrayBuffer | null> {
+  try {
+    const url = `https://fonts.googleapis.com/css2?family=${family}:${axes}&text=${encodeURIComponent(text)}`;
+    // Tarayıcı olmayan bir user-agent ile Google woff2 yerine truetype verir.
+    const css = await (await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } })).text();
+    const src = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
+    if (!src) return null;
+    const res = await fetch(src);
+    return res.ok ? await res.arrayBuffer() : null;
+  } catch {
+    return null;
+  }
 }
 
 export default async function OpengraphImage({
@@ -19,7 +47,23 @@ export default async function OpengraphImage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "site" });
+  const [home, site] = await Promise.all([
+    getTranslations({ locale, namespace: "v4.home.opening" }),
+    getTranslations({ locale, namespace: "v4.common.site" }),
+  ]);
+
+  // Ana sayfanın açılış cümlesi, aynı satır kırılımlarıyla.
+  const lines = home.raw("lines") as string[];
+  const name = site("name");
+
+  const [serif, grotesk] = await Promise.all([
+    loadGoogleFont("Newsreader", "opsz,wght@72,400", lines.join(" ")),
+    loadGoogleFont("Schibsted+Grotesk", "wght@500", name),
+  ]);
+
+  const fonts: { name: string; data: ArrayBuffer; weight: FontWeight; style: "normal" }[] = [];
+  if (serif) fonts.push({ name: "Newsreader", data: serif, weight: 400, style: "normal" });
+  if (grotesk) fonts.push({ name: "Schibsted Grotesk", data: grotesk, weight: 500, style: "normal" });
 
   return new ImageResponse(
     (
@@ -29,36 +73,47 @@ export default async function OpengraphImage({
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: 80,
-          background: INK,
-          color: "#ffffff",
-          fontFamily: "sans-serif",
+          justifyContent: "space-between",
+          padding: "72px 80px",
+          background: PAPER,
+          color: INK,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 40 }}>
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: 10,
-              background: ACCENT,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            H
-          </div>
-          <div style={{ fontSize: 30, fontWeight: 600 }}>{t("name")}</div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontFamily: serif ? "Newsreader" : "serif",
+            fontSize: 92,
+            fontWeight: 400,
+            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          {lines.map((line) => (
+            <div key={line} style={{ display: "flex" }}>
+              {line}
+            </div>
+          ))}
         </div>
-        <div style={{ fontSize: 54, fontWeight: 700, lineHeight: 1.2, maxWidth: 950 }}>
-          {t("tagline")}
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            fontFamily: grotesk ? "Schibsted Grotesk" : "sans-serif",
+            fontSize: 28,
+            fontWeight: 500,
+            color: GRAPHITE,
+          }}
+        >
+          {/* Tek vurgu: Hızır yeşili kare. */}
+          <div style={{ width: 16, height: 16, background: HIZIR }} />
+          <div style={{ display: "flex", color: INK }}>{name}</div>
         </div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: fonts.length > 0 ? fonts : undefined }
   );
 }

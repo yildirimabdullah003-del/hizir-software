@@ -1,3 +1,5 @@
+> **Superseded by docs/redesign-v4 (2026-12-17).** Bu belge v4 öncesi ürün anlatısını (restoran/QR odaklı) anlatır; güncel konum, bilgi mimarisi ve tasarım için `docs/redesign-v4/` esas alınır.
+
 # HIZIR Software — Proje Devir (Handoff) Dokümanı
 
 > Son güncelleme: 2026-07-11

@@ -10,7 +10,7 @@ import {
 } from "@/components/home/home-sections";
 import { HomeContact } from "@/components/home/contact-block";
 import { getSiteContact } from "@/lib/site-contact";
-import { absoluteUrl, localeAlternates } from "@/lib/seo";
+import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
 
 /**
  * v4 ana sayfa (docs/redesign-v4/DESIGN.md "Bilgi mimarisi"):
@@ -35,6 +35,11 @@ export async function generateMetadata({
       canonical: absoluteUrl(locale),
       languages: localeAlternates(),
     },
+    openGraph: buildOpenGraph({
+      locale,
+      title: t("title"),
+      description: t("description"),
+    }),
   };
 }
 

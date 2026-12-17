@@ -7,7 +7,7 @@ import { PageIntro } from "@/components/pages/page-intro";
 import { ContactForm } from "@/components/sections/contact-form";
 import { ContactInfo, type ContactChannel } from "@/components/sections/contact-info";
 import { getSiteContact, type SiteContact } from "@/lib/site-contact";
-import { absoluteUrl, localeAlternates } from "@/lib/seo";
+import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
 
 const PATH = "/iletisim";
 
@@ -26,6 +26,12 @@ export async function generateMetadata({
       canonical: absoluteUrl(locale, PATH),
       languages: localeAlternates(PATH),
     },
+    openGraph: buildOpenGraph({
+      locale,
+      path: PATH,
+      title: t("title"),
+      description: t("description"),
+    }),
   };
 }
 

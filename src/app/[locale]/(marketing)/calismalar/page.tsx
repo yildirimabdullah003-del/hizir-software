@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { absoluteUrl, localeAlternates } from "@/lib/seo";
+import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
 import { getPublishedWork } from "@/content/work";
 import { Container } from "@/components/site/container";
 import { Grid } from "@/components/site/grid";
@@ -24,6 +24,12 @@ export async function generateMetadata({
       canonical: absoluteUrl(locale, PATH),
       languages: localeAlternates(PATH),
     },
+    openGraph: buildOpenGraph({
+      locale,
+      path: PATH,
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+    }),
   };
 }
 

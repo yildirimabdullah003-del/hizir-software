@@ -6,12 +6,12 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
-import { getServiceSlug, isServiceDetailSlug } from "@/config/services";
 import { getSiteContact } from "@/lib/site-contact";
-import { absoluteUrl, localeAlternates } from "@/lib/seo";
+import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
+import { serviceAreas } from "@/content/site";
+import { pick } from "@/content/work";
 import { Analytics } from "@vercel/analytics/react";
 import { PageTracker } from "@/components/analytics/page-tracker";
-import { MotionProvider } from "@/components/motion/motion-provider";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import "../globals.css";
 
@@ -39,7 +39,7 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0E5A3A",
+  themeColor: "#0F6B52",
 };
 
 export async function generateMetadata({
@@ -48,7 +48,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "site" });
+  const t = await getTranslations({ locale, namespace: "v4.common.site" });
 
   // Google Search Console doğrulaması: token Vercel env'ine girilince
   // <meta name="google-site-verification"> otomatik eklenir (kod değişmez).
@@ -58,7 +58,7 @@ export async function generateMetadata({
     metadataBase: new URL(siteConfig.url),
     title: {
       default: t("name"),
-      template: `%s · ${t("name")}`,
+      template: `%s — ${t("name")}`,
     },
     description: t("tagline"),
     alternates: {
@@ -78,14 +78,11 @@ export async function generateMetadata({
     ...(googleVerification
       ? { verification: { google: googleVerification } }
       : {}),
-    openGraph: {
-      type: "website",
+    openGraph: buildOpenGraph({
       locale,
-      url: absoluteUrl(locale),
-      siteName: t("name"),
       title: t("name"),
       description: t("tagline"),
-    },
+    }),
     twitter: {
       card: "summary_large_image",
       title: t("name"),
@@ -111,21 +108,17 @@ export default async function LocaleLayout({
   // Statik üretim için aktif dili bildir.
   setRequestLocale(locale);
 
-  const [t, servicesT, contact] = await Promise.all([
-    getTranslations({ locale, namespace: "site" }),
-    getTranslations({ locale, namespace: "services" }),
+  const [t, contact] = await Promise.all([
+    getTranslations({ locale, namespace: "v4.common.site" }),
     getSiteContact(),
   ]);
 
-  // Yapılandırılmış veri için hizmet listesi: kendi detay sayfası olan
-  // hizmetleri (isim + mutlak URL) makesOffer'a çevir.
-  const serviceItems = (servicesT.raw("items") as { id: string; title: string }[])
-    .map((item) => {
-      const slug = getServiceSlug(item.id);
-      if (!slug || !isServiceDetailSlug(slug)) return null;
-      return { name: item.title, url: absoluteUrl(locale, `/hizmetler/${slug}`) };
-    })
-    .filter((s): s is { name: string; url: string } => s !== null);
+  // Yapılandırılmış veri için hizmet listesi: v4'te hizmetlerin tek sayfası
+  // var (/hizmetler); üç alanın her biri o sayfaya işaret eder.
+  const serviceItems = serviceAreas.map((area) => ({
+    name: pick(area.title, locale),
+    url: absoluteUrl(locale, "/hizmetler"),
+  }));
 
   return (
     <html lang={locale} className={`${newsreader.variable} ${grotesk.variable}`} suppressHydrationWarning>
@@ -140,7 +133,7 @@ export default async function LocaleLayout({
           services={serviceItems}
         />
         <NextIntlClientProvider>
-          <MotionProvider>{children}</MotionProvider>
+          {children}
         </NextIntlClientProvider>
         {/* Kendi barındırdığımız gizlilik dostu sayfa-görüntüleme takibi
             (panel grafikleri için) + Vercel Web Analytics. İkisi de çerezsiz

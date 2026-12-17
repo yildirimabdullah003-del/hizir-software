@@ -26,11 +26,13 @@ export function OrganizationJsonLd({
   email?: string;
   /** Sosyal profil URL'leri (Instagram vb.) — Schema.org sameAs. */
   sameAs?: string[];
-  /** Sunulan hizmetler (isim + detay URL'i) — makesOffer için. */
+  /** Sunulan hizmet alanları (isim + /hizmetler URL'i) — makesOffer için. */
   services?: ServiceOffer[];
 }) {
   const orgId = `${siteConfig.url}#organization`;
-  const logoUrl = `${siteConfig.url}/icon`;
+  // Google logo için en az 112px ister; /icon 32px olduğundan 180px'lik
+  // apple-icon kullanılır (aynı işaret, src/app/apple-icon.tsx).
+  const logoUrl = `${siteConfig.url}/apple-icon`;
 
   const organization: Record<string, unknown> = {
     "@type": ["Organization", "ProfessionalService"],

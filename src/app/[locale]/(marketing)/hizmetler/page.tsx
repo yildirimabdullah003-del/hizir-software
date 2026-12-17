@@ -6,7 +6,7 @@ import { ServiceAreaSection } from "@/components/pages/service-area-section";
 import { ProcessList } from "@/components/pages/process-list";
 import { ContactInvite } from "@/components/pages/contact-invite";
 import { serviceAreas } from "@/content/site";
-import { absoluteUrl, localeAlternates } from "@/lib/seo";
+import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
 
 const PATH = "/hizmetler";
 
@@ -25,6 +25,12 @@ export async function generateMetadata({
       canonical: absoluteUrl(locale, PATH),
       languages: localeAlternates(PATH),
     },
+    openGraph: buildOpenGraph({
+      locale,
+      path: PATH,
+      title: t("title"),
+      description: t("description"),
+    }),
   };
 }
 
