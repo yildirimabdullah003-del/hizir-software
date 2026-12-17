@@ -2,25 +2,18 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * HIZIR marka işareti — kullanıcının verdiği H görseli olduğu gibi
- * (siyah zemin, beyaz H, altın kıvrım). Kırpılmaz; `size` kenarlı kare
- * siyah alanın tam ortasına oranı korunarak (170:256) yerleşir.
+ * HIZIR marka işareti — kullanıcının verdiği H görselinden, H tam ortada
+ * kalacak şekilde yakınlaştırılmış kare kesit (siyah zemin, beyaz H,
+ * altın kıvrım). `size` kenarlı, köşeleri yuvarlak kare.
  */
 export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
   return (
     <span
-      className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[7px] bg-black", className)}
+      className={cn("inline-flex shrink-0 overflow-hidden rounded-[7px] bg-black", className)}
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      <Image
-        src="/brand/hizir-h.png"
-        alt=""
-        width={170}
-        height={256}
-        className="h-full w-auto object-contain"
-        sizes={`${size}px`}
-      />
+      <Image src="/brand/hizir-h-square.png" alt="" width={size} height={size} className="h-full w-full" />
     </span>
   );
 }
