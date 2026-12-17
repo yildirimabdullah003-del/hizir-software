@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/site/container";
+import { LogoMark } from "@/components/layout/logo-mark";
 import { Grid } from "@/components/site/grid";
 import type { SiteContact } from "@/lib/site-contact";
 
@@ -19,7 +20,8 @@ export function SiteFooter({ contact }: { contact: SiteContact }) {
       <Container className="py-16">
         <Grid className="gap-y-10">
           <div className="md:col-span-5">
-            <Link href="/" className="font-medium text-night-ink">
+            <Link href="/" className="inline-flex items-center gap-3 font-medium text-night-ink">
+              <LogoMark size={32} className="ring-1 ring-white/15" />
               HIZIR Software
             </Link>
             <p className="mt-2 max-w-sm text-night-graphite">{t("footer.statement")}</p>
