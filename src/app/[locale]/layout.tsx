@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Newsreader, Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -15,9 +15,18 @@ import { MotionProvider } from "@/components/motion/motion-provider";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import "../globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+// v4 tipografi (docs/redesign-v4/DESIGN.md): serif başlık + grotesk gövde.
+// latin-ext alt kümesi Türkçe karakterler (ğ, ş, ı, İ) için şart.
+const newsreader = Newsreader({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-newsreader",
+  axes: ["opsz"],
+  display: "swap",
+});
+
+const grotesk = Schibsted_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-grotesk",
   display: "swap",
 });
 
@@ -119,7 +128,7 @@ export default async function LocaleLayout({
     .filter((s): s is { name: string; url: string } => s !== null);
 
   return (
-    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+    <html lang={locale} className={`${newsreader.variable} ${grotesk.variable}`} suppressHydrationWarning>
       <body>
         <OrganizationJsonLd
           name={t("name")}

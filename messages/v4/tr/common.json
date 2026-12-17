@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "work": "İşler",
+    "services": "Hizmetler",
+    "studio": "Stüdyo",
+    "contact": "İletişim",
+    "cta": "Projenizi anlatın",
+    "mainNav": "Ana gezinme",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "languageSwitcher": "Dil seçimi",
+    "skipToContent": "İçeriğe geç",
+    "home": "HIZIR Software ana sayfa"
+  },
+  "footer": {
+    "statement": "İstanbul'da küçük bir yazılım ve tasarım stüdyosu.",
+    "pagesTitle": "Sayfalar",
+    "contactTitle": "İletişim",
+    "legalTitle": "Yasal",
+    "privacy": "Gizlilik",
+    "terms": "Kullanım koşulları",
+    "rights": "Tüm hakları saklıdır."
+  },
+  "work": {
+    "kind": {
+      "client": "Müşteri işi",
+      "studio": "Stüdyo çalışması"
+    },
+    "sampleData": "Ekranlardaki veriler örnektir.",
+    "generatedImagery": "Görseller üretken araçlarla hazırlanmıştır.",
+    "viewCase": "Vakayı incele"
+  }
+}

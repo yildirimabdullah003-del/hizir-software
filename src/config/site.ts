@@ -32,12 +32,12 @@ export const siteConfig = {
   phone: "0545 936 33 47",
   // wa.me uluslararası biçim ister (başında + veya 0 olmadan).
   whatsappNumber: "905459363347",
-  // "Hakkımızda" bilinçli olarak rafa kaldırıldı (sayfa URL'den erişilebilir
-  // kalır, menüde gösterilmez) — bilgi almak isteyen WhatsApp hattını kullanır.
+  // v4 ana gezinme (docs/redesign-v4/DESIGN.md "Bilgi mimarisi").
+  // Etiketler messages/v4/<locale>/common.json → nav.<key>.
   navItems: [
-    { key: "home", href: "/" },
+    { key: "work", href: "/calismalar" },
     { key: "services", href: "/hizmetler" },
-    { key: "pricing", href: "/#fiyatlandirma" },
+    { key: "studio", href: "/hakkimizda" },
     { key: "contact", href: "/iletisim" },
   ],
   // Footer'daki sosyal ikonlar. Yalnızca gerçekten var olan hesaplar eklenir.

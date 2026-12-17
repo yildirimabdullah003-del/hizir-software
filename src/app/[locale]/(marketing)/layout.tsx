@@ -29,7 +29,7 @@ export default async function MarketingLayout({
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
-      <main className="flex-1">
+      <main id="icerik" className="flex-1">
         {children}
       </main>
       <SiteFooter contact={contact} />

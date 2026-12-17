@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "work": "Work",
+    "services": "Services",
+    "studio": "Studio",
+    "contact": "Contact",
+    "cta": "Tell us about your project",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "languageSwitcher": "Language",
+    "skipToContent": "Skip to content",
+    "home": "HIZIR Software home"
+  },
+  "footer": {
+    "statement": "A small software and design studio in Istanbul.",
+    "pagesTitle": "Pages",
+    "contactTitle": "Contact",
+    "legalTitle": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "rights": "All rights reserved."
+  },
+  "work": {
+    "kind": {
+      "client": "Client work",
+      "studio": "Studio work"
+    },
+    "sampleData": "Screens show sample data.",
+    "generatedImagery": "Imagery was prepared with generative tools.",
+    "viewCase": "View case"
+  }
+}
