@@ -1,0 +1,116 @@
+{
+  "slug": "varol-bayi-portali",
+  "kind": "client",
+  "client": "Varol Lastik",
+  "sector": { "tr": "Lastik toptan satış", "en": "Wholesale tyre distribution" },
+  "year": 2026,
+  "title": { "tr": "B2B Bayi Portalı", "en": "B2B Dealer Portal" },
+  "summary": {
+    "tr": "Varol Lastik bayilerinin kendilerine özel fiyatlarla ürün bulup sipariş verdiği, cari hesaplarını takip ettiği web portalı ve yönetim paneli.",
+    "en": "A web portal and admin panel where Varol Lastik's dealers find tyres at their own prices, place orders and follow their account balance."
+  },
+  "challenge": {
+    "tr": "Bayi siparişleri telefon ve mesajla yürüyordu; her bayinin fiyatı farklıydı ve stok bilgisi anlık paylaşılamıyordu. Bayiler ebatı her seferinde farklı biçimde yazıyor, doğru ürünü bulmak zaman alıyordu. Aynı katalog, fiyat ve stok gibi ticari bilgileri açığa çıkarmadan kurumsal web sitesinde de gösterilmeliydi.",
+    "en": "Dealer orders ran over phone calls and messages; every dealer had a different price and stock could not be shared in real time. Dealers typed tyre sizes in many formats, so finding the right product was slow. The same catalogue also had to appear on the public website without exposing prices or stock levels."
+  },
+  "approach": {
+    "tr": "Ürün özelliklerini koda gömmek yerine veriden tanımlanan bir özellik sistemi kurduk; filtreler bu tanımlardan otomatik oluşuyor. Fiyat tek liste fiyatı üzerine bayiye özel istisnalarla çözülüyor, nakit ve kart fiyatı aynı yerden hesaplanıyor. Siparişler tek bir veritabanı işleminde oluşuyor: stok koşullu düşülüyor, kalemler ad ve fiyatın o anki kopyasını saklıyor. Portal, fiyatsız bir genel API ile Varol Lastik'in web sitesini de besliyor.",
+    "en": "Instead of hard-coding product properties, we built a data-defined attribute system; catalogue filters are generated from those definitions. Pricing is a single list price with per-dealer overrides, and cash and card prices come from one function. Orders are created in a single database transaction: stock is decremented conditionally and each line stores a snapshot of name and price. The portal also feeds Varol Lastik's public website through a price-free public API."
+  },
+  "highlights": [
+    {
+      "tr": "Dinamik özellik sistemi: Ebat, Mevsim, Desen gibi alanlar AttributeDefinition tablosunda tanımlı; yeni bir sektörde kod değil veri değişiyor.",
+      "en": "Dynamic attribute system: fields like Size, Season and Pattern live in an AttributeDefinition table, so a new sector means new data, not new code."
+    },
+    {
+      "tr": "Ebat arama normalizasyonu: 205/55R16, 205 55 16 ve 2055516 aynı ürünü buluyor; Türkçe karakterler de sadeleştirilerek aranıyor.",
+      "en": "Size search normalisation: 205/55R16, 205 55 16 and 2055516 all find the same product, with Turkish characters folded for search."
+    },
+    {
+      "tr": "Bayiye özel fiyat: liste fiyatı üzerine CustomerPrice istisnası; liste, sepet ve sipariş aynı fiyat fonksiyonunu kullanıyor.",
+      "en": "Dealer-specific pricing: CustomerPrice overrides on top of the list price; listing, cart and checkout all use the same price function."
+    },
+    {
+      "tr": "Aralıklı stok gösterimi: bayi kesin adet yerine \"Stokta 20+\", \"Son 4 adet\", \"Tükendi\" görüyor; eşikler yönetim panelinden ayarlanıyor.",
+      "en": "Banded stock display: dealers see \"20+ in stock\", \"Last 4\" or \"Sold out\" instead of exact counts; thresholds are set from the admin panel."
+    },
+    {
+      "tr": "Sipariş snapshot'ı ve güvenli stok düşümü: kalemler ürün adı ve birim fiyatı kopyalıyor, stok koşullu güncellemeyle eksiye düşmüyor.",
+      "en": "Order snapshots and safe stock updates: lines copy product name and unit price, and conditional updates keep stock from going negative."
+    },
+    {
+      "tr": "Bayi girişi telefonla: ilk girişte SMS kodu, sonra şifre. SMS katmanı sağlayıcıdan bağımsız; giriş denemeleri hesap ve IP bazında sınırlı.",
+      "en": "Phone-based dealer login: SMS code on first sign-in, then a password. The SMS layer is provider-agnostic, and login attempts are rate-limited per account and per IP."
+    },
+    {
+      "tr": "Web sitesi portaldan canlı besleniyor: /api/genel uç noktaları fiyat ve stok adedi vermeden katalog sunuyor, yanıtlar 5 dakika önbellekte tutuluyor.",
+      "en": "The website is fed live by the portal: /api/genel endpoints serve the catalogue without prices or stock counts, cached for 5 minutes."
+    }
+  ],
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS 4",
+    "Prisma 6",
+    "PostgreSQL (Neon)",
+    "iron-session",
+    "Zod",
+    "Vercel Blob",
+    "Web Push",
+    "Vercel"
+  ],
+  "liveUrl": "https://b2b-varollastik.com",
+  "images": [
+    {
+      "file": "desktop-1.webp",
+      "alt": {
+        "tr": "Bayi anasayfası: ebat arama kutusu, bakiye ve açık sipariş özeti, kampanyalı ürünler (örnek veri)",
+        "en": "Dealer home: size search, balance and open order summary, featured products (sample data)"
+      }
+    },
+    {
+      "file": "desktop-2.webp",
+      "alt": {
+        "tr": "\"205 55 16\" araması 205/55R16 ebatlı ürünleri buluyor; marka, desen ve mevsim filtreleri (örnek veri)",
+        "en": "Searching \"205 55 16\" finds 205/55R16 tyres; brand, pattern and season filters (sample data)"
+      }
+    },
+    {
+      "file": "desktop-3.webp",
+      "alt": {
+        "tr": "Bayi sipariş detayı: durum adımları, kalemler ve sipariş anındaki birim fiyatlar (örnek veri)",
+        "en": "Dealer order detail: status steps, line items and unit prices captured at order time (sample data)"
+      }
+    },
+    {
+      "file": "desktop-4.webp",
+      "alt": {
+        "tr": "Yönetim paneli özeti: aylık satış, onay bekleyen siparişler, bakiyeler ve kritik stok (örnek veri)",
+        "en": "Admin dashboard: monthly sales, pending orders, balances and low stock (sample data)"
+      }
+    },
+    {
+      "file": "desktop-5.webp",
+      "alt": {
+        "tr": "Yönetim panelinde özellik tanımları: filtreler bu tanımlardan oluşuyor",
+        "en": "Attribute definitions in the admin panel: catalogue filters are generated from them"
+      }
+    },
+    {
+      "file": "mobile-1.webp",
+      "alt": {
+        "tr": "Mobilde ebat araması ve alt gezinme çubuğu (örnek veri)",
+        "en": "Size search on mobile with bottom navigation (sample data)"
+      }
+    },
+    {
+      "file": "mobile-2.webp",
+      "alt": {
+        "tr": "Mobil bayi anasayfası: bakiye ve açık sipariş kartları (örnek veri)",
+        "en": "Mobile dealer home: balance and open order cards (sample data)"
+      }
+    }
+  ],
+  "notes": "GÖRSEL YOLU: Yol 1 (yerel çalıştırma) kullanıldı; hazır Instagram ekran görüntüleri KULLANILMADI, maskeleme gerekmedi. Portal konteynerde PostgreSQL 16 + prisma/seed.ts ile çalıştırıldı ve tamamen uydurma veriyle dolduruldu: bayiler 'Demo Oto Lastik', 'Örnek Otomotiv', 'Demo Lastik Merkezi', 'Test Oto Servis', 'Numune Lastik'; telefonlar 0555 000 00 0X; yönetici 'Demo Yönetici' / admin@ornek.test. Orijinal seed.ts'teki gerçek e-posta, telefon ve kişi adı çalıştırmadan önce sahteleriyle değiştirildi; ekranlarda gerçek kişi, firma, telefon ya da e-posta yok. Fiyatlar seed'deki örnek liste fiyatları; sipariş, cari ve özel fiyat kayıtları demo betiğiyle üretildi. Sitede ekran görüntülerinin yanına 'örnek veri' ibaresi konmalı. Ürün fotoğrafları portalın kendi public/images/products klasöründen; bir görselde BMW jant logosu görünüyor (desktop-2, mobile-1). ÇALIŞTIRMA İÇİN YAPILAN YEREL DEĞİŞİKLİKLER (yalnızca konteyner kopyasında, kullanıcının diskine hiçbir şey yazılmadı): Prisma motor indirmesi engelli olduğu için engineType='client' + @prisma/adapter-pg; Google Fonts engelli olduğu için aynı fontlar (Barlow, Barlow Semi Condensed, Geist Mono) @fontsource üzerinden yerelden yüklendi; görünüm aynı. Kod production modunda (next build/start) çalıştırıldığı için SMS mock kodu ekranda gösterilmez (kod tasarımı gereği); bayi şifresi demo verisinde doğrudan tanımlandı, SMS ilk giriş ekranı yakalanmadı. Giriş sayfası (d-giris) da yakalandı ama seçilmedi. DOĞRULANAMAYANLAR: liveUrl 'https://b2b-varollastik.com' instagram/README.md'deki 'canlı giriş sayfası (b2b-varollastik.com)' notu ve push/server.ts'teki bildirim@b2b-varollastik.com adresinden çıkarıldı; ağ erişimiyle doğrulanmadı, yayından önce tarayıcıda açılıp kontrol edilmeli. README'deki 'en geç 5 dakikada siteye yansır' bilgisi varol-lastik-web/README.md ve respond.ts'teki s-maxage=300 ile tutarlı. README'ye göre üretimde gerçek SMS sağlayıcı henüz bağlı değil: canlıda SMS ile ilk giriş kapalı, bayi şifrelerini yönetici belirliyor. Highlights'taki SMS maddesi kodda var ama canlıda aktif değil; metin buna göre yumuşatılabilir. 'Faz 5' (tekrar sipariş, PWA) README'de yol haritası olarak geçiyor; vakada iddia edilmedi. Kullanıcı sayısı, sipariş hacmi gibi ölçümler yok, yazılmadı."
+}
