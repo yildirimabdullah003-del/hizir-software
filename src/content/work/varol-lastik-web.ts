@@ -61,94 +61,75 @@ export const varolLastikWeb: WorkEntry = {
   ],
   "liveUrl": null,
   "cover": {
-    "src": "/work/varol-lastik-web/cover.webp",
+    "src": "/work/varol-lastik-web/portal-cover.webp",
     "alt": {
-      "tr": "Varol Lastik ana sayfası: ebat araması ve yazılan ebadın parçalara ayrılmış hali",
-      "en": "Varol Lastik home page: size search with the typed size broken into its parts"
+      "tr": "Bayi portalında kampanyalı ürünler: marka, desen, araç tipi ve mevsim süzgeçleri (fiyatlar gizlendi)",
+      "en": "Campaign products in the dealer portal: brand, pattern, vehicle type and season filters (prices hidden)"
     },
     "width": 1600,
-    "height": 1000,
+    "height": 615,
     "device": "desktop"
   },
   "images": [
     {
-      "src": "/work/varol-lastik-web/desktop-1.webp",
+      "src": "/work/varol-lastik-web/portal-1.webp",
       "alt": {
-        "tr": "Varol Lastik ana sayfası: ebat araması ve yazılan ebadın parçalara ayrılmış hali",
-        "en": "Varol Lastik home page: size search with the typed size broken into its parts"
+        "tr": "Bayi portalında kampanyalı ürünler: marka, desen, araç tipi ve mevsim süzgeçleri (fiyatlar gizlendi)",
+        "en": "Campaign products in the dealer portal: brand, pattern, vehicle type and season filters (prices hidden)"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 615,
       "device": "desktop"
     },
     {
-      "src": "/work/varol-lastik-web/desktop-2.webp",
+      "src": "/work/varol-lastik-web/portal-2.webp",
       "alt": {
-        "tr": "Ürün kataloğu: ürün grubu, marka, mevsim ve jant süzgeçleri ile ürün kartları (örnek katalog, çizim ürün görselleri)",
-        "en": "Product catalogue: category, brand, season and rim filters next to product cards (sample catalogue, drawn product images)"
+        "tr": "Ürün detayı: ebat, desen, mevsim ve üretim yılı (fiyat gizlendi)",
+        "en": "Product detail: size, pattern, season and production year (price hidden)"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 625,
       "device": "desktop"
     },
     {
-      "src": "/work/varol-lastik-web/desktop-3.webp",
+      "src": "/work/varol-lastik-web/portal-3.webp",
       "alt": {
-        "tr": "Ürün detay sayfası: teknik özellikler tablosu ve bayi girişi yönlendirmesi",
-        "en": "Product page: spec table and a link to dealer login"
+        "tr": "Yönetim panelinde ürün listesi: marka, kategori, stok ve durum (fiyatlar gizlendi)",
+        "en": "Product list in the admin panel: brand, category, stock and status (prices hidden)"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 666,
       "device": "desktop"
     },
     {
-      "src": "/work/varol-lastik-web/desktop-4.webp",
+      "src": "/work/varol-lastik-web/portal-4.webp",
       "alt": {
-        "tr": "Ana sayfada markalar ve bayi portalı bölümü",
-        "en": "Home page brands strip and dealer portal section"
+        "tr": "Yönetim panelinde stok ekranı: ürün bazında mevcut adet",
+        "en": "Stock screen in the admin panel: units on hand per product"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 666,
       "device": "desktop"
-    },
-    {
-      "src": "/work/varol-lastik-web/mobile-1.webp",
-      "alt": {
-        "tr": "Mobil ana sayfa: ebat araması",
-        "en": "Mobile home page: size search"
-      },
-      "width": 780,
-      "height": 1688,
-      "device": "mobile"
-    },
-    {
-      "src": "/work/varol-lastik-web/mobile-2.webp",
-      "alt": {
-        "tr": "Mobilde 2055516 aramasının sonuçları",
-        "en": "Mobile results for the search 2055516"
-      },
-      "width": 780,
-      "height": 1688,
-      "device": "mobile"
     }
   ],
   "order": 2,
   "featured": true,
   "published": true,
   "generatedImagery": false,
-  "sampleData": true,
+  "sampleData": false,
+  "redacted": true,
   "accent": {
     "panel": "#EDE6D6",
     "dark": false
   },
   "feature": {
-    "src": "/work/varol-lastik-web/mobile-2.webp",
+    "src": "/work/varol-lastik-web/portal-detail.webp",
     "alt": {
-      "tr": "Mobilde 2055516 aramasının sonuçları",
-      "en": "Mobile results for the search 2055516"
+      "tr": "Ürün detay penceresi (fiyat gizlendi)",
+      "en": "Product detail window (price hidden)"
     },
-    "width": 780,
-    "height": 1688,
-    "device": "mobile"
+    "width": 820,
+    "height": 440,
+    "device": "desktop"
   }
 };
