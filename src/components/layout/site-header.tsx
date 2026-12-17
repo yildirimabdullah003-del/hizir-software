@@ -37,6 +37,16 @@ export function SiteHeader() {
     };
   }, [menuOpen]);
 
+  // Menü açıkken arkadaki içerik odak alamasın (Tab menünün dışına kaçmasın).
+  useEffect(() => {
+    if (!menuOpen) return;
+    const behind = Array.from(
+      document.querySelectorAll<HTMLElement>("main, footer, [data-behind-menu]")
+    );
+    behind.forEach((el) => el.setAttribute("inert", ""));
+    return () => behind.forEach((el) => el.removeAttribute("inert"));
+  }, [menuOpen]);
+
   // Esc ile kapat, odağı tetikleyici düğmeye geri ver.
   useEffect(() => {
     if (!menuOpen) return;
@@ -68,7 +78,7 @@ export function SiteHeader() {
           <span className="text-[15px] font-medium text-ink">HIZIR Software</span>
         </Link>
 
-        <nav aria-label={t("mainNav")} className="hidden items-center gap-8 md:flex">
+        <nav aria-label={t("mainNav")} className="hidden items-center gap-8 lg:flex">
           {siteConfig.navItems.map((item) => {
             const isActive = isActivePath(pathname, item.href);
             return (
@@ -90,12 +100,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-5">
-          <div className="hidden md:flex">
+          <div className="hidden lg:flex">
             <LanguageSwitcher />
           </div>
           <Link
             href="/iletisim"
-            className={buttonClasses("primary", "hidden h-10 px-4 text-sm md:inline-flex")}
+            className={buttonClasses("primary", "hidden h-10 px-4 text-sm lg:inline-flex")}
           >
             {t("cta")}
           </Link>
@@ -103,9 +113,9 @@ export function SiteHeader() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="-mr-2 inline-flex h-10 w-10 items-center justify-center text-ink md:hidden"
+            className="-mr-2 inline-flex h-10 w-10 items-center justify-center text-ink lg:hidden"
             aria-expanded={menuOpen}
-            aria-controls="mobile-nav"
+            aria-controls={menuOpen ? "mobile-nav" : undefined}
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? (
@@ -144,7 +154,7 @@ function LanguageSwitcher() {
           aria-pressed={locale === loc}
           onClick={() => router.replace(pathname, { locale: loc as Locale })}
           className={cn(
-            "text-sm transition-colors duration-150",
+            "inline-flex min-h-11 min-w-11 items-center justify-center text-sm transition-colors duration-150 lg:min-h-0 lg:min-w-0",
             locale === loc ? "text-ink underline decoration-hizir underline-offset-[0.35em]" : "text-graphite hover:text-ink"
           )}
         >
@@ -162,7 +172,7 @@ function MobileNav({ pathname }: { pathname: string }) {
     <nav
       id="mobile-nav"
       aria-label={t("mainNav")}
-      className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-paper md:hidden"
+      className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-paper lg:hidden"
     >
       <Container className="flex flex-col py-6">
         {siteConfig.navItems.map((item) => {

@@ -15,7 +15,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // v4: beyaz zemin + tek tip çizgi, 2px köşe; odakta Hızır yeşili halka.
 const inputClasses =
-  "w-full rounded-xs border border-rule bg-paper px-4 py-3 text-body text-ink transition-colors duration-150 placeholder:text-graphite focus-visible:border-hizir focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-hizir";
+  "w-full rounded-xs border border-ash bg-paper px-4 py-3 text-body text-ink transition-colors duration-150 placeholder:text-graphite focus-visible:border-hizir focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-hizir";
 
 const inputErrorClasses = "border-danger";
 

@@ -32,7 +32,7 @@ export async function HomeServices({ locale }: { locale: string }) {
   return (
     <SectionHeader id="ne-yapiyoruz" title={t("title")} tone="stone">
       <SectionIntro>{t("intro")}</SectionIntro>
-      <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <ul className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {serviceAreas.map((area) => {
           const work = area.work.length > 0 ? getWork(area.work[area.id === "web" ? 1 : 0]) : undefined;
           return (

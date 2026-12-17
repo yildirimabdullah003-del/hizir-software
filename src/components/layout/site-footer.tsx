@@ -37,7 +37,7 @@ export function SiteFooter({ contact }: { contact: SiteContact }) {
 
           <FooterGroup title={t("footer.contactTitle")} className="md:col-span-3">
             <li>
-              <a href={`mailto:${contact.contactEmail}`} className="link text-night-graphite">
+              <a href={`mailto:${contact.contactEmail}`} className="link text-night-graphite [overflow-wrap:anywhere]">
                 {contact.contactEmail}
               </a>
             </li>

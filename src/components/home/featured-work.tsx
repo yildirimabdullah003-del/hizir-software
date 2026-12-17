@@ -12,6 +12,7 @@ import { getFeaturedWork, pick } from "@/content/work";
  */
 export async function HomeFeaturedWork({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "v4.home.work" });
+  const tw = await getTranslations({ locale, namespace: "v4.work.case" });
   const [lead, ...rest] = getFeaturedWork();
 
   return (
@@ -47,6 +48,7 @@ export async function HomeFeaturedWork({ locale }: { locale: string }) {
               {lead.liveUrl ? (
                 <Button href={lead.liveUrl.href} variant="night-secondary" external>
                   {pick(lead.liveUrl.label, locale)}
+                  <span className="sr-only"> {tw("opensInNewTab")}</span>
                 </Button>
               ) : null}
             </div>
