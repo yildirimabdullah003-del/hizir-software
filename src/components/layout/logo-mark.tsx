@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 /**
  * HIZIR marka işareti — kullanıcının verdiği H görseli olduğu gibi
  * (siyah zemin, beyaz H, altın kıvrım). Kırpılmaz; `size` kenarlı kare
- * siyah alanın tam ortasına oranı korunarak (199:256) yerleşir.
+ * siyah alanın tam ortasına oranı korunarak (170:256) yerleşir.
  */
 export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
   return (
@@ -14,9 +14,9 @@ export function LogoMark({ size = 32, className }: { size?: number; className?: 
       aria-hidden="true"
     >
       <Image
-        src="/brand/hizir-mark.png"
+        src="/brand/hizir-h.png"
         alt=""
-        width={199}
+        width={170}
         height={256}
         className="h-full w-auto object-contain"
         sizes={`${size}px`}
