@@ -30,9 +30,9 @@ export function OrganizationJsonLd({
   services?: ServiceOffer[];
 }) {
   const orgId = `${siteConfig.url}#organization`;
-  // Google logo için en az 112px ister; /icon 32px olduğundan 180px'lik
-  // apple-icon kullanılır (aynı işaret, src/app/apple-icon.tsx).
-  const logoUrl = `${siteConfig.url}/apple-icon`;
+  // Google logo için en az 112px ister; 512px'lik H işareti kullanılır
+  // (src/app/icon.png).
+  const logoUrl = `${siteConfig.url}/icon.png`;
 
   const organization: Record<string, unknown> = {
     "@type": ["Organization", "ProfessionalService"],
