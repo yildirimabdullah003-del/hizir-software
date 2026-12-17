@@ -50,5 +50,11 @@
     "whatsapp": "WhatsApp",
     "whatsappLink": "WhatsApp'tan yazın",
     "phone": "Telefon"
+  },
+  "palette": {
+    "eyebrow": "Size özel tasarım",
+    "title": "Kendi tasarımınızı, kendinize özgü renk paletiyle mi istiyorsunuz?",
+    "body": "Hazır şablon kullanmıyoruz. Renkleri, yazı tiplerini ve görselleri markanızdan çıkarıyor, her sayfayı işinize göre tasarlıyoruz.",
+    "cta": "Projenizi anlatın"
   }
 }

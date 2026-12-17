@@ -50,5 +50,11 @@
     "whatsapp": "WhatsApp",
     "whatsappLink": "Message us on WhatsApp",
     "phone": "Phone"
+  },
+  "palette": {
+    "eyebrow": "Designed for you",
+    "title": "Want a design of your own, in a colour palette that is yours?",
+    "body": "We don’t use ready-made templates. We take colours, type and imagery from your brand and design every page around your business.",
+    "cta": "Tell us about your project"
   }
 }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/site/container";
 import { Grid } from "@/components/site/grid";
+import { photos } from "@/content/site/photos";
 import { PageIntro } from "@/components/pages/page-intro";
 import { ContactForm } from "@/components/sections/contact-form";
 import { ContactInfo, type ContactChannel } from "@/components/sections/contact-info";
@@ -63,7 +64,8 @@ export default async function ContactPage({
 
 function ContactIntro() {
   const t = useTranslations("v4.pages.contact");
-  return <PageIntro title={t("title")} intro={t("intro")} />;
+  const locale = useLocale();
+  return <PageIntro title={t("title")} intro={t("intro")} photo={photos.contactIstanbul} locale={locale} />;
 }
 
 function FormSection() {

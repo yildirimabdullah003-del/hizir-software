@@ -4,6 +4,7 @@ import { HomeOpening } from "@/components/home/opening";
 import { HomeFeaturedWork } from "@/components/home/featured-work";
 import {
   HomeDirection,
+  HomePalette,
   HomePricing,
   HomeProcess,
   HomeServices,
@@ -61,6 +62,7 @@ export default async function HomePage({
       <HomeServices locale={locale} />
       <HomeProcess locale={locale} />
       <HomePricing locale={locale} />
+      <HomePalette locale={locale} />
       <HomeDirection locale={locale} />
       <HomeContact locale={locale} contact={contact} />
     </>

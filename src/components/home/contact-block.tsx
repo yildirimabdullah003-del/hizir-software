@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { SectionHeader } from "@/components/site/section-header";
 import { Button } from "@/components/site/button";
+import { PhotoFrame } from "@/components/site/photo-frame";
+import { photos } from "@/content/site/photos";
 import type { SiteContact } from "@/lib/site-contact";
 
 /**
@@ -18,10 +20,20 @@ export async function HomeContact({
   const tel = contact.phone.replace(/[^\d+]/g, "");
 
   return (
-    <SectionHeader id="iletisim" title={t("title")} tone="stone" className="pb-28 md:pb-36">
-      <p className="max-w-[28ch] font-display text-title text-ink">{t("intro")}</p>
-      <div className="mt-10">
-        <Button href="/iletisim">{t("cta")}</Button>
+    <SectionHeader id="iletisim" title={t("title")} className="pb-28 md:pb-36">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p className="max-w-[28ch] font-display text-title text-ink">{t("intro")}</p>
+          <div className="mt-10">
+            <Button href="/iletisim">{t("cta")}</Button>
+          </div>
+        </div>
+        <PhotoFrame
+          photo={photos.contactBosphorus}
+          locale={locale}
+          sizes="(min-width: 1024px) 480px, 92vw"
+          ratio="aspect-[4/3]"
+        />
       </div>
 
       <dl

@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SectionHeader } from "@/components/site/section-header";
+import { photos } from "@/content/site/photos";
 import { PageIntro } from "@/components/pages/page-intro";
 import { ProcessList } from "@/components/pages/process-list";
 import { ContactInvite } from "@/components/pages/contact-invite";
@@ -63,6 +64,8 @@ function StudioIntro() {
     <PageIntro
       title={t("title")}
       intro={t("intro")}
+      photo={photos.studioTable}
+      locale={locale}
       aside={
         <dl className="border-t border-rule pt-3">
           <dt className="text-graphite">{t("cityLabel")}</dt>
