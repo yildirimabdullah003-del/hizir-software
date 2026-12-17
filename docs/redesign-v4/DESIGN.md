@@ -81,3 +81,52 @@ prefers-reduced-motion: tamamen kapalı.
 - Şablon süsleri (ALL-CAPS eyebrow, mono, ·, →) → yasaklandı, yukarıda.
 - Değişiklik: ilk taslakta hero'ya "canlı sipariş paneli" benzeri bir ürün maketi düşünmüştüm; bu eski sitenin kurgusunu
   tekrar ederdi. Yerine gerçek işin kendisi açılışın hemen altında, ilk ekranda görünür.
+
+---
+
+## v4.1 — apple.com incelemesinden ek kararlar (Abdullah, 2026-12-17) — BAĞLAYICI, yukarıdakini geçersiz kılar
+
+Kaynak: "HIZIR Software site yenileme planı" belgesi, Renk paleti bölümü (claude.ai). Apple'ın rengini değil, rengi kullanma disiplinini alıyoruz.
+
+### Renk paleti (yukarıdaki "Renk" tablosunun yerine)
+| Rol | Ad | Hex | Kontrast |
+|---|---|---|---|
+| Zemin | Beyaz | #FFFFFF | |
+| Panel (dönüşümlü bölüm, form alanı) | Taş | #F5F5F2 | |
+| Çizgi (yalnızca dekor) | Kum | #DEDDD7 | 1,36:1 |
+| Metin | Mürekkep | #1C1C1A | 17,1:1 |
+| İkincil metin | Füme | #5E5D58 | 6,6:1 |
+| Üçüncül (yalnızca 18px+ / metin dışı) | Kül | #86857F | 3,7:1 |
+| Vurgu | Hızır yeşili | #0F6B52 | 6,5:1 |
+| Vurgu hover/basılı | Koyu yeşil | #0B5641 | 8,7:1 |
+| Hata | Kiremit kırmızı | #C2362B | 5,5:1 |
+| Uyarı | Amber | #9A5800 | 5,6:1 |
+| Koyu panel zemini | Gece | #111110 | |
+| Koyu panel yüzeyi | Kömür | #1C1C1A | |
+| Koyu panelde metin | Kırık beyaz | #F2F2EE | 16,8:1 |
+| Koyu panelde ikincil | Açık füme | #A3A29C | 7,4:1 |
+| Koyu panelde vurgu | Açık yeşil | #5CC49E | 8,9:1 |
+
+Kurallar:
+- Saf siyah ve saf gri yok; nötrler hafif sıcak. Degrade, ışıma, renkli gölge, cam yok.
+- Vurgu yeşili yalnızca ana eylem butonunda, bağlantılarda ve odak halkasında; bir ekranda en fazla iki kez.
+- Butonlar hap biçimi. Ana eylem yeşil; ikincil butonlar nötr (taş zemin, ince kenar). Koyu panelde ana buton beyaz zemin + koyu yazı.
+- Bölümler Beyaz ve Taş arasında dönüşümlü; sayfada tek koyu bölüm = öne çıkan müşteri işi (Varol bayi portalı). Footer da koyu.
+- Kalın başlık (serif 500 / grotesk 600), altında daha ince ve hafif açıklama (Füme, 400).
+- Kartlarda tek yumuşak nötr gölge: `0 1px 2px rgba(28,28,26,.06), 0 8px 24px rgba(28,28,26,.06)`. Köşeler: kart paneli 20px, ekran 10px, buton hap (her şeyde aynı yuvarlaklık yok).
+
+### Renk içerikten gelir
+- Sayfa sakin ve neredeyse renksiz. Her iş kartı kendi proje rengini taşıyan bir panelde durur (Apple'daki ürün renkleri gibi; `WorkEntry.accent.panel`); renk panelin dışına, arayüze taşmaz.
+
+### Demo/vaka gösterimi
+- Her iş, sitenin en güçlü anını gösteren görselle sunulur.
+- Girişi güçlü demolarda (NADİDE, AURELIOS, HIZIR parfüm, WE) 6–8 sn sessiz döngü (`public/work/<slug>/loop.mp4`, 1280×800 H.264, ~0,7–1,4 MB).
+  Önce sabit kapak (`loop-poster.webp`) yüklenir; video ekrana girince iner; aynı anda yalnızca en görünür olan oynar;
+  prefers-reduced-motion / veri tasarrufunda video hiç yüklenmez (`components/site/loop-video.tsx`).
+- Döngünün yanında sitenin işlevsel bir ekranı ikinci görsel olarak durur (`WorkEntry.feature`): NADİDE renk hesaplayıcı,
+  WE ten eğrisi, HIZIR parfüm nota piramidi, AURELIOS röntgen çizimi, Varol portalı mobil ebat araması, Varol web mobil arama.
+- Varol Lastik bayi portalı gerçek, canlı iş olarak öne çıkar.
+- Döngüler demo sitelerin kendisinden Chrome CDP screencast ile kaydedildi (tarif: oturum notları).
+
+### Sonraya
+- Ana sayfa açılışları (hero) çok sade bulundu; ilk tur bittikten sonra güçlendirilecek.

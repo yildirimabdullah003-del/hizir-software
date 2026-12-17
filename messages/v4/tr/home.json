@@ -4,7 +4,11 @@
     "description": "İstanbul'da küçük bir yazılım ve tasarım stüdyosu. İşletmelerin her gün kullandığı web sitelerini, bayi portallarını ve iç sistemleri tasarlayıp geliştiriyoruz."
   },
   "opening": {
-    "lines": ["İşletmelerin her gün", "kullandığı yazılımı", "yapıyoruz."],
+    "lines": [
+      "İşletmelerin her gün",
+      "kullandığı yazılımı",
+      "yapıyoruz."
+    ],
     "lede": "İstanbul'da küçük bir yazılım ve tasarım stüdyosuyuz. Web siteleri, bayi portalları ve iç sistemler tasarlayıp geliştiriyoruz.",
     "primaryCta": "Projenizi anlatın",
     "secondaryCta": "İşleri görün",
@@ -16,7 +20,10 @@
   "work": {
     "title": "İşler",
     "intro": "Müşteri işleri ve stüdyo çalışmaları. Her kartta hangisi olduğu yazar.",
-    "all": "Tüm işler"
+    "all": "Tüm işler",
+    "live": "Canlıda, bayiler tarafından kullanılıyor",
+    "viewCase": "Vakayı inceleyin",
+    "moreLabel": "Diğer işler"
   },
   "services": {
     "title": "Ne yapıyoruz",

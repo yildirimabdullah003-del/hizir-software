@@ -9,6 +9,7 @@ import { getNextWork, getPublishedWork, getWork, pick } from "@/content/work";
 import { Container } from "@/components/site/container";
 import { Grid } from "@/components/site/grid";
 import { SectionHeader } from "@/components/site/section-header";
+import { WorkMedia } from "@/components/site/work-media";
 import { WorkCard } from "@/components/site/work-card";
 import { CreativeWorkJsonLd } from "@/components/seo/creative-work-json-ld";
 import { CaseFacts } from "@/components/work/case-facts";
@@ -108,13 +109,14 @@ export default async function CasePage({ params }: { params: Params }) {
         </section>
 
         <figure className="mt-14 md:mt-20">
-          <CaseImage
-            image={work.cover}
+          <WorkMedia
+            work={work}
             locale={locale}
             sizes={FULL_WIDTH_SIZES}
+            showFeature
             priority
           />
-          {work.sampleData || work.generatedImagery ? (
+          {work.sampleData || work.redacted || work.generatedImagery ? (
             <figcaption>
               <CaseNotes work={work} className="mt-3" />
             </figcaption>
@@ -144,7 +146,7 @@ export default async function CasePage({ params }: { params: Params }) {
             <Grid className="gap-y-2">
               <h2
                 id="ekranlar-baslik"
-                className="text-base font-medium text-ink md:col-span-3"
+                className="text-base font-semibold text-ink md:col-span-3"
               >
                 {t("screens")}
               </h2>
@@ -183,7 +185,7 @@ export default async function CasePage({ params }: { params: Params }) {
         <Container>
           <Grid className="gap-y-6">
             <div className="md:col-span-3">
-              <h2 id="sonraki-is-baslik" className="text-base font-medium text-ink">
+              <h2 id="sonraki-is-baslik" className="text-base font-semibold text-ink">
                 {t("next")}
               </h2>
               <p className="mt-2 text-[15px]">

@@ -32,6 +32,7 @@
     },
     "sampleData": "Ekranlardaki veriler örnektir.",
     "generatedImagery": "Görseller üretken araçlarla hazırlanmıştır.",
-    "viewCase": "Vakayı incele"
+    "viewCase": "Vakayı incele",
+    "redacted": "Gerçek ekranlar; fiyatlar, tutarlar ve bayi adları gizlenmiştir."
   }
 }

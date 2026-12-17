@@ -10,3 +10,7 @@
 4. **SMS girişi** — Üretimde SMS sağlayıcı bağlı değil; portal şifreyle giriş yapıyor. Vaka metninden SMS iddiası çıkarılır.
 5. **Cafe ve galeri demoları** — Eklenmez (stok fotoğraflı kurgu markalar).
 6. **NADİDE numarası** — Bilgi; vaka görsellerinde/metinde numara gösterilmez.
+
+## Ek (2026-12-17)
+- HIZIR parfüm çalışması siteden tamamen kaldırıldı (içerik dosyası + görseller); parfüm tarafında WE yeterli.
+- Varol bayi portalı görselleri demo hesap yerine canlı portalın gerçek ekranlarıyla değiştirildi; fiyatlar, tutarlar ve bayi / kişi adları bulanıklaştırıldı.

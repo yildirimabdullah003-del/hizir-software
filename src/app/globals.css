@@ -18,13 +18,24 @@
 
 @theme {
   /* --- Renk: Nötr (ink) ölçeği ------------------------------------------- */
-  /* v4 paleti (docs/redesign-v4/DESIGN.md "Renk"). Glow/gradyan/gölge yok. */
-  --color-paper: #ffffff;
-  --color-ink: #000000;
-  --color-graphite: #5f5f5c; /* ikincil metin, beyazda AA ≥ 4.5 */
-  --color-stone: #efefec; /* görsel çerçevesi, form alanları */
-  --color-rule: #d4d4d0; /* tek tip ayırıcı çizgi */
-  --color-hizir: #0e5a3a; /* tek vurgu rengi */
+  /* v4.1 paleti (docs/redesign-v4/DESIGN.md "Renk paleti", apple.com dersleri).
+     Nötrler hafif sıcak; saf siyah/saf gri yok. Degrade, ışıma, renkli gölge yok. */
+  --color-paper: #ffffff; /* sayfa zemini, kartlar */
+  --color-stone: #f5f5f2; /* dönüşümlü bölüm paneli, form alanları */
+  --color-rule: #deddd7; /* ayırıcı, kart kenarı (yalnızca dekor) */
+  --color-ink: #1c1c1a; /* başlık ve gövde — 17,1:1 beyazda */
+  --color-graphite: #5e5d58; /* ikincil metin — 6,6:1 beyazda */
+  --color-ash: #86857f; /* üçüncül; yalnızca 18px üstü veya metin dışı */
+  --color-hizir: #0f6b52; /* tek vurgu: ana buton, bağlantı, odak — 6,5:1 */
+  --color-hizir-deep: #0b5641; /* vurgu hover/basılı — 8,7:1 */
+  --color-warning: #9a5800;
+
+  /* Koyu panel (öne çıkan müşteri işi, footer) */
+  --color-night: #111110;
+  --color-coal: #1c1c1a; /* koyu paneldeki kartlar */
+  --color-night-ink: #f2f2ee; /* 16,8:1 */
+  --color-night-graphite: #a3a29c; /* 7,4:1 */
+  --color-night-accent: #5cc49e; /* koyu paneldeki bağlantı/odak — 8,9:1 */
 
   /* Eski anlamsal adlar v4 paletine bağlı (admin de bunları kullanır). */
   --color-background: var(--color-paper);
@@ -43,7 +54,7 @@
   --color-accent-foreground: #ffffff;
 
   /* --- Renk: Anlamsal durumlar (form/uyarı geri bildirimleri) ------------- */
-  --color-danger: #dc2626;
+  --color-danger: #c2362b;
   --color-danger-foreground: #ffffff;
 
   /* --- Tipografi --------------------------------------------------------- */
@@ -91,6 +102,8 @@
   --shadow-soft: 0 1px 2px rgba(10, 10, 11, 0.04),
     0 4px 16px rgba(10, 10, 11, 0.06);
   --shadow-lifted: 0 8px 32px rgba(10, 10, 11, 0.1);
+  /* v4.1: kartlarda tek yumuşak, nötr gölge (renkli gölge yok). */
+  --shadow-card: 0 1px 2px rgba(28, 28, 26, 0.06), 0 8px 24px rgba(28, 28, 26, 0.06);
 
   /* --- Animasyon dili ---------------------------------------------------- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -129,10 +142,11 @@ body {
 
 /* --- v4 yardımcıları ----------------------------------------------------- */
 
-/* Serif başlık: Newsreader, optik boyut otomatik, ağırlık 400. */
+/* Serif başlık: Newsreader, optik boyut otomatik. v4.1: kalın başlık (500),
+   altında daha ince/hafif açıklama — net hiyerarşi. */
 .font-display {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   font-optical-sizing: auto;
 }
 
@@ -167,6 +181,28 @@ body {
 .group:hover .work-title,
 .group:focus-visible .work-title {
   text-decoration-color: var(--color-hizir);
+}
+
+/* Koyu panel (Gece): öne çıkan müşteri işi ve footer. Vurgu açık yeşile döner. */
+.tone-night {
+  background-color: var(--color-night);
+  color: var(--color-night-ink);
+  --color-rule: #3a3a37;
+}
+.tone-night .link:hover {
+  color: var(--color-night-accent);
+  text-decoration-color: var(--color-night-accent);
+}
+.tone-night .work-title {
+  color: var(--color-night-ink);
+}
+.group:hover .tone-night .work-title,
+.tone-night .group:hover .work-title,
+.tone-night .group:focus-visible .work-title {
+  text-decoration-color: var(--color-night-accent);
+}
+.tone-night :focus-visible {
+  outline-color: var(--color-night-accent);
 }
 
 /* Tek orkestre an: açılış cümlesinin satırları maskeden bir kez açılır. */

@@ -1,13 +1,13 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/site/button";
-import { SectionHeader } from "@/components/site/section-header";
+import { SectionHeader, type SectionTone } from "@/components/site/section-header";
 
 /** Sayfa sonu iletişim daveti (hizmetler, stüdyo). */
-export function ContactInvite({ id = "iletisim" }: { id?: string }) {
+export function ContactInvite({ id = "iletisim", tone = "stone" }: { id?: string; tone?: SectionTone }) {
   const t = useTranslations("v4.pages.shared.contactInvite");
 
   return (
-    <SectionHeader id={id} title={t("title")}>
+    <SectionHeader id={id} title={t("title")} tone={tone}>
       <p className="max-w-[24ch] font-display text-title text-ink">
         {t("heading")}
       </p>

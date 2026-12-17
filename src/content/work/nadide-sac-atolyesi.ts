@@ -147,5 +147,25 @@ export const nadideSacAtolyesi: WorkEntry = {
   "featured": true,
   "published": true,
   "generatedImagery": false,
-  "sampleData": false
+  "sampleData": false,
+  "accent": {
+    "panel": "#EFE6DC",
+    "dark": false
+  },
+  "loop": {
+    "src": "/work/nadide-sac-atolyesi/loop.mp4",
+    "poster": "/work/nadide-sac-atolyesi/loop-poster.webp",
+    "width": 1280,
+    "height": 800
+  },
+  "feature": {
+    "src": "/work/nadide-sac-atolyesi/desktop-3.webp",
+    "alt": {
+      "tr": "Renk hesaplayıcı: seviye 3'ten 8'e, boyalı saç için 3 seans sonucu",
+      "en": "Colour calculator: level 3 to 8 on dyed hair returns three sessions"
+    },
+    "width": 1600,
+    "height": 1000,
+    "device": "desktop"
+  }
 };

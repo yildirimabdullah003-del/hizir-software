@@ -159,5 +159,25 @@ export const weParfum: WorkEntry = {
   "featured": true,
   "published": true,
   "generatedImagery": true,
-  "sampleData": false
+  "sampleData": false,
+  "accent": {
+    "panel": "#E7E5E0",
+    "dark": false
+  },
+  "loop": {
+    "src": "/work/we-parfum/loop.mp4",
+    "poster": "/work/we-parfum/loop-poster.webp",
+    "width": 1280,
+    "height": 800
+  },
+  "feature": {
+    "src": "/work/we-parfum/desktop-6.webp",
+    "alt": {
+      "tr": "Ten üzerinde on iki saat: sürüklenebilir eğri",
+      "en": "Twelve hours on skin: draggable curve"
+    },
+    "width": 1600,
+    "height": 1000,
+    "device": "desktop"
+  }
 };

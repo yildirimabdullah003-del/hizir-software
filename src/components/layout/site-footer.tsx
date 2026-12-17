@@ -6,7 +6,7 @@ import { Grid } from "@/components/site/grid";
 import type { SiteContact } from "@/lib/site-contact";
 
 /**
- * v4 alt bilgi: beyaz zemin, üstte tek çizgi. Solda stüdyo cümlesi, sağda
+ * v4.1 alt bilgi: koyu panel (Gece). Solda stüdyo cümlesi, sağda
  * sayfalar / iletişim / yasal. İletişim bilgileri panelden yönetilir
  * (Admin > Ayarlar); layout DB-öncelikli okuyup `contact` ile geçirir.
  */
@@ -15,20 +15,20 @@ export function SiteFooter({ contact }: { contact: SiteContact }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-rule bg-paper text-[15px]">
+    <footer className="tone-night text-[15px]">
       <Container className="py-16">
         <Grid className="gap-y-10">
           <div className="md:col-span-5">
-            <Link href="/" className="font-medium text-ink">
+            <Link href="/" className="font-medium text-night-ink">
               HIZIR Software
             </Link>
-            <p className="mt-2 max-w-sm text-graphite">{t("footer.statement")}</p>
+            <p className="mt-2 max-w-sm text-night-graphite">{t("footer.statement")}</p>
           </div>
 
           <FooterGroup title={t("footer.pagesTitle")} className="md:col-span-2 md:col-start-6">
             {siteConfig.navItems.map((item) => (
               <li key={item.key}>
-                <Link href={item.href} className="link text-graphite hover:text-ink">
+                <Link href={item.href} className="link text-night-graphite hover:text-night-ink">
                   {t(`nav.${item.key}`)}
                 </Link>
               </li>
@@ -37,7 +37,7 @@ export function SiteFooter({ contact }: { contact: SiteContact }) {
 
           <FooterGroup title={t("footer.contactTitle")} className="md:col-span-3">
             <li>
-              <a href={`mailto:${contact.contactEmail}`} className="link text-graphite">
+              <a href={`mailto:${contact.contactEmail}`} className="link text-night-graphite">
                 {contact.contactEmail}
               </a>
             </li>
@@ -46,7 +46,7 @@ export function SiteFooter({ contact }: { contact: SiteContact }) {
                 href={`https://wa.me/${contact.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link tabular text-graphite"
+                className="link tabular text-night-graphite"
               >
                 {contact.phone}
               </a>
@@ -57,7 +57,7 @@ export function SiteFooter({ contact }: { contact: SiteContact }) {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link text-graphite"
+                  className="link text-night-graphite"
                 >
                   {social.name}
                 </a>
@@ -67,19 +67,19 @@ export function SiteFooter({ contact }: { contact: SiteContact }) {
 
           <FooterGroup title={t("footer.legalTitle")} className="md:col-span-2">
             <li>
-              <Link href="/gizlilik" className="link text-graphite">
+              <Link href="/gizlilik" className="link text-night-graphite">
                 {t("footer.privacy")}
               </Link>
             </li>
             <li>
-              <Link href="/kullanim-kosullari" className="link text-graphite">
+              <Link href="/kullanim-kosullari" className="link text-night-graphite">
                 {t("footer.terms")}
               </Link>
             </li>
           </FooterGroup>
         </Grid>
 
-        <p className="tabular mt-16 text-sm text-graphite">
+        <p className="tabular mt-16 text-sm text-night-graphite">
           © {year} HIZIR Software. {t("footer.rights")}
         </p>
       </Container>
@@ -98,7 +98,7 @@ function FooterGroup({
 }) {
   return (
     <div className={className}>
-      <h2 className="font-medium text-ink">{title}</h2>
+      <h2 className="font-medium text-night-ink">{title}</h2>
       <ul className="mt-3 flex flex-col gap-2">{children}</ul>
     </div>
   );

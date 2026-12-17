@@ -1,49 +1,81 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/site/button";
 import { Container } from "@/components/site/container";
 import { Grid } from "@/components/site/grid";
 import { WorkCard } from "@/components/site/work-card";
-import { getFeaturedWork } from "@/content/work";
+import { getFeaturedWork, pick } from "@/content/work";
 
 /**
- * İşler: ilk iş (Varol bayi portalı) tam genişlik, kalanlar iki kolonlu ızgara.
- * Başlık satırı SectionHeader asimetrisini izler; görseller ise 1-12 yayılır.
+ * İşler (v4.1): öne çıkan müşteri işi (Varol bayi portalı) sayfanın TEK koyu
+ * bölümünde, canlı gerçek iş olarak; ardından diğer işler beyaz zeminde.
  */
 export async function HomeFeaturedWork({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "v4.home.work" });
   const [lead, ...rest] = getFeaturedWork();
 
   return (
-    <section id="isler" aria-labelledby="isler-baslik" className="pb-20 md:pb-28">
-      <Container>
-        <Grid className="gap-y-4">
-          <h2 id="isler-baslik" className="text-base font-medium text-ink md:col-span-3">
-            {t("title")}
-          </h2>
-          <p className="text-graphite md:col-span-6">{t("intro")}</p>
-        </Grid>
+    <>
+      {lead ? (
+        <section id="isler" aria-labelledby="isler-baslik" className="tone-night py-20 md:py-28">
+          <Container>
+            <Grid className="gap-y-6">
+              <div className="md:col-span-3">
+                <h2 id="isler-baslik" className="text-base font-semibold text-night-ink">
+                  {t("title")}
+                </h2>
+                {lead.kind === "client" ? (
+                  <p className="mt-3 flex items-center gap-2 text-[15px] text-night-graphite">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-night-accent" />
+                    {t("live")}
+                  </p>
+                ) : null}
+              </div>
+              <div className="md:col-span-9">
+                <p className="max-w-[30ch] font-display text-title text-night-ink">
+                  {pick(lead.summary, locale)}
+                </p>
+              </div>
+            </Grid>
 
-        {lead ? <WorkCard work={lead} size="large" priority className="mt-8" /> : null}
+            <WorkCard work={lead} size="large" tone="night" priority className="mt-12" />
 
-        {rest.length > 0 ? (
-          <Grid className="mt-16 gap-y-16">
-            {rest.map((work) => (
-              // Üç iş tek satırda 3 kolon; aksi halde ikişerli (satırda tek kart kalmasın).
-              <WorkCard
-                key={work.slug}
-                work={work}
-                className={rest.length % 3 === 0 ? "md:col-span-4" : "md:col-span-6"}
-              />
-            ))}
-          </Grid>
-        ) : null}
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button href={`/calismalar/${lead.slug}`} variant="night">
+                {t("viewCase")}
+              </Button>
+              {lead.liveUrl ? (
+                <Button href={lead.liveUrl.href} variant="night-secondary" external>
+                  {pick(lead.liveUrl.label, locale)}
+                </Button>
+              ) : null}
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
-        <p className="mt-14">
-          <Link href="/calismalar" className="link text-lg text-ink">
-            {t("all")}
-          </Link>
-        </p>
-      </Container>
-    </section>
+      {rest.length > 0 ? (
+        <section aria-label={t("moreLabel")} className="bg-paper py-20 md:py-28">
+          <Container>
+            <Grid className="gap-y-16">
+              {rest.map((work) => (
+                // Üç iş tek satırda 3 kolon; aksi halde ikişerli (satırda tek kart kalmasın).
+                <WorkCard
+                  key={work.slug}
+                  work={work}
+                  className={rest.length % 3 === 0 ? "md:col-span-4" : "md:col-span-6"}
+                />
+              ))}
+            </Grid>
+
+            <p className="mt-14">
+              <Link href="/calismalar" className="link text-lg text-ink">
+                {t("all")}
+              </Link>
+            </p>
+          </Container>
+        </section>
+      ) : null}
+    </>
   );
 }

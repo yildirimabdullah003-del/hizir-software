@@ -10,6 +10,7 @@ export function CaseNotes({ work, className }: { work: WorkEntry; className?: st
   const t = useTranslations("v4.common.work");
   const notes = [
     work.sampleData ? t("sampleData") : null,
+    work.redacted ? t("redacted") : null,
     work.generatedImagery ? t("generatedImagery") : null,
   ].filter((note): note is string => note !== null);
 

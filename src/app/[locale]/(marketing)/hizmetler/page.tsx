@@ -45,10 +45,10 @@ export default async function ServicesPage({
   return (
     <>
       <ServicesIntro />
-      {serviceAreas.map((area) => (
-        <ServiceAreaSection key={area.id} area={area} />
+      {serviceAreas.map((area, i) => (
+        <ServiceAreaSection key={area.id} area={area} tone={i % 2 === 0 ? "stone" : "paper"} />
       ))}
-      <ProcessList />
+      <ProcessList tone={serviceAreas.length % 2 === 0 ? "stone" : "paper"} />
       <ContactInvite />
     </>
   );

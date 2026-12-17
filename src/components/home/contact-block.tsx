@@ -18,7 +18,7 @@ export async function HomeContact({
   const tel = contact.phone.replace(/[^\d+]/g, "");
 
   return (
-    <SectionHeader id="iletisim" title={t("title")} className="pb-28 md:pb-36">
+    <SectionHeader id="iletisim" title={t("title")} tone="stone" className="pb-28 md:pb-36">
       <p className="max-w-[28ch] font-display text-title text-ink">{t("intro")}</p>
       <div className="mt-10">
         <Button href="/iletisim">{t("cta")}</Button>

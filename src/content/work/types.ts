@@ -47,4 +47,30 @@ export interface WorkEntry {
   generatedImagery: boolean;
   /** Ekranlar örnek/uydurma veriyle çekildi → "Örnek veri" notu gösterilir. */
   sampleData: boolean;
+  /** Gerçek ekranlarda fiyat, tutar ve bayi/kişi adları bulanıklaştırıldı. */
+  redacted?: boolean;
+  /**
+   * Kartın kendi rengi (Apple'daki ürün renkleri gibi): görselin oturduğu panel.
+   * Sayfa zemini her zaman sade kalır; renk yalnızca bu panelin içinde.
+   */
+  accent: WorkAccent;
+  /** Sitenin giriş anının sessiz, döngülü kaydı (varsa). Kapak görseli poster olur. */
+  loop?: WorkLoop;
+  /** Döngünün yanında duran işlevsel ekran (ör. hesaplayıcı, arama). */
+  feature?: WorkImage;
+}
+
+export interface WorkAccent {
+  /** Panel zemin rengi (hex). */
+  panel: string;
+  /** Panel koyu mu? (üstündeki ince metin/çizgi kontrastı için) */
+  dark: boolean;
+}
+
+export interface WorkLoop {
+  src: string;
+  /** Videonun ilk karesi — video oynamadan önce ve hareket azaltıldığında görünür. */
+  poster: string;
+  width: number;
+  height: number;
 }

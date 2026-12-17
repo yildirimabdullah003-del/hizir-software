@@ -3,7 +3,7 @@ import { pick, type WorkImage } from "@/content/work";
 import { cn } from "@/lib/utils";
 
 /**
- * Vaka görseli: çerçeve zemini stone, köşe yok, gölge yok.
+ * Vaka görseli (v4.1): yumuşak köşe ve tek nötr gölge; çerçeve zemini stone.
  * Görsel kendi en-boy oranıyla çizilir (width/height vaka dosyasından).
  */
 export function CaseImage({
@@ -20,7 +20,7 @@ export function CaseImage({
   className?: string;
 }) {
   return (
-    <div className={cn("bg-stone", className)}>
+    <div className={cn("overflow-hidden rounded-[10px] bg-stone shadow-[var(--shadow-card)]", className)}>
       <Image
         src={image.src}
         alt={pick(image.alt, locale)}

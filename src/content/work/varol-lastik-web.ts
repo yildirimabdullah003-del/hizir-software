@@ -136,5 +136,19 @@ export const varolLastikWeb: WorkEntry = {
   "featured": true,
   "published": true,
   "generatedImagery": false,
-  "sampleData": true
+  "sampleData": true,
+  "accent": {
+    "panel": "#EDE6D6",
+    "dark": false
+  },
+  "feature": {
+    "src": "/work/varol-lastik-web/mobile-2.webp",
+    "alt": {
+      "tr": "Mobilde 2055516 aramasının sonuçları",
+      "en": "Mobile results for the search 2055516"
+    },
+    "width": 780,
+    "height": 1688,
+    "device": "mobile"
+  }
 };

@@ -32,6 +32,7 @@
     },
     "sampleData": "Screens show sample data.",
     "generatedImagery": "Imagery was prepared with generative tools.",
-    "viewCase": "View case"
+    "viewCase": "View case",
+    "redacted": "Real screens; prices, amounts and dealer names are hidden."
   }
 }

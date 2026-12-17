@@ -147,5 +147,9 @@ export const veraristaMedia: WorkEntry = {
   "featured": false,
   "published": false,
   "generatedImagery": false,
-  "sampleData": false
+  "sampleData": false,
+  "accent": {
+    "panel": "#ECECEA",
+    "dark": false
+  }
 };

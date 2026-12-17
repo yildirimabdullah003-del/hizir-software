@@ -76,7 +76,7 @@ function StudioIntro() {
 function Who() {
   const t = useTranslations("v4.pages.studio.who");
   return (
-    <SectionHeader id="kim" title={t("title")}>
+    <SectionHeader id="kim" title={t("title")} tone="stone">
       <div className="max-w-[68ch] space-y-5 text-body text-ink">
         <p className="text-lede">{t("body1")}</p>
         <p className="text-graphite">{t("body2")}</p>
@@ -89,15 +89,15 @@ function Honesty() {
   const t = useTranslations("v4.pages.studio.honesty");
   const kind = useTranslations("v4.common.work.kind");
   return (
-    <SectionHeader id="durustluk" title={t("title")}>
+    <SectionHeader id="durustluk" title={t("title")} tone="stone">
       <p className="max-w-[68ch] text-lede text-ink">{t("body")}</p>
       <dl className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
         <div className="max-w-[44ch]">
-          <dt className="text-lg font-medium text-ink">{kind("client")}</dt>
+          <dt className="text-lg font-semibold text-ink">{kind("client")}</dt>
           <dd className="mt-2 text-body text-graphite">{t("clientBody")}</dd>
         </div>
         <div className="max-w-[44ch]">
-          <dt className="text-lg font-medium text-ink">{kind("studio")}</dt>
+          <dt className="text-lg font-semibold text-ink">{kind("studio")}</dt>
           <dd className="mt-2 text-body text-graphite">{t("studioBody")}</dd>
         </div>
       </dl>

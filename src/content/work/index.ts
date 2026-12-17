@@ -3,7 +3,6 @@ import { varolBayiPortali } from "./varol-bayi-portali";
 import { varolLastikWeb } from "./varol-lastik-web";
 import { nadideSacAtolyesi } from "./nadide-sac-atolyesi";
 import { weParfum } from "./we-parfum";
-import { hizirParfum } from "./hizir-parfum";
 import { aureliosSaat } from "./aurelios-saat";
 import { veraristaMedia } from "./verarista-media";
 
@@ -14,7 +13,6 @@ const ALL: WorkEntry[] = [
   varolLastikWeb,
   nadideSacAtolyesi,
   weParfum,
-  hizirParfum,
   aureliosSaat,
   // published: false — Verarista'nın yazılı izni gelene kadar yayınlanmaz.
   veraristaMedia,

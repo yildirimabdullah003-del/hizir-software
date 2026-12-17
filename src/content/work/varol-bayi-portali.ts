@@ -79,88 +79,83 @@ export const varolBayiPortali: WorkEntry = {
   "cover": {
     "src": "/work/varol-bayi-portali/cover.webp",
     "alt": {
-      "tr": "Bayi anasayfası: ebat arama kutusu, bakiye ve açık sipariş özeti, kampanyalı ürünler (örnek veri)",
-      "en": "Dealer home: size search, balance and open order summary, featured products (sample data)"
+      "tr": "Bayi anasayfası: arama kutusu, cari hesap özeti ve kampanya alanı",
+      "en": "Dealer home: search, account balance summary and campaign banner"
     },
     "width": 1600,
-    "height": 1000,
+    "height": 726,
     "device": "desktop"
   },
   "images": [
     {
       "src": "/work/varol-bayi-portali/desktop-1.webp",
       "alt": {
-        "tr": "Bayi anasayfası: ebat arama kutusu, bakiye ve açık sipariş özeti, kampanyalı ürünler (örnek veri)",
-        "en": "Dealer home: size search, balance and open order summary, featured products (sample data)"
+        "tr": "Bayi girişi: kayıtlı telefon numarası ve şifreyle giriş",
+        "en": "Dealer sign-in with a registered phone number and password"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 723,
       "device": "desktop"
     },
     {
       "src": "/work/varol-bayi-portali/desktop-2.webp",
       "alt": {
-        "tr": "\"205 55 16\" araması 205/55R16 ebatlı ürünleri buluyor; marka, desen ve mevsim filtreleri (örnek veri)",
-        "en": "Searching \"205 55 16\" finds 205/55R16 tyres; brand, pattern and season filters (sample data)"
+        "tr": "Bayi anasayfası: arama kutusu, cari hesap özeti ve kampanya alanı",
+        "en": "Dealer home: search, account balance summary and campaign banner"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 726,
       "device": "desktop"
     },
     {
       "src": "/work/varol-bayi-portali/desktop-3.webp",
       "alt": {
-        "tr": "Bayi sipariş detayı: durum adımları, kalemler ve sipariş anındaki birim fiyatlar (örnek veri)",
-        "en": "Dealer order detail: status steps, line items and unit prices captured at order time (sample data)"
+        "tr": "Ürün kataloğu: marka, desen ve araç tipi filtreleri; nakit ve kart fiyatları, stok durumu (fiyatlar gizlendi)",
+        "en": "Product catalogue: brand, pattern and vehicle-type filters; cash and card prices, stock status (prices hidden)"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 727,
       "device": "desktop"
     },
     {
       "src": "/work/varol-bayi-portali/desktop-4.webp",
       "alt": {
-        "tr": "Yönetim paneli özeti: aylık satış, onay bekleyen siparişler, bakiyeler ve kritik stok (örnek veri)",
-        "en": "Admin dashboard: monthly sales, pending orders, balances and low stock (sample data)"
+        "tr": "Yönetim paneli özeti: aylık satış, bugünkü siparişler, toplam alacak, en yüksek bakiyeler (tutarlar ve bayi adları gizlendi)",
+        "en": "Admin dashboard: monthly sales, today’s orders, receivables, highest balances (amounts and dealer names hidden)"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 706,
       "device": "desktop"
     },
     {
       "src": "/work/varol-bayi-portali/desktop-5.webp",
       "alt": {
-        "tr": "Yönetim panelinde özellik tanımları: filtreler bu tanımlardan oluşuyor",
-        "en": "Attribute definitions in the admin panel: catalogue filters are generated from them"
+        "tr": "Raporlar: aylık sipariş ve ciro, sipariş durumu dağılımı, en çok satan ürünler (tutarlar gizlendi)",
+        "en": "Reports: monthly orders and revenue, order status breakdown, best-selling products (amounts hidden)"
       },
       "width": 1600,
-      "height": 1000,
+      "height": 719,
       "device": "desktop"
-    },
-    {
-      "src": "/work/varol-bayi-portali/mobile-1.webp",
-      "alt": {
-        "tr": "Mobilde ebat araması ve alt gezinme çubuğu (örnek veri)",
-        "en": "Size search on mobile with bottom navigation (sample data)"
-      },
-      "width": 780,
-      "height": 1688,
-      "device": "mobile"
-    },
-    {
-      "src": "/work/varol-bayi-portali/mobile-2.webp",
-      "alt": {
-        "tr": "Mobil bayi anasayfası: bakiye ve açık sipariş kartları (örnek veri)",
-        "en": "Mobile dealer home: balance and open order cards (sample data)"
-      },
-      "width": 780,
-      "height": 1688,
-      "device": "mobile"
     }
   ],
   "order": 1,
   "featured": true,
   "published": true,
   "generatedImagery": false,
-  "sampleData": true
+  "sampleData": false,
+  "accent": {
+    "panel": "#23211D",
+    "dark": true
+  },
+  "feature": {
+    "src": "/work/varol-bayi-portali/desktop-4.webp",
+    "alt": {
+      "tr": "Yönetim paneli özeti: aylık satış, bugünkü siparişler, toplam alacak, en yüksek bakiyeler (tutarlar ve bayi adları gizlendi)",
+      "en": "Admin dashboard: monthly sales, today’s orders, receivables, highest balances (amounts and dealer names hidden)"
+    },
+    "width": 1600,
+    "height": 706,
+    "device": "desktop"
+  },
+  "redacted": true
 };

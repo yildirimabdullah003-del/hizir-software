@@ -149,5 +149,25 @@ export const aureliosSaat: WorkEntry = {
   "featured": false,
   "published": true,
   "generatedImagery": true,
-  "sampleData": false
+  "sampleData": false,
+  "accent": {
+    "panel": "#2A2118",
+    "dark": true
+  },
+  "loop": {
+    "src": "/work/aurelios-saat/loop.mp4",
+    "poster": "/work/aurelios-saat/loop-poster.webp",
+    "width": 1280,
+    "height": 800
+  },
+  "feature": {
+    "src": "/work/aurelios-saat/desktop-4.webp",
+    "alt": {
+      "tr": "Röntgen: mekanizmanın canvas üzerinde altın çizgilerle çizimi",
+      "en": "X-ray: the movement drawn in gold line work on canvas"
+    },
+    "width": 1600,
+    "height": 1000,
+    "device": "desktop"
+  }
 };

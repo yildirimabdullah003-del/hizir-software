@@ -4,7 +4,11 @@
     "description": "A small software and design studio in Istanbul. We design and build the websites, dealer portals and internal systems businesses use every day."
   },
   "opening": {
-    "lines": ["We build the software", "businesses use", "every day."],
+    "lines": [
+      "We build the software",
+      "businesses use",
+      "every day."
+    ],
     "lede": "We are a small software and design studio in Istanbul. We design and build websites, dealer portals and internal systems.",
     "primaryCta": "Tell us about your project",
     "secondaryCta": "See the work",
@@ -16,7 +20,10 @@
   "work": {
     "title": "Work",
     "intro": "Client projects and studio work. Each card says which is which.",
-    "all": "All work"
+    "all": "All work",
+    "live": "Live and in use by dealers",
+    "viewCase": "Read the case",
+    "moreLabel": "More work"
   },
   "services": {
     "title": "What we do",
