@@ -1,5 +1,17 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+/**
+ * globals.css'teki özel v4 yazı boyutları (--text-display ...). Tanıtılmazsa
+ * tailwind-merge bunları renk sanar ve `text-ink` ile birlikte kullanınca siler.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [{ text: ["display", "headline", "title", "lede", "body"] }],
+    },
+  },
+});
 
 /**
  * Tailwind sınıflarını çakışmasız birleştirir.

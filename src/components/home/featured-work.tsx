@@ -28,7 +28,12 @@ export async function HomeFeaturedWork({ locale }: { locale: string }) {
         {rest.length > 0 ? (
           <Grid className="mt-16 gap-y-16">
             {rest.map((work) => (
-              <WorkCard key={work.slug} work={work} className="md:col-span-6" />
+              // Üç iş tek satırda 3 kolon; aksi halde ikişerli (satırda tek kart kalmasın).
+              <WorkCard
+                key={work.slug}
+                work={work}
+                className={rest.length % 3 === 0 ? "md:col-span-4" : "md:col-span-6"}
+              />
             ))}
           </Grid>
         ) : null}
