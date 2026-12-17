@@ -27,14 +27,6 @@ export function ServiceHero({
 }) {
   return (
     <section className="relative overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 0%, var(--color-accent), transparent 55%)",
-        }}
-        aria-hidden="true"
-      />
       <motion.div
         variants={staggerContainer(0.12, 0.05)}
         initial="hidden"

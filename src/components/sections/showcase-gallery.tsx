@@ -296,7 +296,7 @@ export function ShowcaseGallery({
               "flex flex-col rounded-2xl border p-5 transition-[box-shadow,border-color,background-color] duration-base ease-out-soft",
               inverted
                 ? "border-white/10 bg-white/[0.04] hover:border-accent/50 hover:bg-white/[0.06]"
-                : "border-border bg-surface hover:border-accent/40 hover:shadow-glow"
+                : "border-border bg-surface hover:border-accent/40"
             )}
           >
             <div className="relative">

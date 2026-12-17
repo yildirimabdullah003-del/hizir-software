@@ -1,3 +1,5 @@
+> **Superseded by docs/redesign-v4** (2026-12-17). Bu belge arşivdir; yeni yön için docs/redesign-v4/DESIGN.md.
+
 # HIZIR Motion & Experience Masterplan
 
 > Durum: ONAYLANDI (2026-07-14) — sahibin kararlarıyla:

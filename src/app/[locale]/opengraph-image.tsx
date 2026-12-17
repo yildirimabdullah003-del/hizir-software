@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // bkz. src/app/icon.tsx — Satori CSS custom property okuyamadığı için hardcode.
-const ACCENT = "#2b59ff";
+const ACCENT = "#0E5A3A";
 const INK = "#0a0a0b";
 
 export function generateStaticParams() {

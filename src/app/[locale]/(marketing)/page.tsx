@@ -8,9 +8,7 @@ import { PricingGrid } from "@/components/sections/pricing-grid";
 import { ShowcaseGallery, type ShowcaseItem } from "@/components/sections/showcase-gallery";
 import { Faq, type FaqItem } from "@/components/sections/faq";
 import { ProcessSteps, type ProcessStep } from "@/components/sections/process-steps";
-import { FinalScene } from "@/components/sections/final-scene";
-import { CodeEditor } from "@/components/sections/code-editor";
-import { ValueBand } from "@/components/sections/value-band";
+import { CtaSection } from "@/components/sections/cta-section";
 import { getSiteContact } from "@/lib/site-contact";
 import { getStoredPricing } from "@/features/admin/pricing/data";
 import type { PricingContent } from "@/features/admin/pricing/schema";
@@ -62,23 +60,22 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hikaye-önde akış (V3): önce ürünü yaşat, sonra fiyat. Atmosfer yayı:
-          Hero (açık şafak) → Çalışmalar (koyu zirve) → Hizmetler/Süreç (açık
-          atölye) → Fiyat (en parlak, güven) → SSS (nefes) → Final (koyu doruk).
-          Bölümler uzun gradyanlarla birbirine erir; sert çizgi yok. */}
+      {/* v4 Faz 1: geçici sade akış — Faz 3'te baştan yazılacak. */}
       <Hero content={heroContent} />
-      <ValueBand />
       <Works items={showcaseItems} />
       <ServicesPreview />
       <Process content={processContent} />
       <Pricing content={pricing} whatsappNumber={contact.whatsappNumber} />
       <HomeFaq content={faqContent} />
-      <FinalScene
-        eyebrow={ctaContent.eyebrow}
-        title={ctaContent.title}
-        subtitle={ctaContent.subtitle}
-        primaryCta={ctaContent.primaryCta}
-      />
+      <section className="bg-background">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <CtaSection
+            title={ctaContent.title}
+            subtitle={ctaContent.subtitle}
+            primaryCta={ctaContent.primaryCta}
+          />
+        </div>
+      </section>
     </>
   );
 }
@@ -91,12 +88,7 @@ function Pricing({
   whatsappNumber: string;
 }) {
   return (
-    // En parlak/en sade bölüm (V3: güven = netlik). Süreç'in surface'inden
-    // aydınlığa erir; altta SSS'e devreder.
-    <section
-      id="fiyatlandirma"
-      className="bg-gradient-to-b from-surface via-background to-background"
-    >
+    <section id="fiyatlandirma" className="bg-background">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <SectionHeading
           eyebrow={content.eyebrow}
@@ -109,7 +101,7 @@ function Pricing({
         {content.campaign ? (
           <p className="mb-12 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
-              🎉 {content.campaign}
+              {content.campaign}
             </span>
           </p>
         ) : (
@@ -138,55 +130,18 @@ function Pricing({
 function Works({ items }: { items: ShowcaseItem[] }) {
   const t = useTranslations("home.works");
 
-  // Sinematik koyu zirve (V3 Sahne 2): sayfanın "vay be" tepesi. Açık
-  // Hero'dan uzun gradyanla koyuya süzülür, altta yine açığa döner — blok
-  // değil erime. Arkada ölçülü bir accent ışıması sahneyi "kontrol odası"
-  // atmosferine sokar.
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(180deg, var(--color-background) 0%, #0a0c14 20%, #0a0c14 80%, var(--color-background) 100%)",
-      }}
-    >
-      {/* Ambient accent ışıması + ince yıldız dokusu */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[40rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--color-accent) 18%, transparent) 0%, transparent 60%)",
-          filter: "blur(70px)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-          maskImage: "radial-gradient(ellipse 75% 55% at 50% 50%, black 5%, transparent 72%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 75% 55% at 50% 50%, black 5%, transparent 72%)",
-        }}
-      />
-      <div className="relative mx-auto max-w-6xl px-6 py-36">
+    <section className="bg-background">
+      <div className="mx-auto max-w-6xl px-6 py-24">
         <SectionHeading
           eyebrow={t("eyebrow")}
           title={t("title")}
           subtitle={t("subtitle")}
-          tone="inverted"
           className="mb-12"
         />
-        <ShowcaseGallery items={items} demoBadge={t("demoBadge")} tone="inverted" />
+        <ShowcaseGallery items={items} demoBadge={t("demoBadge")} />
         <div className="mt-12 text-center">
-          <ButtonLink
-            href="/calismalar"
-            variant="outline"
-            className="border-white/20 text-white hover:bg-white/10"
-          >
+          <ButtonLink href="/calismalar" variant="outline">
             {t("cta")}
           </ButtonLink>
         </div>
@@ -197,7 +152,7 @@ function Works({ items }: { items: ShowcaseItem[] }) {
 
 function HomeFaq({ content }: { content: HomeContent["faq"] }) {
   return (
-    <section className="bg-gradient-to-b from-background via-surface to-surface">
+    <section className="bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <SectionHeading
           eyebrow={content.eyebrow}
@@ -216,8 +171,6 @@ function ServicesPreview() {
   const servicesT = useTranslations("services");
   const items = servicesT.raw("items") as ServiceItem[];
 
-  // Kendi görsel dili: kod → canlı çıktı (V3 Faz C). Editör satırları yazdıkça
-  // yanındaki QR menü kendini kurar — "böyle inşa ediyoruz" hissi.
   return (
     <section className="bg-background">
       <div className="mx-auto max-w-6xl px-6 py-24">
@@ -227,14 +180,11 @@ function ServicesPreview() {
           subtitle={t("subtitle")}
           className="mb-12"
         />
-        <CodeEditor />
-        <div className="mt-14">
-          <ServicesGrid
-            items={items.slice(0, 3)}
-            showBullets={false}
-            viewDetailsLabel={servicesT("viewDetails")}
-          />
-        </div>
+        <ServicesGrid
+          items={items.slice(0, 3)}
+          showBullets={false}
+          viewDetailsLabel={servicesT("viewDetails")}
+        />
         <div className="mt-10 text-center">
           <ButtonLink href="/hizmetler" variant="outline">
             {t("cta")}
@@ -247,7 +197,7 @@ function ServicesPreview() {
 
 function Process({ content }: { content: HomeContent["process"] }) {
   return (
-    <section className="bg-gradient-to-b from-background to-surface">
+    <section className="bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <SectionHeading
           eyebrow={content.eyebrow}
@@ -260,4 +210,3 @@ function Process({ content }: { content: HomeContent["process"] }) {
     </section>
   );
 }
-

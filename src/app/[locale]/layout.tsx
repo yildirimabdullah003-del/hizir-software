@@ -30,7 +30,7 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#2b59ff",
+  themeColor: "#0E5A3A",
 };
 
 export async function generateMetadata({

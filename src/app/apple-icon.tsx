@@ -4,7 +4,7 @@ export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 // bkz. icon.tsx — Satori CSS custom property okuyamadığı için hardcode.
-const ACCENT = "#2b59ff";
+const ACCENT = "#0E5A3A";
 
 export default function AppleIcon() {
   return new ImageResponse(

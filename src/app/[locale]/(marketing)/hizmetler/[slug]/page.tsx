@@ -10,7 +10,6 @@ import { ProcessSteps, type ProcessStep } from "@/components/sections/process-st
 import { PackagesGrid } from "@/components/sections/packages-grid";
 import { Faq } from "@/components/sections/faq";
 import { CtaSection } from "@/components/sections/cta-section";
-import { WebsiteBuilderTeaser } from "@/components/sections/website-builder-teaser";
 import { WebsiteDemo, QrMenuDemo } from "@/components/sections/showcase-gallery";
 import { SERVICE_DETAIL_SLUGS, isServiceDetailSlug, type ServiceDetailSlug } from "@/config/services";
 import type { ServiceDetailContent } from "@/types/service-detail";
@@ -210,15 +209,6 @@ export default async function ServiceDetailPage({
           subtitle={content.cta.subtitle}
           primaryCta={content.cta.primaryCta}
           primaryHref="/iletisim"
-        />
-      </section>
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        {/* CTA bilinçli olarak geçirilmiyor — bekleme listesi kurulunca
-            eklenecek (bkz. WebsiteBuilderTeaser içindeki kurul kararı notu). */}
-        <WebsiteBuilderTeaser
-          badge={content.websiteBuilder.badge}
-          title={content.websiteBuilder.title}
-          description={content.websiteBuilder.description}
         />
       </section>
     </>

@@ -1,3 +1,5 @@
+> **Superseded by docs/redesign-v4** (2026-12-17). Bu belge arşivdir; yeni yön için docs/redesign-v4/DESIGN.md.
+
 # HIZIR Software — V3 Deneyim Yönetmenliği (Creative Direction)
 
 > Durum: ONAYLANDI (2026-07-14) — sahibin 4 kararı:

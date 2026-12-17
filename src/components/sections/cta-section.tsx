@@ -26,14 +26,6 @@ export function CtaSection({
         variants={scaleIn}
         className="relative overflow-hidden rounded-2xl border border-border bg-foreground px-8 py-10 sm:px-12"
       >
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 0%, var(--color-accent), transparent 60%)",
-          }}
-          aria-hidden="true"
-        />
         <div className="relative flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
           <div>
             <h2 className="text-balance text-xl font-semibold tracking-tight text-background sm:text-2xl">
@@ -56,14 +48,6 @@ export function CtaSection({
       variants={scaleIn}
       className="relative overflow-hidden rounded-2xl border border-border bg-foreground px-8 py-16 text-center sm:px-16"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 0%, var(--color-accent), transparent 60%)",
-        }}
-        aria-hidden="true"
-      />
       <div className="relative">
         <h2 className="text-balance text-3xl font-semibold tracking-tight text-background sm:text-4xl">
           {title}

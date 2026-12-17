@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 // bkz. src/app/icon.tsx — manifest.json ham bir veri dosyasıdır, CSS token
 // sistemine erişemez; theme_color burada globals.css'teki --color-accent
 // ile senkron tutulmalıdır.
-const ACCENT = "#2b59ff";
+const ACCENT = "#0E5A3A";
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const t = await getTranslations({

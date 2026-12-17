@@ -114,7 +114,7 @@ export function SiteHeader() {
             {/* Belirgin CTA — premium şirket sitesi imzası */}
             <Link
               href="/iletisim"
-              className="shine group hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-white shadow-[0_4px_16px_-4px_color-mix(in_srgb,var(--color-accent)_60%,transparent)] transition-[transform,box-shadow] duration-fast hover:-translate-y-0.5 md:inline-flex"
+              className="group hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-white md:inline-flex"
             >
               {t("home.hero.primaryCta")}
               <ArrowRight

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -7,12 +6,6 @@ import { ContactForm } from "@/components/sections/contact-form";
 import { ContactInfo } from "@/components/sections/contact-info";
 import { getSiteContact, type SiteContact } from "@/lib/site-contact";
 import { absoluteUrl, localeAlternates } from "@/lib/seo";
-
-// Katlanan alanın altında, dekoratif bir blok — ana JS paketinden ayrı bir
-// chunk'a alınır ki form/CTA'nın ilk yüklemesi bundan etkilenmesin.
-const MapPanel = dynamic(() =>
-  import("@/components/sections/map-panel").then((mod) => mod.MapPanel)
-);
 
 const PATH = "/iletisim";
 
@@ -52,9 +45,6 @@ export default async function ContactPage({
         <ContactForm />
         <ContactInfoSection contact={contact} />
       </div>
-      <div className="mt-16">
-        <MapSection />
-      </div>
     </section>
   );
 }
@@ -87,9 +77,4 @@ function ContactInfoSection({ contact }: { contact: SiteContact }) {
       processBody={t("processBody")}
     />
   );
-}
-
-function MapSection() {
-  const t = useTranslations("contact.map");
-  return <MapPanel title={t("title")} body={t("body")} />;
 }
