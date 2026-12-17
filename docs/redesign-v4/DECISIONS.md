@@ -14,3 +14,4 @@
 ## Ek (2026-12-17)
 - HIZIR parfüm çalışması siteden tamamen kaldırıldı (içerik dosyası + görseller); parfüm tarafında WE yeterli.
 - Varol bayi portalı görselleri demo hesap yerine canlı portalın gerçek ekranlarıyla değiştirildi; fiyatlar, tutarlar ve bayi / kişi adları bulanıklaştırıldı.
+- Varol portal ekranlarındaki sayılar (sipariş, bayi, ürün sayısı, durum dağılımı, satış adetleri) bilinçli olarak görünür bırakıldı; yalnızca fiyat/tutar ve ad gizli (Abdullah onayı).
