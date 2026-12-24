@@ -17,7 +17,7 @@ import { photos, type SitePhoto } from "@/content/site/photos";
  * Ritim: taş, beyaz, taş, beyaz (palet), taş (yön), beyaz (iletişim), koyu footer.
  */
 
-/** Bölüm girişindeki kısa serif cümle (kolon 4-12 içinde). */
+/** Bölüm girişindeki kısa cümle (kolon 4-12 içinde). */
 function SectionIntro({ children }: { children: React.ReactNode }) {
   return (
     <p className="max-w-[22ch] font-display text-title text-ink md:max-w-[28ch]">

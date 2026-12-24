@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Schibsted_Grotesk } from "next/font/google";
+import { Schibsted_Grotesk, Unbounded } from "next/font/google";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -15,12 +15,11 @@ import { PageTracker } from "@/components/analytics/page-tracker";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import "../globals.css";
 
-// v4 tipografi (docs/redesign-v4/DESIGN.md): serif başlık + grotesk gövde.
+// v4 tipografi (docs/redesign-v4/DESIGN.md): geniş başlık (Unbounded) + grotesk gövde.
 // latin-ext alt kümesi Türkçe karakterler (ğ, ş, ı, İ) için şart.
-const newsreader = Newsreader({
+const unbounded = Unbounded({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-newsreader",
-  axes: ["opsz"],
+  variable: "--font-unbounded",
   display: "swap",
 });
 
@@ -121,7 +120,7 @@ export default async function LocaleLayout({
   }));
 
   return (
-    <html lang={locale} className={`${newsreader.variable} ${grotesk.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${unbounded.variable} ${grotesk.variable}`} suppressHydrationWarning>
       <body>
         <OrganizationJsonLd
           name={t("name")}

@@ -16,7 +16,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-type FontWeight = 400 | 500;
+type FontWeight = 500 | 600;
 
 /**
  * Google Fonts'tan yalnızca görselde geçen glifleri içeren TTF alt kümesini
@@ -56,13 +56,13 @@ export default async function OpengraphImage({
   const lines = home.raw("lines") as string[];
   const name = site("name");
 
-  const [serif, grotesk] = await Promise.all([
-    loadGoogleFont("Newsreader", "opsz,wght@72,400", lines.join(" ")),
+  const [heading, grotesk] = await Promise.all([
+    loadGoogleFont("Unbounded", "wght@600", lines.join(" ")),
     loadGoogleFont("Schibsted+Grotesk", "wght@500", name),
   ]);
 
   const fonts: { name: string; data: ArrayBuffer; weight: FontWeight; style: "normal" }[] = [];
-  if (serif) fonts.push({ name: "Newsreader", data: serif, weight: 400, style: "normal" });
+  if (heading) fonts.push({ name: "Unbounded", data: heading, weight: 600, style: "normal" });
   if (grotesk) fonts.push({ name: "Schibsted Grotesk", data: grotesk, weight: 500, style: "normal" });
 
   return new ImageResponse(
@@ -83,11 +83,11 @@ export default async function OpengraphImage({
           style={{
             display: "flex",
             flexDirection: "column",
-            fontFamily: serif ? "Newsreader" : "serif",
-            fontSize: 92,
-            fontWeight: 400,
-            lineHeight: 1.05,
-            letterSpacing: "-0.02em",
+            fontFamily: heading ? "Unbounded" : "sans-serif",
+            fontSize: 68,
+            fontWeight: 600,
+            lineHeight: 1.18,
+            letterSpacing: "-0.045em",
           }}
         >
           {lines.map((line) => (

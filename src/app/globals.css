@@ -61,16 +61,16 @@
   /* Gövde: Schibsted Grotesk (site ve admin) → sistem. */
   --font-sans: var(--font-grotesk, ui-sans-serif), system-ui,
     -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* Başlık: Newsreader — yalnızca büyük başlıklar ve açılış cümlesi. */
-  --font-serif: var(--font-newsreader, Georgia), "Times New Roman", serif;
+  /* Başlık: Unbounded — yalnızca büyük başlıklar ve açılış cümlesi. */
+  --font-heading: var(--font-unbounded, var(--font-sans));
 
   /* v4 akışkan ölçek (14/16/18/24/36/48/72/96 basamaklarına oturur). */
-  --text-display: clamp(3rem, 1.9rem + 4.6vw, 6rem); /* 48 → 96 */
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-headline: clamp(2.25rem, 1.6rem + 2.7vw, 4.5rem); /* 36 → 72 */
-  --text-headline--line-height: 1.05;
-  --text-headline--letter-spacing: -0.02em;
+  --text-display: clamp(1.625rem, 1.04rem + 3.43vw, 4.25rem); /* 26 → 68, geniş harf */
+  --text-display--line-height: 1.14;
+  --text-display--letter-spacing: -0.045em;
+  --text-headline: clamp(1.625rem, 1.3rem + 1.88vw, 3rem); /* 26 → 48, geniş harf */
+  --text-headline--line-height: 1.16;
+  --text-headline--letter-spacing: -0.04em;
   --text-title: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem); /* 24 → 36 */
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.01em;
@@ -142,12 +142,15 @@ body {
 
 /* --- v4 yardımcıları ----------------------------------------------------- */
 
-/* Serif başlık: Newsreader, optik boyut otomatik. v4.1: kalın başlık (500),
-   altında daha ince/hafif açıklama — net hiyerarşi. */
+/* Geniş başlık: Unbounded yalnızca text-display ve text-headline ile. Uzun
+   cümle taşıyan text-title gövde yazısının kalınıdır; geniş harf orada yorar. */
 .font-display {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-optical-sizing: auto;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+.font-display.text-title {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
 }
 
 /* Künyelerde hizalı rakamlar. */
@@ -209,7 +212,15 @@ body {
 .opening-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em; /* inişli harfler kesilmesin */
+  /* İ'nin noktası ve inişli harfler maskede kesilmesin; satır aralığı değişmez. */
+  padding-block: 0.2em;
+  margin-top: -0.4em;
+}
+.opening-line:first-child {
+  margin-top: -0.2em;
+}
+.opening-line:last-child {
+  margin-bottom: -0.2em;
 }
 .opening-line > span {
   display: block;
@@ -218,7 +229,7 @@ body {
 }
 @keyframes opening-rise {
   from {
-    transform: translateY(105%);
+    transform: translateY(135%);
   }
   to {
     transform: translateY(0);

@@ -6,7 +6,7 @@ import { Button } from "@/components/site/button";
 import { HeroShowcase } from "./hero-showcase";
 
 /**
- * Açılış: büyük serif cümle (1-8), sağında kısa açıklama + butonlar + durum (9-12);
+ * Açılış: büyük cümle (1-8), sağında kısa açıklama + butonlar + durum (9-12);
  * ardından gerçek işlerin ekranlarından vitrin (HeroShowcase).
  * Kuruluş yılı bilinmediği için yazılmaz. Vurgu yeşili ekranda yalnızca iki
  * yerde: başlıktaki ve açılıştaki ana eylem; durum noktası nötr.

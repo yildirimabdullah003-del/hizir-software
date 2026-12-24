@@ -4,7 +4,7 @@ import { PhotoFrame } from "@/components/site/photo-frame";
 import type { SitePhoto } from "@/content/site/photos";
 
 /**
- * İç sayfaların açılışı: sayfanın tek h1'i (serif, kolon 1-9) ve altında kısa
+ * İç sayfaların açılışı: sayfanın tek h1'i ( kolon 1-9) ve altında kısa
  * giriş (kolon 1-6). İsteğe bağlı `aside` sağ kolona (10-12) künye olarak düşer;
  * isteğe bağlı `photo` (Unsplash, src/content/site/photos.ts) altında geniş durur.
  */

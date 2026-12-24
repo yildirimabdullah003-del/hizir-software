@@ -40,7 +40,7 @@ Konu: "Hızır" halk kültüründe darda kalana yetişen, yeşille anılan figü
 Glow, gradient, cam efekti, gölge yok. Köşeler: görseller 0, butonlar/girdiler 2px.
 
 ### Tipografi
-- **Newsreader** (serif, opsz ekseni) — yalnızca büyük başlıklar ve açılış cümlesi. Ağırlık 400, harf aralığı -0.02em, satır 1.05.
+- **Unbounded** (geniş, 600) — yalnızca büyük başlıklar ve açılış cümlesi (kullanıcı seçimi, 2026-12-24; önceki: Newsreader). Uzun cümleler gövde yazısının kalınıyla.
 - **Schibsted Grotesk** — gövde, arayüz, künyeler. 400/500. Tabular rakamlar künyelerde.
 - Ölçek (Bringhurst klasik oranları): 14 / 16 / 18 / 24 / 36 / 48 / 72 / 96 px. Gövde 17-18px, satır 1.55, en fazla ~68 karakter.
 - Yasak: tamamı büyük harf etiketler, başlıkta tek kelime vurgulama, mono etiketler, "→" ekli buton metinleri, orta nokta ile zincirlenmiş künyeler.

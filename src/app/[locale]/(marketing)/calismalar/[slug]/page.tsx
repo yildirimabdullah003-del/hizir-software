@@ -95,7 +95,7 @@ export default async function CasePage({ params }: { params: Params }) {
       <CreativeWorkJsonLd work={work} locale={locale} />
       <Container className="pt-16 md:pt-24">
         <Grid className="gap-y-6">
-          <h1 className="font-display text-headline text-ink md:col-span-9">
+          <h1 className="font-display text-headline text-balance text-ink md:col-span-9">
             {work.client} — {pick(work.title, locale)}
           </h1>
           <p className="max-w-[68ch] text-lede text-graphite md:col-span-7">

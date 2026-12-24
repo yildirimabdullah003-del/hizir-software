@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Sitenin tek orkestre anı: büyük serif cümlenin satırları sayfa yüklenirken
+ * Sitenin tek orkestre anı: büyük cümlenin satırları sayfa yüklenirken
  * bir kez, 600ms'de maskeden açılır (CSS, JS yok). prefers-reduced-motion'da
  * hareket tamamen kapalı (globals.css). Satırları çağıran belirler.
  */
