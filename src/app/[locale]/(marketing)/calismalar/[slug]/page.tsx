@@ -5,7 +5,9 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
-import { getNextWork, getPublishedWork, getWork, pick } from "@/content/work";
+import { getCodeWork, pick } from "@/content/work";
+import { getNextWork, getWork } from "@/lib/work";
+import { Button } from "@/components/site/button";
 import { Container } from "@/components/site/container";
 import { Grid } from "@/components/site/grid";
 import { SectionHeader } from "@/components/site/section-header";
@@ -22,18 +24,18 @@ import {
 
 type Params = Promise<{ locale: string; slug: string }>;
 
-// Yalnızca yayınlanan işler; bilinmeyen/yayınlanmamış slug 404 verir.
+// Kodda yayında olan işler; bilinmeyen slug ve panelden gizlenen iş 404 verir.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    getPublishedWork().map((work) => ({ locale, slug: work.slug }))
+    getCodeWork().map((work) => ({ locale, slug: work.slug }))
   );
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const work = getWork(slug);
+  const work = await getWork(slug);
   if (!work) return {};
 
   const path = `/calismalar/${work.slug}`;
@@ -74,11 +76,11 @@ export default async function CasePage({ params }: { params: Params }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const work = getWork(slug);
+  const work = await getWork(slug);
   if (!work) notFound();
 
   const t = await getTranslations("v4.work.case");
-  const next = getNextWork(work.slug);
+  const next = await getNextWork(work.slug);
 
   // Kapak çoğu vakada ilk ekranın kopyası (aynı kare, aynı alt metin);
   // galeride ikinci kez gösterilmez.
@@ -99,6 +101,14 @@ export default async function CasePage({ params }: { params: Params }) {
           <p className="max-w-[68ch] text-lede text-graphite md:col-span-7">
             {pick(work.summary, locale)}
           </p>
+          {work.liveUrl ? (
+            <p className="md:col-span-12">
+              <Button href={work.liveUrl.href} variant="secondary" external>
+                {pick(work.liveUrl.label, locale)}
+                <span className="sr-only"> {t("opensInNewTab")}</span>
+              </Button>
+            </p>
+          ) : null}
         </Grid>
 
         <section aria-labelledby="kunye-baslik" className="mt-14 md:mt-20">

@@ -21,6 +21,7 @@
     "screens": "Ekranlar",
     "next": "Sonraki iş",
     "allWork": "Tüm işler",
-    "opensInNewTab": "(yeni sekmede açılır)"
+    "opensInNewTab": "(yeni sekmede açılır)",
+    "domain": "Alan adı"
   }
 }

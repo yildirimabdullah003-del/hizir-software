@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { SubmissionStatus } from "@prisma/client";
 import { cn } from "@/lib/utils";
+import { formatDate, initials } from "@/features/admin/format";
 import {
   listSubmissions,
   countSubmissionsByStatus,
@@ -19,14 +20,6 @@ const FILTERS: { value: SubmissionStatus | "ALL"; label: string }[] = [
   { value: "RESOLVED", label: "Sonuçlandı" },
   { value: "SPAM", label: "Spam" },
 ];
-
-/** İsimden baş harfleri üretir (liste avatarları için). */
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
 
 export default async function SubmissionsPage({
   searchParams,
@@ -47,7 +40,7 @@ export default async function SubmissionsPage({
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">Mesajlar</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        İletişim formundan gelen talepler — potansiyel müşterileriniz.
+        Sitedeki iletişim formundan gelenler. Yeni mesajlara bakmak için düzenli girin.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
@@ -94,7 +87,7 @@ export default async function SubmissionsPage({
             <li key={s.id}>
               <Link
                 href={`/admin/submissions/${s.id}`}
-                className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-muted"
+                className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-4 transition-colors hover:bg-muted sm:flex-nowrap sm:px-5"
               >
                 <span
                   className={cn(
@@ -107,12 +100,12 @@ export default async function SubmissionsPage({
                 >
                   {initials(s.name)}
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-40">
                   <p className="text-sm font-medium">
                     {s.name}
-                    <span className="ml-2 font-normal text-muted-foreground">
+                    <span className="block truncate font-normal text-muted-foreground">
                       {s.email}
-                      {s.company ? ` · ${s.company}` : ""}
+                      {s.company ? `, ${s.company}` : ""}
                     </span>
                   </p>
                   <p className="mt-0.5 truncate text-sm text-muted-foreground">
@@ -122,10 +115,7 @@ export default async function SubmissionsPage({
                 <div className="flex shrink-0 items-center gap-3">
                   <StatusBadge status={s.status} />
                   <time className="text-xs text-muted-foreground">
-                    {s.createdAt.toLocaleDateString("tr-TR", {
-                      day: "numeric",
-                      month: "short",
-                    })}
+                    {formatDate(s.createdAt)}
                   </time>
                 </div>
               </Link>

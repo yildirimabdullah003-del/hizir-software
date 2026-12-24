@@ -1,20 +1,21 @@
-import { useLocale, useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { SectionHeader, type SectionTone } from "@/components/site/section-header";
 import { WorkCard } from "@/components/site/work-card";
 import type { ServiceArea } from "@/content/site";
-import { getWork, pick, type WorkEntry } from "@/content/work";
+import { pick, type WorkEntry } from "@/content/work";
+import { getWork } from "@/lib/work";
 
 /**
  * /hizmetler'de tek bir alan: solda alan adı, sağda açıklama, teslim edilenler
  * ve (yayınlanmış olanlar varsa) bu alandaki işler.
  */
-export function ServiceAreaSection({ area, tone }: { area: ServiceArea; tone?: SectionTone }) {
-  const locale = useLocale();
-  const t = useTranslations("v4.pages.services");
-  // Yayından kaldırılmış (published: false) işler getWork'ten dönmez.
-  const work = area.work
-    .map((slug) => getWork(slug))
-    .filter((w): w is WorkEntry => Boolean(w));
+export async function ServiceAreaSection({ area, tone }: { area: ServiceArea; tone?: SectionTone }) {
+  const locale = await getLocale();
+  const t = await getTranslations("v4.pages.services");
+  // Yayında olmayan veya panelden gizlenen işler getWork'ten dönmez.
+  const work = (await Promise.all(area.work.map((slug) => getWork(slug)))).filter(
+    (w): w is WorkEntry => Boolean(w)
+  );
   const workLabelId = `${area.id}-isler`;
 
   return (

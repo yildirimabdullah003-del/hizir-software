@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { login, type LoginState } from "@/features/admin/auth/actions";
+import { keepInput } from "@/features/admin/form";
 import { Button } from "@/components/ui/button";
 
 const inputClass =
@@ -14,7 +15,7 @@ export function LoginForm() {
   );
 
   return (
-    <form action={formAction} className="mt-6 space-y-4">
+    <form action={formAction} onSubmit={keepInput(formAction)} className="mt-6 space-y-4">
       <div>
         <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
           E-posta
@@ -42,7 +43,7 @@ export function LoginForm() {
         />
       </div>
       {state.error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {state.error}
         </p>
       ) : null}

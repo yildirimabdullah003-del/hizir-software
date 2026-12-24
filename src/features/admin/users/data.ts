@@ -42,3 +42,14 @@ export async function createUser(params: {
 export function setUserActive(id: string, isActive: boolean) {
   return prisma.user.update({ where: { id }, data: { isActive } });
 }
+
+export function findUserById(id: string) {
+  return prisma.user.findUnique({ where: { id } });
+}
+
+export async function setUserPassword(id: string, password: string) {
+  return prisma.user.update({
+    where: { id },
+    data: { passwordHash: await hashPassword(password) },
+  });
+}

@@ -16,8 +16,7 @@ export function isPreviewMode(): boolean {
   );
 }
 
-// Sabit tarih tabanı — demo verinin her yenilemede aynı görünmesi için.
-const BASE = new Date("2026-07-07T09:30:00");
+const BASE = new Date();
 function daysAgo(n: number): Date {
   return new Date(BASE.getTime() - n * 24 * 60 * 60 * 1000);
 }
@@ -49,7 +48,7 @@ export const PREVIEW_SUBMISSIONS: DemoSubmission[] = [
     email: "mehmet@lezzetduragi.com",
     company: "Lezzet Durağı",
     message:
-      "Merhaba, iki şubemiz için QR menü ve web sitesi paketini konuşmak istiyoruz. Rezervasyon özelliği de olsun. Müsait olduğunuzda arayabilir misiniz?",
+      "Merhaba, iki şubemiz için web sitesi ve QR menü konuşmak istiyoruz. Müsait olduğunuzda arayabilir misiniz?",
     status: "NEW",
     emailDelivered: true,
     ipAddress: "85.104.22.10",
@@ -63,7 +62,7 @@ export const PREVIEW_SUBMISSIONS: DemoSubmission[] = [
     email: "ayse@fincankahve.com",
     company: "Fincan Kahve",
     message:
-      "Sadece QR menü yeterli olur. Aylık fiyat ve kurulum süresi hakkında bilgi alabilir miyim?",
+      "Bayilerimiz siparişi telefonla veriyor. Buna uygun bir portal için bilgi alabilir miyim?",
     status: "IN_PROGRESS",
     emailDelivered: true,
     ipAddress: "88.230.14.55",
@@ -77,7 +76,7 @@ export const PREVIEW_SUBMISSIONS: DemoSubmission[] = [
     email: "can@saraypide.com",
     company: "Saray Pide",
     message:
-      "Kapsamlı işletme paketi ilgimi çekti. Mutfak ekranı ve kurye paneli demo görebilir miyiz?",
+      "Mevcut sitemizi yenilemek istiyoruz, nasıl ilerliyorsunuz?",
     status: "RESOLVED",
     emailDelivered: true,
     ipAddress: "78.180.9.201",
@@ -99,30 +98,6 @@ export const PREVIEW_SUBMISSIONS: DemoSubmission[] = [
     handledBy: { name: "Demo Yönetici" },
   },
 ];
-
-// Yönetilen sayfalar — 6 hizmet detayı. listPages metadata + çeviri özeti;
-// getPage tam içeriği messages dosyalarından okur (bkz. data.ts preview dalı).
-const SERVICE_SLUGS = [
-  "kurumsal-web-siteleri",
-  "dijital-urun-gelistirme",
-  "e-ticaret-cozumleri",
-  "marka-tasarim-sistemi",
-  "bakim-performans-seo",
-  "danismanlik-teknik-strateji",
-];
-
-export const PREVIEW_PAGES = SERVICE_SLUGS.map((slug, i) => ({
-  id: `page-${slug}`,
-  type: "service-detail",
-  slug,
-  isPublished: true,
-  createdAt: daysAgo(30),
-  updatedAt: daysAgo(i),
-  translations: [
-    { locale: "tr" as const, updatedAt: daysAgo(i) },
-    { locale: "en" as const, updatedAt: daysAgo(i + 1) },
-  ],
-}));
 
 // Küçük, her zaman yüklenen (data-URI) demo görseller — dış bağlantı yok.
 function swatch(bg: string, label: string): string {
@@ -199,7 +174,7 @@ export const PREVIEW_SETTINGS: Record<string, { key: string; value: unknown; upd
   socialLinks: {
     key: "socialLinks",
     value: [
-      { name: "LinkedIn", href: "https://linkedin.com/company/hizir", icon: "linkedin" },
+      { name: "Instagram", href: "https://instagram.com/hizirsoftware", icon: "instagram" },
     ],
     updatedAt: daysAgo(2),
   },
@@ -208,7 +183,6 @@ export const PREVIEW_SETTINGS: Record<string, { key: string; value: unknown; upd
 export const PREVIEW_STATS = {
   newSubmissions: PREVIEW_SUBMISSIONS.filter((s) => s.status === "NEW").length,
   totalSubmissions: PREVIEW_SUBMISSIONS.length,
-  pages: PREVIEW_PAGES.length,
   media: PREVIEW_MEDIA.length,
 };
 
@@ -242,13 +216,7 @@ export const previewAnalytics = {
     };
   },
   whatsapp() {
-    return [
-      { label: "qr-menu", count: 34 },
-      { label: "complete", count: 18 },
-      { label: "float", count: 12 },
-      { label: "web-site", count: 9 },
-      { label: "pos", count: 5 },
-    ];
+    return 12;
   },
   topPaths() {
     return [
@@ -256,7 +224,7 @@ export const previewAnalytics = {
       { path: "/tr/hizmetler", count: 86 },
       { path: "/tr/calismalar", count: 54 },
       { path: "/tr/iletisim", count: 41 },
-      { path: "/tr/hizmetler/kurumsal-web-siteleri", count: 33 },
+      { path: "/en/calismalar/ulusanlar-oto", count: 33 },
     ];
   },
 };

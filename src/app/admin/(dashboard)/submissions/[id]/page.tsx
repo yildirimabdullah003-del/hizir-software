@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import type { SubmissionStatus } from "@prisma/client";
 import { getSubmission } from "@/features/admin/submissions/data";
 import { setSubmissionStatus } from "@/features/admin/submissions/actions";
+import { formatDateTime } from "@/features/admin/format";
 import {
   StatusBadge,
   STATUS_LABELS,
@@ -42,7 +43,7 @@ export default async function SubmissionDetailPage({
             >
               {submission.email}
             </a>
-            {submission.company ? ` · ${submission.company}` : ""}
+            {submission.company ? `, ${submission.company}` : ""}
           </p>
         </div>
         <StatusBadge status={submission.status} />
@@ -52,15 +53,15 @@ export default async function SubmissionDetailPage({
         <div>
           <dt className="inline font-medium text-foreground">Tarih: </dt>
           <dd className="inline">
-            {submission.createdAt.toLocaleString("tr-TR")}
+            {formatDateTime(submission.createdAt)}
           </dd>
         </div>
         <div>
           <dt className="inline font-medium text-foreground">
-            E-posta iletimi:{" "}
+            E-posta bildirimi:{" "}
           </dt>
           <dd className="inline">
-            {submission.emailDelivered ? "İletildi" : "İletilmedi (yalnızca kayıt)"}
+            {submission.emailDelivered ? "Gönderildi" : "Gönderilmedi, mesaj yalnızca bu panelde"}
           </dd>
         </div>
         {submission.handledBy ? (
@@ -75,7 +76,14 @@ export default async function SubmissionDetailPage({
         {submission.message}
       </div>
 
-      <form action={setSubmissionStatus} className="mt-6 flex items-center gap-3">
+      <a
+        href={`mailto:${submission.email}?subject=${encodeURIComponent("HIZIR Software: mesajınız hakkında")}`}
+        className="mt-6 inline-flex h-10 items-center rounded-md border border-border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted"
+      >
+        E-posta ile yanıtla
+      </a>
+
+      <form action={setSubmissionStatus} className="mt-6 flex flex-wrap items-center gap-3">
         <input type="hidden" name="id" value={submission.id} />
         <label htmlFor="status" className="text-sm font-medium">
           Durum:

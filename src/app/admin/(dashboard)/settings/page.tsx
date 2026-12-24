@@ -39,11 +39,10 @@ export default async function AdminSettingsPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-2xl font-semibold tracking-tight">Ayarlar</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">İletişim bilgileri</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Site geneli yapılandırma — kaydettiğinizde sitede anında yansır
-        (footer, iletişim sayfası ve tüm WhatsApp butonları). Yalnızca
-        OWNER/ADMIN değiştirebilir.
+        Kaydedince sitenin alt bölümü, iletişim sayfası ve WhatsApp düğmeleri
+        güncellenir.
       </p>
       <SettingsForms siteMeta={siteMeta} socialLinks={socialLinks} />
     </div>

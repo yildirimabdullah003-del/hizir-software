@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/features/admin/auth/session";
 import { isPreviewMode } from "@/features/admin/preview";
+import { LogoMark } from "@/components/layout/logo-mark";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Giriş" };
@@ -22,9 +23,10 @@ export default async function AdminLoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
-      <div className="w-full max-w-sm rounded-xl border border-border bg-background p-8 shadow-soft">
-        <h1 className="text-xl font-semibold tracking-tight">
-          HIZIR Yönetim Paneli
+      <div className="w-full max-w-sm rounded-xl border border-border bg-background p-8">
+        <LogoMark size={44} />
+        <h1 className="mt-5 text-xl font-semibold tracking-tight">
+          HIZIR yönetim paneli
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Devam etmek için giriş yapın.

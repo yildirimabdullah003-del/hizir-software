@@ -69,6 +69,12 @@ export function WorkCard({
               night ? "text-night-graphite" : "text-graphite"
             )}
           >
+            {work.domain ? (
+              <p className={night ? "text-night-ink" : "text-ink"}>
+                {work.domain}
+                {work.liveUrl ? null : ` (${t("soon")})`}
+              </p>
+            ) : null}
             <p>{sector}</p>
             <p className="tabular">
               {work.year}, {kind}

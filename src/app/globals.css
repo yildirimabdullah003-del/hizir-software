@@ -58,8 +58,8 @@
   --color-danger-foreground: #ffffff;
 
   /* --- Tipografi --------------------------------------------------------- */
-  /* Gövde: Schibsted Grotesk (site) → Inter (admin layout'u) → sistem. */
-  --font-sans: var(--font-grotesk, var(--font-inter, ui-sans-serif)), system-ui,
+  /* Gövde: Schibsted Grotesk (site ve admin) → sistem. */
+  --font-sans: var(--font-grotesk, ui-sans-serif), system-ui,
     -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Başlık: Newsreader — yalnızca büyük başlıklar ve açılış cümlesi. */
   --font-serif: var(--font-newsreader, Georgia), "Times New Roman", serif;

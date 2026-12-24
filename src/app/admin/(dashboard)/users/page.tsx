@@ -1,5 +1,6 @@
 import { ShieldCheck, Shield, Pencil } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { initials } from "@/features/admin/format";
 import { requireRole } from "@/features/admin/auth/session";
 import { listUsers } from "@/features/admin/users/data";
 import { toggleUserActive } from "@/features/admin/users/actions";
@@ -19,7 +20,7 @@ const ROLE_META: Record<
   ADMIN: {
     label: "Yönetici",
     icon: Shield,
-    className: "bg-violet-100 text-violet-800",
+    className: "bg-muted text-foreground",
   },
   EDITOR: {
     label: "Editör",
@@ -27,14 +28,6 @@ const ROLE_META: Record<
     className: "bg-muted text-muted-foreground",
   },
 };
-
-/** İsimden baş harfleri üretir (avatar için). */
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
 
 export default async function AdminUsersPage() {
   const auth = await requireRole("ADMIN");
@@ -44,16 +37,16 @@ export default async function AdminUsersPage() {
     <div className="max-w-3xl">
       <h1 className="text-2xl font-semibold tracking-tight">Kullanıcılar</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Panele erişebilen personel hesapları — {users.length} hesap.
+        Panele girebilen {users.length} hesap.
       </p>
 
-      <ul className="mt-6 divide-y divide-border rounded-xl border border-border bg-background shadow-soft">
+      <ul className="mt-6 divide-y divide-border rounded-xl border border-border bg-background">
         {users.map((user) => {
           const role = ROLE_META[user.role] ?? ROLE_META.EDITOR;
           return (
             <li
               key={user.id}
-              className="flex items-center gap-4 px-5 py-4"
+              className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-4 sm:px-5"
             >
               <span
                 className={cn(
@@ -66,7 +59,7 @@ export default async function AdminUsersPage() {
               >
                 {initials(user.name)}
               </span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 basis-48">
                 <p className="text-sm font-medium">
                   {user.name}
                   {user.id === auth.userId ? (
@@ -92,7 +85,7 @@ export default async function AdminUsersPage() {
                 <span
                   className={
                     user.isActive
-                      ? "inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800"
+                      ? "inline-flex rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent"
                       : "inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
                   }
                 >
@@ -124,8 +117,7 @@ export default async function AdminUsersPage() {
         Yeni kullanıcı ekle
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Editör içerik düzenleyebilir; Yönetici ayarlara ve kullanıcılara da
-        erişir.
+        Editör mesajları ve medyayı görür. Yönetici işleri, iletişim bilgilerini ve kullanıcıları da yönetir.
       </p>
       <AddUserForm />
     </div>

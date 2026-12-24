@@ -4,7 +4,8 @@ import { Button } from "@/components/site/button";
 import { Container } from "@/components/site/container";
 import { Grid } from "@/components/site/grid";
 import { WorkCard } from "@/components/site/work-card";
-import { getFeaturedWork, pick } from "@/content/work";
+import { pick } from "@/content/work";
+import { getFeaturedWork } from "@/lib/work";
 
 /**
  * İşler (v4.1): öne çıkan müşteri işi (Varol bayi portalı) sayfanın TEK koyu
@@ -13,7 +14,7 @@ import { getFeaturedWork, pick } from "@/content/work";
 export async function HomeFeaturedWork({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "v4.home.work" });
   const tw = await getTranslations({ locale, namespace: "v4.work.case" });
-  const [lead, ...rest] = getFeaturedWork();
+  const [lead, ...rest] = await getFeaturedWork();
 
   return (
     <>
@@ -25,7 +26,7 @@ export async function HomeFeaturedWork({ locale }: { locale: string }) {
                 <h2 id="isler-baslik" className="text-base font-semibold text-night-ink">
                   {t("title")}
                 </h2>
-                {lead.kind === "client" ? (
+                {lead.slug === "varol-bayi-portali" ? (
                   <p className="mt-3 flex items-center gap-2 text-[15px] text-night-graphite">
                     <span aria-hidden="true" className="size-2 rounded-full bg-night-accent" />
                     {t("live")}

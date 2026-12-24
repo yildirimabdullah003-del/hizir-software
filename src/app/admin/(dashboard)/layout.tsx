@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ExternalLink, LogOut } from "lucide-react";
-import { requireSession } from "@/features/admin/auth/session";
+import { LogoMark } from "@/components/layout/logo-mark";
+import { siteConfig } from "@/config/site";
 import { logout } from "@/features/admin/auth/actions";
+import { requireSession } from "@/features/admin/auth/session";
+import { initials } from "@/features/admin/format";
 import { isPreviewMode, PREVIEW_STATS } from "@/features/admin/preview";
 import { prisma } from "@/lib/prisma";
 import { SidebarNav } from "./sidebar-nav";
@@ -15,19 +18,7 @@ const ROLE_LABELS: Record<string, string> = {
   EDITOR: "Editör",
 };
 
-/** İsimden baş harfleri üretir (avatar için). */
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
-
-export default async function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const auth = await requireSession();
 
   // Menüdeki "Mesajlar" rozeti için okunmamış (NEW) mesaj sayısı. DB'ye
@@ -37,85 +28,76 @@ export default async function DashboardLayout({
     newSubmissions = PREVIEW_STATS.newSubmissions;
   } else {
     try {
-      newSubmissions = await prisma.contactSubmission.count({
-        where: { status: "NEW" },
-      });
+      newSubmissions = await prisma.contactSubmission.count({ where: { status: "NEW" } });
     } catch {
       newSubmissions = 0;
     }
   }
 
   return (
-    <div className="flex min-h-screen bg-surface">
-      {/* --- Yan menü (koyu premium zemin) --- */}
-      <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-[#0d0d0f] text-white">
-        <div className="flex items-center gap-2.5 px-5 py-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white">
-            H
-          </span>
-          <Link href="/admin" className="text-sm font-semibold tracking-tight">
-            HIZIR <span className="text-white/50">Admin</span>
+    <div className="min-h-screen bg-surface lg:flex">
+      {/* Telefonda üstte yatay menü, geniş ekranda solda sabit menü */}
+      <aside className="sticky top-0 z-20 flex flex-col border-b border-border bg-background lg:h-screen lg:w-60 lg:shrink-0 lg:border-r lg:border-b-0">
+        <div className="flex items-center gap-2.5 px-4 pt-3 pb-1 lg:px-5 lg:pt-5 lg:pb-3">
+          <LogoMark size={32} />
+          <Link href="/admin" className="flex-1 text-sm font-semibold">
+            HIZIR Software
           </Link>
+          <a
+            href={siteConfig.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Siteyi görüntüle"
+            title="Siteyi görüntüle"
+            className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+          <LogoutButton className="lg:hidden" />
         </div>
 
-        <SidebarNav newSubmissions={newSubmissions} />
+        <SidebarNav newSubmissions={newSubmissions} canManage={auth.role !== "EDITOR"} />
 
-        {/* --- Kullanıcı kartı + çıkış --- */}
-        <div className="border-t border-white/10 p-3">
-          <div className="flex items-center gap-3 rounded-lg px-2 py-2">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-white">
-              {initials(auth.name || "?")}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-white">
-                {auth.name || "Yönetici"}
-              </p>
-              <p className="truncate text-xs text-white/45">
-                {ROLE_LABELS[auth.role] ?? auth.role}
-              </p>
-            </div>
-            <form action={logout}>
-              <button
-                type="submit"
-                aria-label="Çıkış yap"
-                title="Çıkış yap"
-                className="flex h-8 w-8 items-center justify-center rounded-md text-white/50 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </form>
+        <div className="hidden items-center gap-3 border-t border-border p-4 lg:flex">
+          <span
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold"
+            aria-hidden="true"
+          >
+            {initials(auth.name)}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium">{auth.name || "Yönetici"}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {ROLE_LABELS[auth.role] ?? auth.role}
+            </p>
           </div>
+          <LogoutButton />
         </div>
       </aside>
 
-      {/* --- İçerik alanı --- */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* Üst bar */}
-        <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-border bg-background/80 px-8 backdrop-blur">
-          <p className="text-sm text-muted-foreground">
-            Yönetim paneli
+      <main className="min-w-0 flex-1">
+        {isPreviewMode() ? (
+          <p className="border-b border-border bg-muted px-4 py-2.5 text-center text-xs text-warning">
+            Önizleme modu: veriler örnektir, değişiklikler kaydedilmez.
           </p>
-          <a
-            href="https://hizirsoftware.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            Siteyi görüntüle
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </header>
-
-        <main className="flex-1 overflow-x-auto">
-          {isPreviewMode() ? (
-            <div className="border-b border-amber-200 bg-amber-50 px-8 py-2.5 text-center text-xs text-amber-800">
-              <strong>Önizleme modu</strong> — örnek verilerle gösterim; giriş ve
-              veritabanı olmadan gezinti. Değişiklikler kaydedilmez.
-            </div>
-          ) : null}
-          <div className="px-8 py-8">{children}</div>
-        </main>
-      </div>
+        ) : null}
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">{children}</div>
+      </main>
     </div>
+  );
+}
+
+function LogoutButton({ className }: { className?: string }) {
+  return (
+    <form action={logout} className={className}>
+      <button
+        type="submit"
+        aria-label="Çıkış yap"
+        title="Çıkış yap"
+        className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      >
+        <LogOut className="size-4" aria-hidden="true" />
+      </button>
+    </form>
   );
 }

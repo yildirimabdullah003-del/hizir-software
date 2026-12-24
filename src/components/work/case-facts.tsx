@@ -44,6 +44,12 @@ export function CaseFacts({ work }: { work: WorkEntry }) {
       ),
       className: "col-span-2 md:col-span-6",
     });
+  } else if (work.domain) {
+    items.push({
+      label: t("domain"),
+      value: `${work.domain} (${tw("soon")})`,
+      className: "col-span-2 md:col-span-6",
+    });
   }
 
   return (

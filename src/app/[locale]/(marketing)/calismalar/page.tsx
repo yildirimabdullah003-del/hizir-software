@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { absoluteUrl, buildOpenGraph, localeAlternates } from "@/lib/seo";
-import { getPublishedWork } from "@/content/work";
+import { getPublishedWork } from "@/lib/work";
 import { Container } from "@/components/site/container";
 import { Grid } from "@/components/site/grid";
 import { WorkCard } from "@/components/site/work-card";
@@ -46,7 +46,7 @@ export default async function WorksPage({
     getTranslations("v4.work.list"),
     getTranslations("v4.common.nav"),
   ]);
-  const [first, ...rest] = getPublishedWork();
+  const [first, ...rest] = await getPublishedWork();
 
   return (
     <>

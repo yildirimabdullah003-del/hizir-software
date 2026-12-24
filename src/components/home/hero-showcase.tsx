@@ -2,22 +2,21 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LoopVideo } from "@/components/site/loop-video";
-import { getWork, pick, type WorkEntry } from "@/content/work";
+import { pick, type WorkEntry } from "@/content/work";
+import { getFeaturedWork } from "@/lib/work";
 import { cn } from "@/lib/utils";
 
 /**
  * Açılış vitrini: açılış cümlesinin hemen altında gerçek işlerin ekranları
- * (Apple'ın ürün karoları gibi): ilk karo canlı müşteri işi (Varol bayi portalının
- * katalog ekranı), ardından iki stüdyo çalışması sessiz döngüyle.
+ * (Apple'ın ürün karoları gibi): öne çıkan ilk üç iş, paneldeki sırayla (Admin > İşler).
+ * İlk karo portalda katalog ekranını gösterir, diğerleri sessiz döngüyle.
  * Her karo kendi proje renginde paneldir; sayfa zemini sade kalır.
  * Döngülerden aynı anda yalnızca biri oynar (LoopVideo).
  */
 export async function HeroShowcase({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "v4.common.work" });
-  const lead = getWork("varol-bayi-portali");
-  const side = ["nadide-sac-atolyesi", "we-parfum"]
-    .map((slug) => getWork(slug))
-    .filter((w): w is WorkEntry => Boolean(w));
+  const [lead, ...others] = await getFeaturedWork();
+  const side = others.slice(0, 2);
   if (!lead) return null;
 
   // Katalog ekranı: ürünler, filtreler, stok — portalın en "çalışan" anı.
@@ -48,7 +47,7 @@ export async function HeroShowcase({ locale }: { locale: string }) {
           work={work}
           kind={t(`kind.${work.kind}`)}
           locale={locale}
-          // Telefonda açılış kısa kalsın: ikinci stüdyo karosu yalnızca sm ve üstünde.
+          // Telefonda açılış kısa kalsın: üçüncü karo yalnızca sm ve üstünde.
           className={i > 0 ? "hidden sm:flex" : undefined}
         >
           {work.loop ? (

@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
         destination: "/:locale/hizmetler",
         permanent: true,
       },
+      // Eski panel bölümleri (v4 sitesinde karşılıkları yok) panel ana sayfasına gider.
+      {
+        source: "/admin/:old(home|pages|pricing|showcase)/:rest*",
+        destination: "/admin",
+        permanent: false,
+      },
     ];
   },
 };

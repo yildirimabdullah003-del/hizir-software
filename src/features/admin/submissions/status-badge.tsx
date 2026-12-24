@@ -10,9 +10,9 @@ export const STATUS_LABELS: Record<SubmissionStatus, string> = {
 
 const STATUS_STYLES: Record<SubmissionStatus, string> = {
   NEW: "bg-accent/10 text-accent",
-  IN_PROGRESS: "bg-amber-100 text-amber-800",
-  RESOLVED: "bg-emerald-100 text-emerald-800",
-  SPAM: "bg-red-100 text-red-700",
+  IN_PROGRESS: "bg-warning/10 text-warning",
+  RESOLVED: "bg-muted text-muted-foreground",
+  SPAM: "bg-danger/10 text-danger",
 };
 
 export function StatusBadge({ status }: { status: SubmissionStatus }) {

@@ -35,6 +35,8 @@ export interface WorkEntry {
   highlights: Localized[];
   stack: string[];
   liveUrl: WorkLink | null;
+  /** Sitenin alan adı; kartta ve künyede yazar. `liveUrl` boşsa "yakında" notuyla, bağlantısız görünür. */
+  domain?: string;
   cover: WorkImage;
   images: WorkImage[];
   /** Sıralama (küçük önce). */

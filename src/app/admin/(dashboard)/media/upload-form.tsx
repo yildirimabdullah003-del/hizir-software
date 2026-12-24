@@ -13,7 +13,7 @@ export function UploadForm() {
   return (
     <form
       action={formAction}
-      className="mt-6 flex flex-wrap items-end gap-4 rounded-xl border border-border bg-background p-5 shadow-soft"
+      className="mt-6 flex flex-wrap items-end gap-4 rounded-xl border border-border bg-background p-5"
     >
       <div>
         <label htmlFor="file" className="mb-1 block text-xs font-medium">
@@ -43,12 +43,12 @@ export function UploadForm() {
         {pending ? "Yükleniyor..." : "Yükle"}
       </Button>
       {state.error ? (
-        <p role="alert" className="w-full text-sm text-red-600">
+        <p role="alert" className="w-full text-sm text-danger">
           {state.error}
         </p>
       ) : null}
       {state.success ? (
-        <p className="w-full text-sm text-emerald-700">Dosya yüklendi ✓</p>
+        <p className="w-full text-sm text-accent">Dosya yüklendi</p>
       ) : null}
     </form>
   );

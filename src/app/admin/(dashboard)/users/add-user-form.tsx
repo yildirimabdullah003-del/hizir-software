@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { addUser, type CreateUserState } from "@/features/admin/users/actions";
+import { keepInput } from "@/features/admin/form";
 import { Button } from "@/components/ui/button";
 
 const inputClass =
@@ -13,10 +14,17 @@ export function AddUserForm() {
     {}
   );
 
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (state.success) formRef.current?.reset();
+  }, [state]);
+
   return (
     <form
+      ref={formRef}
       action={formAction}
-      className="mt-4 grid gap-4 rounded-xl border border-border bg-background p-6 shadow-soft sm:grid-cols-2"
+      onSubmit={keepInput(formAction)}
+      className="mt-4 grid gap-4 rounded-xl border border-border bg-background p-6 sm:grid-cols-2"
     >
       <div>
         <label htmlFor="new-name" className="mb-1 block text-xs font-medium">
@@ -49,8 +57,8 @@ export function AddUserForm() {
           Rol
         </label>
         <select id="new-role" name="role" className={inputClass} defaultValue="EDITOR">
-          <option value="EDITOR">Editör (içerik düzenler)</option>
-          <option value="ADMIN">Yönetici (ayarlar + kullanıcılar)</option>
+          <option value="EDITOR">Editör (mesajlar ve medya)</option>
+          <option value="ADMIN">Yönetici (her şey)</option>
         </select>
       </div>
       <div className="flex items-center gap-4 sm:col-span-2">
@@ -58,12 +66,12 @@ export function AddUserForm() {
           {pending ? "Ekleniyor..." : "Kullanıcı ekle"}
         </Button>
         {state.error ? (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-danger">
             {state.error}
           </p>
         ) : null}
         {state.success ? (
-          <p className="text-sm text-emerald-700">Kullanıcı eklendi ✓</p>
+          <p className="text-sm text-accent">Kullanıcı eklendi</p>
         ) : null}
       </div>
     </form>

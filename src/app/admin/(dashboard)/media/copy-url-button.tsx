@@ -29,13 +29,13 @@ export function CopyUrlButton({ url }: { url: string }) {
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+          <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           Kopyalandı
         </>
       ) : (
         <>
           <LinkIcon className="h-3.5 w-3.5" aria-hidden="true" />
-          URL kopyala
+          Bağlantıyı kopyala
         </>
       )}
     </button>

@@ -1,5 +1,3 @@
-"use client";
-
 import type { DailyPoint } from "@/features/admin/analytics/data";
 
 /**
@@ -92,9 +90,7 @@ export function TrafficChart({ data }: { data: DailyPoint[] }) {
               rx={2}
               className="fill-accent/70"
             >
-              <title>
-                {formatDay(d.day)}: {d.pageviews} görüntülenme, {d.visitors} ziyaretçi
-              </title>
+              <title>{`${formatDay(d.day)}: ${d.pageviews} görüntülenme, ${d.visitors} ziyaretçi`}</title>
             </rect>
           );
         })}

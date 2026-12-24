@@ -1,5 +1,6 @@
 import type { Localized, WorkEntry } from "./types";
 import { varolBayiPortali } from "./varol-bayi-portali";
+import { ulusanlarOto } from "./ulusanlar-oto";
 import { varolLastikWeb } from "./varol-lastik-web";
 import { nadideSacAtolyesi } from "./nadide-sac-atolyesi";
 import { weParfum } from "./we-parfum";
@@ -10,6 +11,7 @@ export type { Localized, WorkEntry, WorkImage, WorkKind, WorkLink } from "./type
 
 const ALL: WorkEntry[] = [
   varolBayiPortali,
+  ulusanlarOto,
   varolLastikWeb,
   nadideSacAtolyesi,
   weParfum,
@@ -18,26 +20,12 @@ const ALL: WorkEntry[] = [
   veraristaMedia,
 ].sort((a, b) => a.order - b.order);
 
-/** Yayınlanan tüm işler, sıralı. */
-export function getPublishedWork(): WorkEntry[] {
+/**
+ * Kodda yayına açık işler, varsayılan sırasıyla. Sayfalar bunu değil,
+ * panel ayarlarını (gizle, sırala, bağlantı) uygulayan `@/lib/work` okumalarını kullanır.
+ */
+export function getCodeWork(): WorkEntry[] {
   return ALL.filter((w) => w.published);
-}
-
-/** Ana sayfada gösterilen işler (ilk eleman büyük gösterilir). */
-export function getFeaturedWork(): WorkEntry[] {
-  return getPublishedWork().filter((w) => w.featured);
-}
-
-/** Slug ile yayınlanan iş; yoksa undefined (vaka sayfası 404 verir). */
-export function getWork(slug: string): WorkEntry | undefined {
-  return getPublishedWork().find((w) => w.slug === slug);
-}
-
-/** Listede bir sonraki iş (sonuncudan sonra başa döner). */
-export function getNextWork(slug: string): WorkEntry {
-  const list = getPublishedWork();
-  const i = list.findIndex((w) => w.slug === slug);
-  return list[(i + 1) % list.length];
 }
 
 /** Yerelleştirilmiş metni seçer. */

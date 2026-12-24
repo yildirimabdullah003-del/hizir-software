@@ -21,6 +21,7 @@
     "screens": "Screens",
     "next": "Next project",
     "allWork": "All work",
-    "opensInNewTab": "(opens in a new tab)"
+    "opensInNewTab": "(opens in a new tab)",
+    "domain": "Domain"
   }
 }

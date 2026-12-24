@@ -6,6 +6,7 @@ import {
   saveSocialLinks,
   type SaveSettingState,
 } from "@/features/admin/settings/actions";
+import { keepInput } from "@/features/admin/form";
 import { Button } from "@/components/ui/button";
 
 const inputClass =
@@ -34,12 +35,12 @@ const PLATFORM_PLACEHOLDERS: Record<SocialLink["icon"], string> = {
 function FormStatus({ state }: { state: SaveSettingState }) {
   if (state.error)
     return (
-      <p role="alert" className="text-sm text-red-600">
+      <p role="alert" className="text-sm text-danger">
         {state.error}
       </p>
     );
   if (state.success)
-    return <p className="text-sm text-emerald-700">Kaydedildi ✓</p>;
+    return <p className="text-sm text-accent">Kaydedildi</p>;
   return null;
 }
 
@@ -71,16 +72,13 @@ export function SettingsForms({
     <div className="mt-6 space-y-6">
       <form
         action={metaAction}
-        className="space-y-4 rounded-xl border border-border bg-background p-6 shadow-soft"
+        onSubmit={keepInput(metaAction)}
+        className="space-y-4 rounded-xl border border-border bg-background p-6"
       >
-        <h2 className="text-sm font-semibold">Site ve İletişim Bilgileri</h2>
-        <p className="text-xs text-muted-foreground">
-          Bu değerler footer&apos;da, iletişim sayfasında ve sitedeki tüm
-          WhatsApp butonlarında kullanılır.
-        </p>
+        <h2 className="text-sm font-semibold">Telefon, WhatsApp ve e-posta</h2>
         <div>
           <label htmlFor="url" className="mb-1 block text-xs font-medium">
-            Site adresi (canonical URL ve e-postalarda kullanılır)
+            Site adresi (form bildirimlerinin gönderen alan adı)
           </label>
           <input
             id="url"
@@ -96,7 +94,7 @@ export function SettingsForms({
             htmlFor="contactEmail"
             className="mb-1 block text-xs font-medium"
           >
-            İletişim e-postası (footer&apos;da görünür)
+            E-posta
           </label>
           <input
             id="contactEmail"
@@ -110,7 +108,7 @@ export function SettingsForms({
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="phone" className="mb-1 block text-xs font-medium">
-              Telefon (sitede görünen biçim)
+              Telefon (sitede göründüğü gibi)
             </label>
             <input
               id="phone"
@@ -127,7 +125,7 @@ export function SettingsForms({
               htmlFor="whatsappNumber"
               className="mb-1 block text-xs font-medium"
             >
-              WhatsApp numarası (tüm butonların hedefi)
+              WhatsApp numarası
             </label>
             <input
               id="whatsappNumber"
@@ -153,11 +151,12 @@ export function SettingsForms({
 
       <form
         action={socialAction}
-        className="space-y-4 rounded-xl border border-border bg-background p-6 shadow-soft"
+        onSubmit={keepInput(socialAction)}
+        className="space-y-4 rounded-xl border border-border bg-background p-6"
       >
-        <h2 className="text-sm font-semibold">Sosyal Bağlantılar</h2>
+        <h2 className="text-sm font-semibold">Sosyal medya</h2>
         <p className="text-xs text-muted-foreground">
-          Boş bırakılan platform footer&apos;da gösterilmez.
+          Boş bıraktığınız sitede görünmez.
         </p>
         {(["instagram", "linkedin", "github", "x"] as const).map((icon) => (
           <div key={icon}>

@@ -1,9 +1,9 @@
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { isPreviewMode, previewAnalytics } from "@/features/admin/preview";
 
 export type DailyPoint = { day: string; pageviews: number; visitors: number };
 export type Totals = { pageviews: number; visitors: number };
-export type LabelCount = { label: string; count: number };
 export type PathCount = { path: string; count: number };
 
 // Postgres bigint -> number güvenli dönüşümü (count'lar bigint döner).
@@ -11,68 +11,64 @@ function n(v: unknown): number {
   return typeof v === "bigint" ? Number(v) : Number(v ?? 0);
 }
 
+/**
+ * createdAt UTC tutulur; günler Türkiye saatine göre sayılır. "days = 1" bugünün
+ * gece yarısından itibaren, 7 bugün dahil son yedi gün demektir.
+ */
+const sinceDay = (days: number) => Prisma.sql`
+  "createdAt" >= (date_trunc('day', now() AT TIME ZONE 'Europe/Istanbul')
+    - make_interval(days => ${days - 1}::int))
+    AT TIME ZONE 'Europe/Istanbul' AT TIME ZONE 'UTC'`;
+
 /** Son `days` günün günlük görüntülenme + tekil ziyaretçi serisi. */
 export async function getDailySeries(days = 14): Promise<DailyPoint[]> {
   if (isPreviewMode()) return previewAnalytics.daily(days);
 
   const rows = await prisma.$queryRaw<
-    { day: Date; pageviews: bigint; visitors: bigint }[]
+    { day: string; pageviews: bigint; visitors: bigint }[]
   >`
-    SELECT date_trunc('day', "createdAt") AS day,
-           count(*) FILTER (WHERE type = 'pageview') AS pageviews,
-           count(DISTINCT "visitorId") FILTER (WHERE type = 'pageview') AS visitors
+    SELECT to_char("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Istanbul', 'YYYY-MM-DD') AS day,
+           count(*) AS pageviews,
+           count(DISTINCT "visitorId") AS visitors
     FROM "AnalyticsEvent"
-    WHERE "createdAt" >= now() - make_interval(days => ${days}::int)
-    GROUP BY day
-    ORDER BY day ASC;
+    WHERE type = 'pageview' AND ${sinceDay(days)}
+    GROUP BY day;
   `;
 
   // Boş günleri 0'la doldur (grafikte kesintisiz eksen için).
-  const byDay = new Map(
-    rows.map((r) => [
-      r.day.toISOString().slice(0, 10),
-      { pageviews: n(r.pageviews), visitors: n(r.visitors) },
-    ])
-  );
-  const out: DailyPoint[] = [];
-  const today = new Date();
-  today.setUTCHours(0, 0, 0, 0);
-  for (let i = days - 1; i >= 0; i--) {
-    const d = new Date(today);
-    d.setUTCDate(d.getUTCDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    const hit = byDay.get(key);
-    out.push({ day: key, pageviews: hit?.pageviews ?? 0, visitors: hit?.visitors ?? 0 });
-  }
-  return out;
+  const byDay = new Map(rows.map((r) => [r.day, r]));
+  // sv-SE biçimi YYYY-MM-DD verir.
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
+  return Array.from({ length: days }, (_, i) => {
+    const d = new Date(`${today}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - (days - 1 - i));
+    const day = d.toISOString().slice(0, 10);
+    const hit = byDay.get(day);
+    return { day, pageviews: n(hit?.pageviews), visitors: n(hit?.visitors) };
+  });
 }
 
-/** Belirli gün aralığı için toplam görüntülenme + tekil ziyaretçi. */
+/** Son `days` gün için toplam görüntülenme + tekil ziyaretçi. */
 export async function getTotals(days: number): Promise<Totals> {
   if (isPreviewMode()) return previewAnalytics.totals(days);
 
   const rows = await prisma.$queryRaw<{ pageviews: bigint; visitors: bigint }[]>`
-    SELECT count(*) FILTER (WHERE type = 'pageview') AS pageviews,
-           count(DISTINCT "visitorId") FILTER (WHERE type = 'pageview') AS visitors
+    SELECT count(*) AS pageviews, count(DISTINCT "visitorId") AS visitors
     FROM "AnalyticsEvent"
-    WHERE "createdAt" >= now() - make_interval(days => ${days}::int);
+    WHERE type = 'pageview' AND ${sinceDay(days)};
   `;
   return { pageviews: n(rows[0]?.pageviews), visitors: n(rows[0]?.visitors) };
 }
 
-/** WhatsApp tıklamalarının ürün (label) bazında kırılımı — son `days` gün. */
-export async function getWhatsappBreakdown(days = 30): Promise<LabelCount[]> {
+/** Sitedeki WhatsApp düğmesine tıklama sayısı. */
+export async function getWhatsappClicks(days = 30): Promise<number> {
   if (isPreviewMode()) return previewAnalytics.whatsapp();
 
-  const rows = await prisma.$queryRaw<{ label: string | null; count: bigint }[]>`
-    SELECT label, count(*) AS count
-    FROM "AnalyticsEvent"
-    WHERE type = 'whatsapp_click'
-      AND "createdAt" >= now() - make_interval(days => ${days}::int)
-    GROUP BY label
-    ORDER BY count DESC;
+  const rows = await prisma.$queryRaw<{ count: bigint }[]>`
+    SELECT count(*) AS count FROM "AnalyticsEvent"
+    WHERE type = 'whatsapp_click' AND ${sinceDay(days)};
   `;
-  return rows.map((r) => ({ label: r.label ?? "—", count: n(r.count) }));
+  return n(rows[0]?.count);
 }
 
 /** En çok görüntülenen sayfalar — son `days` gün. */
@@ -83,7 +79,7 @@ export async function getTopPaths(days = 30, limit = 6): Promise<PathCount[]> {
     SELECT path, count(*) AS count
     FROM "AnalyticsEvent"
     WHERE type = 'pageview'
-      AND "createdAt" >= now() - make_interval(days => ${days}::int)
+      AND ${sinceDay(days)}
     GROUP BY path
     ORDER BY count DESC
     LIMIT ${limit};

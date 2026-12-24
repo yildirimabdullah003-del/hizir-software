@@ -3,8 +3,14 @@
 import { revalidatePath } from "next/cache";
 import type { Role } from "@prisma/client";
 import { z } from "zod";
-import { requireRole } from "@/features/admin/auth/session";
-import { createUser, setUserActive } from "@/features/admin/users/data";
+import { requireRole, requireSession } from "@/features/admin/auth/session";
+import { verifyPassword } from "@/features/admin/auth/password";
+import {
+  createUser,
+  findUserById,
+  setUserActive,
+  setUserPassword,
+} from "@/features/admin/users/data";
 import { isPreviewMode, PREVIEW_WRITE_MESSAGE } from "@/features/admin/preview";
 
 export type CreateUserState = { error?: string; success?: boolean };
@@ -64,4 +70,30 @@ export async function toggleUserActive(formData: FormData) {
 
   await setUserActive(id, isActive);
   revalidatePath("/admin/users");
+}
+
+export type ChangePasswordState = { error?: string; success?: boolean };
+
+/** Kişi kendi parolasını değiştirir; şu anki parola doğrulanmadan yazılmaz. */
+export async function changePassword(
+  _prev: ChangePasswordState,
+  formData: FormData
+): Promise<ChangePasswordState> {
+  const auth = await requireSession();
+  if (isPreviewMode()) return { error: PREVIEW_WRITE_MESSAGE };
+
+  const current = String(formData.get("current") ?? "");
+  const next = String(formData.get("next") ?? "");
+  if (next.length < 10) return { error: "Yeni parola en az 10 karakter olmalı." };
+  if (next !== String(formData.get("repeat") ?? "")) {
+    return { error: "Yeni parolalar birbirini tutmuyor." };
+  }
+
+  const user = await findUserById(auth.userId);
+  if (!user || !user.isActive || !(await verifyPassword(current, user.passwordHash))) {
+    return { error: "Şu anki parola yanlış." };
+  }
+
+  await setUserPassword(user.id, next);
+  return { success: true };
 }
