@@ -160,7 +160,7 @@ export async function POST(request: Request) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: `HIZIR Software <noreply@${new URL(contact.url).hostname}>`,
+      from: `HIZIR Software <noreply@${new URL(contact.url).hostname.replace(/^www\./, "")}>`,
       to: contact.contactEmail,
       reply_to: email,
       subject: `Yeni proje talebi — ${name}`,
