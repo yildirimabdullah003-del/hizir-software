@@ -1,9 +1,10 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/site/container";
 import { LogoMark } from "@/components/layout/logo-mark";
 import { Grid } from "@/components/site/grid";
+import { topics } from "@/content/site/topics";
 import type { SiteContact } from "@/lib/site-contact";
 
 /**
@@ -13,6 +14,7 @@ import type { SiteContact } from "@/lib/site-contact";
  */
 export function SiteFooter({ contact }: { contact: SiteContact }) {
   const t = useTranslations("v4.common");
+  const locale = useLocale();
   const year = new Date().getFullYear();
 
   return (
@@ -80,6 +82,19 @@ export function SiteFooter({ contact }: { contact: SiteContact }) {
             </li>
           </FooterGroup>
         </Grid>
+
+        {/* Arama sayfaları yalnızca Türkçe (src/content/site/topics.ts). */}
+        {locale === "tr" ? (
+          <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-6">
+            {topics.map((topic) => (
+              <li key={topic.slug}>
+                <Link href={`/${topic.slug}`} className="link text-night-graphite hover:text-night-ink">
+                  {topic.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         <p className="tabular mt-16 text-sm text-night-graphite">
           © {year} HIZIR Software. {t("footer.rights")}

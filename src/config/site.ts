@@ -4,8 +4,11 @@
  * Metinler i18n'den (messages/*.json) gelir; burada yalnızca yapı/rota tutulur.
  */
 
-/** Üretimdeki kalıcı, kanonik alan adı (www'siz). */
-const PRODUCTION_URL = "https://hizirsoftware.com";
+/**
+ * Üretimdeki kalıcı, kanonik alan adı. Vercel www'siz adresi www'ye yönlendirir;
+ * canonical ve site haritası da www'yi göstermeli, yoksa Google yönlenen adres görür.
+ */
+const PRODUCTION_URL = "https://www.hizirsoftware.com";
 
 /**
  * Canonical/OG/sitemap/robots için site adresini çözer.
@@ -21,6 +24,7 @@ function resolveSiteUrl(): string {
   if (!raw) return PRODUCTION_URL;
   if (raw.includes("localhost") || raw.includes("127.0.0.1")) return raw;
   if (raw.includes("vercel.app")) return PRODUCTION_URL;
+  if (/^https?:\/\/hizirsoftware\.com$/.test(raw)) return PRODUCTION_URL;
   return raw;
 }
 
