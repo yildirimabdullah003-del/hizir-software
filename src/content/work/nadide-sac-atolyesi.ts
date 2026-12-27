@@ -143,7 +143,7 @@ export const nadideSacAtolyesi: WorkEntry = {
       "device": "mobile"
     }
   ],
-  "order": 4,
+  "order": 5,
   "featured": true,
   "published": true,
   "generatedImagery": false,

@@ -3,6 +3,7 @@ import { varolBayiPortali } from "./varol-bayi-portali";
 import { ulusanlarOto } from "./ulusanlar-oto";
 import { varolLastikWeb } from "./varol-lastik-web";
 import { nadideSacAtolyesi } from "./nadide-sac-atolyesi";
+import { otoGaleri } from "./oto-galeri";
 import { weParfum } from "./we-parfum";
 import { aureliosSaat } from "./aurelios-saat";
 import { veraristaMedia } from "./verarista-media";
@@ -13,6 +14,7 @@ const ALL: WorkEntry[] = [
   varolBayiPortali,
   ulusanlarOto,
   varolLastikWeb,
+  otoGaleri,
   nadideSacAtolyesi,
   weParfum,
   aureliosSaat,

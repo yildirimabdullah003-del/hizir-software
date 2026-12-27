@@ -229,7 +229,7 @@ export const topics: Topic[] = [
         ],
       },
     ],
-    work: ["ulusanlar-oto", "varol-lastik-web"],
+    work: ["ulusanlar-oto", "varol-lastik-web", "oto-galeri"],
     faq: [
       {
         q: "Sahibinden mağazam var, ayrıca siteye gerek var mı?",

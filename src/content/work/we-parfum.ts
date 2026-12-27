@@ -155,7 +155,7 @@ export const weParfum: WorkEntry = {
       "device": "mobile"
     }
   ],
-  "order": 5,
+  "order": 6,
   "featured": true,
   "published": true,
   "generatedImagery": true,

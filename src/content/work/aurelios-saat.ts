@@ -145,8 +145,8 @@ export const aureliosSaat: WorkEntry = {
       "device": "mobile"
     }
   ],
-  "order": 6,
-  "featured": false,
+  "order": 7,
+  "featured": true,
   "published": true,
   "generatedImagery": true,
   "sampleData": false,

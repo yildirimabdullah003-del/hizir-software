@@ -30,7 +30,7 @@ export const serviceAreas: ServiceArea[] = [
       { tr: "Arama motoru temeli ve hız ölçümü", en: "Search engine groundwork and performance checks" },
       { tr: "Yönetim paneli veya içerik dosyaları", en: "Admin panel or content files" },
     ],
-    work: ["ulusanlar-oto", "varol-lastik-web", "nadide-sac-atolyesi", "we-parfum"],
+    work: ["ulusanlar-oto", "varol-lastik-web", "oto-galeri", "nadide-sac-atolyesi", "we-parfum"],
   },
   {
     id: "portals",

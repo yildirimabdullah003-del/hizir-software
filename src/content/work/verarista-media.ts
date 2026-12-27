@@ -143,7 +143,7 @@ export const veraristaMedia: WorkEntry = {
       "device": "mobile"
     }
   ],
-  "order": 7,
+  "order": 8,
   "featured": false,
   "published": false,
   "generatedImagery": false,
